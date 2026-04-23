@@ -42,10 +42,10 @@ public class Character {
 
     public void decreaseMaxStamina(int amount) {
         maxStamina -= amount;
-        if (maxStamina < 0){
+        if (maxStamina < 0) {
             maxStamina = 0;
         }
-        decreaseStamina(amount);
+        decreaseStamina(amount); //This breaks if MaxStamina decreases by more than the character has left
     }
 
     public void increaseExpeditions(){
@@ -56,4 +56,7 @@ public class Character {
         expeditionsInRow = 0;
     }
 
+    public String getName() {
+        return name;
+    }
 }
