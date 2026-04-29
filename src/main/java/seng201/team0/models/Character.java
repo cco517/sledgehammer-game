@@ -9,6 +9,7 @@ public class Character {
     private int hiringCost;
     private int pay;
     private int expeditionsInRow;
+    private Item item;
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -17,6 +18,7 @@ public class Character {
         this.perception = perception;
         this.hiringCost = hiringCost;
         this.pay = pay;
+        expeditionsInRow = 0;
     }
 
     public void decreaseStamina(int damage) {
@@ -46,6 +48,22 @@ public class Character {
             maxStamina = 0;
         }
         decreaseStamina(amount); //This breaks if MaxStamina decreases by more than the character has left
+    }
+
+    public void addItem(Item item){
+        if (item == null){
+            this.item = item;
+        }else{
+            System.out.println(name + " already has an item");
+        }
+    }
+
+    public void useItem(){
+        if (item != null){
+            item.use();
+        } else {
+            System.out.println(name + " does not have an item");
+        }
     }
 
     public void increaseExpeditions(){
