@@ -12,6 +12,7 @@ public class Faction {
     private int storageSize = 0;
     private int partySize = 0;
     private int reservesSize = 0;
+    private int gold;
 
 
     public Faction(String name) {
@@ -19,6 +20,7 @@ public class Faction {
         this.party = new ArrayList<Character>();
         this.reserves = new ArrayList<Character>();
         this.storage = new ArrayList<Item>();
+//        this.gold = 'To be implemented'
     }
 
     public void addToParty(Character character) throws FactionException{
