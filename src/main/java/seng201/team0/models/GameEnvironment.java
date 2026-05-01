@@ -10,6 +10,16 @@ public class GameEnvironment {
     private int expeditions;
     private String difficulty;
     private int gold = 0;
+    private Faction faction;
+
+    //Will probably need to add more fields to this constructor.
+    public GameEnvironment(Faction faction) {
+        this.faction = faction;
+    }
+
+    public Faction getFaction() {
+        return faction;
+    }
 
     public int getGold() { return gold;}
 
@@ -20,4 +30,6 @@ public class GameEnvironment {
     public void setFactionName(String faction) {
         this.factionName = faction;
     }
+
+
 }
