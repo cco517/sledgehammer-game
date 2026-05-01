@@ -6,8 +6,18 @@ package seng201.team0.models;
  */
 
 public class GameEnvironment {
-    private String faction_name;
+    private String factionName;
     private int expeditions;
     private String difficulty;
     private int gold = 0;
+
+    public int getGold() { return gold;}
+
+    public void setGold(int gold) {
+        this.gold = gold;
+    }
+
+    public void setFactionName(String faction) {
+        this.factionName = faction;
+    }
 }
