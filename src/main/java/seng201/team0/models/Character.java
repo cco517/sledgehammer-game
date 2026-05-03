@@ -9,7 +9,7 @@ public class Character {
     private int hiringCost;
     private int pay;
     private int expeditionsInRow;
-    private Item item;
+    private Usable held_item;
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -50,21 +50,35 @@ public class Character {
         decreaseStamina(amount); //This breaks if MaxStamina decreases by more than the character has left
     }
 
-    public void addItem(Item item){
-        if (item == null){
-            this.item = item;
+    public void increasePerception(int amount){
+        perception += amount;
+    }
+
+    public void decreasePerception(int amount){
+        perception -= amount;
+        if (perception < 0){
+            perception = 0;
+        }
+    }
+
+    public void addEquipment(Usable item){
+        if (held_item == null){
+            this.held_item = item;
+            held_item.setCharacter(this);
+            held_item.use();  // implemented by individual item
         }else{
             System.out.println(name + " already has an item");
         }
     }
 
-    public void useItem(){
-        if (item != null){
-            item.use();
-        } else {
-            System.out.println(name + " does not have an item");
+    public void removeEquipment(){
+        if (held_item != null){
+            held_item.unUse();
+        }else{
+            System.out.println(name + " has no item");
         }
     }
+
 
     public void increaseExpeditions(){
         expeditionsInRow ++;
