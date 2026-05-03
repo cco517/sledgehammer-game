@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
+
 /**
  * Setup class for the game.
  * Asks the player for a faction name, difficulty and number of expeditions.
@@ -11,6 +13,7 @@ public class GameEnvironment {
     private String difficulty;
     private int gold = 0;
     private Faction faction;
+    private ArrayList<Usable> inUse;
 
     //Will probably need to add more fields to this constructor.
     public GameEnvironment(Faction faction) {
@@ -29,6 +32,16 @@ public class GameEnvironment {
 
     public void setFactionName(String faction) {
         this.factionName = faction;
+    }
+
+    public void addInUse(Usable item){
+        inUse.addLast(item);
+    }
+
+    public void clearItems(){
+        for (Usable item : inUse){
+            item.unUse();
+        }
     }
 
 

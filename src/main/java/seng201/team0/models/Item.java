@@ -2,21 +2,21 @@ package seng201.team0.models;
 
 public class Item {
     private String name;
-    private Rarity rarity;  // rarity can be a record of name and chance of appearing.
+    private Rarity rarity;
     private int price;
+    private int buff;
+    private Character character;
 
-    public Item(String name, Rarity rarity, int price){
+    public Item(String name, Rarity rarity, int price, int buff){
         this.name = name;
         this.rarity = rarity;
         this.price = price;
+        this.buff = buff;
     }
 
-    public void use(){
-        increaseUses();
-        // overridden by child class
+    public void setCharacter(Character character) {
+        this.character = character;
     }
-
-    public void increaseUses(){ uses++; }
 
     public Rarity getRarity(){ return rarity; }
 
