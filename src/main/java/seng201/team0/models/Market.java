@@ -5,27 +5,30 @@ import java.util.List;
 
 public class Market extends Shop {
 
-    private Faction faction;
-    private List<Item> commonItems;
-    private List<Item> rareItems;
-    private List<Item> epicItems;
-    private List<Item> legendaryItems;
+    private final Faction faction;
     private Item[] availableItems = new Item[5];
-    private GameEnvironment gameEnvironment;
 
     public Market(GameEnvironment gameEnviroment) {
         super(gameEnviroment);
         this.faction = getGameEnvironment().getFaction();
+        getItem(availableItems);
     }
-    @Override
-    private void buy(Item item) {
+    private void buyItem(Item item) {
         int cost = item.getPrice();
         if (getGameEnvironment().getGold() >= cost) {
             faction.addToStorage(item);
+            getGameEnvironment().setGold(getGameEnvironment().getGold() - item.getPrice());
+            //Do not replace the item for balance reasons?
+        } else {
+            System.out.printf("%s could not be purchased, insufficient funds.", item);
         }
-        else {
-            //Return error message?
-        }
+    }
+    private void getItem(Item[] availableItems) {
+        Rarity rarity = getRarity();
+        for (int i = 0; i < availableItems.length; i++) {
+            Item item = getItem(rarity);
+            availableItems[i] = item;
+        } //Should we return the list of items
     }
 
 }

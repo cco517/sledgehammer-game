@@ -1,5 +1,6 @@
 package seng201.team0.models;
 
+import java.util.List;
 import java.util.Random;
 
 public abstract class Shop {
@@ -7,11 +8,39 @@ public abstract class Shop {
     protected final GameEnvironment gameEnvironment;
     protected final Random random = new Random();
 
+    protected final List<Item> commonItems = List.of(new Item("Basic Stamina", 20, "Stamina", 20, false),
+            new Item("Basic Perception", 20, "Perception", 20, false),
+            new Item("Goggles", 10, "Perception", 30,true),
+            new Item("Steel Armour", 10, "Stamina", 30, true));
+
+    protected final List<Item> rareItems = List.of(new Item("Good Stamina", 40, "Stamina", 40, false),
+            new Item("Good Perception", 40, "Perception", 40, false));
+
+    protected final List<Item> epicItems = List.of(); //To be implemented
+
+    protected final List<Item> legendaryItems = List.of();
+
+    protected final List<String> characterNames = List.of("Kram", "Caasi", "Nhoj", "Mas",
+            "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
+            "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam");
+
+    protected final List<Character> commonCharacters = List.of(new Character("Ranger", 2, 6, 30, 30, null),
+            new Character("Infantry", 6, 2, 30, 30, null));
+
+    protected final List<Character> rareCharacters = List.of(new Character("Thief", 5, 5, 50, 50, null));
+
+    protected final List<Character> epicCharacters = List.of();
+
+    protected final List<Character> legendaryCharacters = List.of();
+
+    //I think...
+    //We need...
+    //Some kind of record for all this!
+
+
     protected Shop(final GameEnvironment gameEnvironment) {
         this.gameEnvironment = gameEnvironment;
     }
-
-    private void buy(Object o) {}
 
     protected Rarity getRarity() {
         int i = random.nextInt(0, 20);
@@ -25,6 +54,53 @@ public abstract class Shop {
             return Rarity.COMMON;
         }
     }
+
+    protected Item getItem(Rarity rarity) {
+        switch (rarity) {
+            case Rarity.COMMON -> {
+                return commonItems.get(random.nextInt());
+            }
+            case Rarity.RARE -> {
+                return rareItems.get(random.nextInt());
+            }
+            case Rarity.EPIC -> {
+                return epicItems.get(random.nextInt());
+            }
+            case Rarity.LEGENDARY -> {
+                return legendaryItems.get(random.nextInt());
+            }
+            case null -> {
+                return null;
+            }
+        }
+    }
+
+    protected Character createCharacter(Rarity rarity) {
+        switch (rarity) {
+            case Rarity.COMMON -> {
+                return commonCharacters.get(random.nextInt());
+            }
+            case Rarity.RARE -> {
+                return rareCharacters.get(random.nextInt());
+            }
+            case Rarity.EPIC -> {
+                return epicCharacters.get(random.nextInt());
+            }
+            case Rarity.LEGENDARY -> {
+                return legendaryCharacters.get(random.nextInt());
+            }
+            case null -> {
+                return null;
+            }
+        }
+    }
+
+    protected Character getCharacter(Rarity rarity) {
+        Character character = createCharacter(rarity);
+        character.setName(characterNames.get(random.nextInt()));
+        return character;
+    }
+
 
     protected GameEnvironment getGameEnvironment() {return gameEnvironment;}
 }

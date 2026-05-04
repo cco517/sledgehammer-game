@@ -11,13 +11,14 @@ public class Character {
     private int expeditionsInRow;
     private Usable held_item;
 
-    public Character(String name, int stamina, int perception, int hiringCost, int pay) {
+    public Character(String name, int stamina, int perception, int hiringCost, int pay, Useable heldItem) {
         this.name = name;
         this.stamina = stamina;
         this.maxStamina = stamina;
         this.perception = perception;
         this.hiringCost = hiringCost;
         this.pay = pay;
+        this.held_item = heldItem;
         expeditionsInRow = 0;
     }
 
@@ -80,6 +81,8 @@ public class Character {
     }
 
 
+    public int getHiringCost() { return hiringCost; }
+
     public void increaseExpeditions(){
         expeditionsInRow ++;
     }
@@ -91,4 +94,6 @@ public class Character {
     public String getName() {
         return name;
     }
+
+    public void setName(String name) { this.name = name; }
 }
