@@ -11,14 +11,14 @@ public class Character {
     private int expeditionsInRow;
     private Usable held_item;
 
-    public Character(String name, int stamina, int perception, int hiringCost, int pay, Useable heldItem) {
+    public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
         this.stamina = stamina;
         this.maxStamina = stamina;
         this.perception = perception;
         this.hiringCost = hiringCost;
         this.pay = pay;
-        this.held_item = heldItem;
+        this.held_item = null;
         expeditionsInRow = 0;
     }
 

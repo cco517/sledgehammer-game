@@ -1,9 +1,8 @@
 package seng201.team0.models;
 
-public class Item {
+public class Item implements Usable{
     private String name;
     private int price;
-    private int buff;
     private Character character;
     private int statIncrease;
     private String statType;
@@ -21,11 +20,8 @@ public class Item {
         this.character = character;
     }
 
-    public Rarity getRarity(){ return rarity; }
-
     public String getName(){ return name; }
 
     public int getPrice(){ return price; }
-
 
 }
