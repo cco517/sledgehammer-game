@@ -13,7 +13,7 @@ public class GameEnvironment {
     private String difficulty;
     private int gold = 0;
     private Faction faction;
-    private ArrayList<Usable> inUse;
+    private ArrayList<Item> inUse;
 
     //Will probably need to add more fields to this constructor.
     public GameEnvironment(Faction faction) {
@@ -34,12 +34,12 @@ public class GameEnvironment {
         this.factionName = faction;
     }
 
-    public void addInUse(Usable item){
+    public void addInUse(Item item){
         inUse.addLast(item);
     }
 
     public void clearItems(){
-        for (Usable item : inUse){
+        for (Item item : inUse){
             item.unUse();
         }
     }

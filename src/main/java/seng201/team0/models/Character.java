@@ -9,7 +9,7 @@ public class Character {
     private int hiringCost;
     private int pay;
     private int expeditionsInRow;
-    private Usable held_item;
+    private Item held_item;
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -62,7 +62,7 @@ public class Character {
         }
     }
 
-    public void addEquipment(Usable item){
+    public void addEquipment(Item item){
         if (held_item == null){
             this.held_item = item;
             held_item.setCharacter(this);

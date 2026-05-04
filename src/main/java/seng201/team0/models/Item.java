@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-public class Item implements Usable{
+public class Item{
     private String name;
     private int price;
     private Character character;
@@ -15,6 +15,30 @@ public class Item implements Usable{
         this.statType = statType;
         this.equippable = equippable;
     }
+
+    public void use(){
+        if (!equippable){
+            GameEnvironment.addInUse(this); // need to connect GameEnvironment
+        }
+        switch (statType){
+            case "stamina":
+                character.increaseMaxStamina(statIncrease);
+                break;
+            case "perception":
+                character.increasePerception(statIncrease);
+        }
+    }
+
+    public void unUse(){
+        switch (statType){
+            case "stamina":
+                character.decreaseMaxStamina(statIncrease);
+                break;
+            case "perception":
+                character.decreasePerception(statIncrease);
+        }
+    }
+
 
     public void setCharacter(Character character) {
         this.character = character;
