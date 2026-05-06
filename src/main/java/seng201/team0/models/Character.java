@@ -6,10 +6,10 @@ public class Character {
     private int stamina;
     private int maxStamina;
     private int perception;
-    private int hiringCost;
-    private int pay;
+    private final int hiringCost;
+    private final int pay;
     private int expeditionsInRow;
-    private Item held_item;
+    private Item heldItem;
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -18,7 +18,7 @@ public class Character {
         this.perception = perception;
         this.hiringCost = hiringCost;
         this.pay = pay;
-        this.held_item = null;
+        this.heldItem = null;
         expeditionsInRow = 0;
     }
 
@@ -63,25 +63,22 @@ public class Character {
     }
 
     public void addEquipment(Item item){
-        if (held_item == null){
-            this.held_item = item;
-            held_item.setCharacter(this);
-            held_item.use();  // implemented by individual item
+        if (heldItem == null){
+            this.heldItem = item;
+            heldItem.setCharacter(this);
+            heldItem.use();  // implemented by individual item
         }else{
             System.out.println(name + " already has an item");
         }
     }
 
     public void removeEquipment(){
-        if (held_item != null){
-            held_item.unUse();
+        if (heldItem != null){
+            heldItem.unUse();
         }else{
             System.out.println(name + " has no item");
         }
     }
-
-
-    public int getHiringCost() { return hiringCost; }
 
     public void increaseExpeditions(){
         expeditionsInRow ++;
@@ -91,9 +88,20 @@ public class Character {
         expeditionsInRow = 0;
     }
 
+
+    public int getHiringCost() { return hiringCost; }
+
     public String getName() {
         return name;
     }
+
+    public int getStamina() { return stamina; }
+
+    public int getMaxStamina() { return maxStamina; }
+
+    public int getPerception() { return perception; }
+
+    public Item getHeld_item() { return heldItem; }
 
     public void setName(String name) { this.name = name; }
 }
