@@ -18,7 +18,7 @@ public class Market extends Shop {
         if (getGameEnvironment().getGold() >= cost) {
             faction.addToStorage(item);
             getGameEnvironment().setGold(getGameEnvironment().getGold() - item.getPrice());
-            //Do not replace the item for balance reasons?
+            //Do not replace the item.
         } else {
             System.out.printf("%s could not be purchased, insufficient funds.", item);
         }

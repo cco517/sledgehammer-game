@@ -16,36 +16,38 @@ public class Item{
         this.equippable = equippable;
     }
 
-    public void use(){
-        if (!equippable){
+    public String use() {
+        if (!equippable) {
             GameEnvironment.addInUse(this); // need to connect GameEnvironment
+            //Instead of connecting game environment,
+            // call use with character so that it sets it to the object.
+        } else { //Else needed?
+            switch (statType) {
+                case "stamina":
+                    character.increaseMaxStamina(statIncrease);
+                    break;
+                case "perception":
+                    character.increasePerception(statIncrease);
+            }
         }
-        switch (statType){
-            case "stamina":
-                character.increaseMaxStamina(statIncrease);
-                break;
-            case "perception":
-                character.increasePerception(statIncrease);
+
+        public void unUse() {
+            switch (statType) {
+                case "stamina":
+                    character.decreaseMaxStamina(statIncrease);
+                    break;
+                case "perception":
+                    character.decreasePerception(statIncrease);
+            }
         }
-    }
 
-    public void unUse(){
-        switch (statType){
-            case "stamina":
-                character.decreaseMaxStamina(statIncrease);
-                break;
-            case "perception":
-                character.decreasePerception(statIncrease);
+
+        public void setCharacter(Character character){
+            this.character = character;
         }
+
+        public String getName() { return name; }
+
+        public int getPrice() { return price; }
     }
-
-
-    public void setCharacter(Character character) {
-        this.character = character;
-    }
-
-    public String getName(){ return name; }
-
-    public int getPrice(){ return price; }
-
 }

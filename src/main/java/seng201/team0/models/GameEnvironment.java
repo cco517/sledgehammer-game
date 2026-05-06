@@ -3,8 +3,9 @@ package seng201.team0.models;
 import java.util.ArrayList;
 
 /**
- * Setup class for the game.
- * Asks the player for a faction name, difficulty and number of expeditions.
+ * This class keeps track of variables and game state.
+ * Asks the player for a faction name, difficulty and number of expeditions and records gold.
+ * @author Seng201 project group 95.
  */
 
 public class GameEnvironment {
