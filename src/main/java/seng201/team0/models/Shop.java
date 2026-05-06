@@ -24,10 +24,10 @@ public abstract class Shop {
             "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
             "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam");
 
-    protected final List<Character> commonCharacters = List.of(new Character("Ranger", 2, 6, 30, 30, null),
-            new Character("Infantry", 6, 2, 30, 30, null));
+    protected final List<Character> commonCharacters = List.of(new Character("Ranger", 2, 6, 30, 30),
+            new Character("Infantry", 6, 2, 30, 30));
 
-    protected final List<Character> rareCharacters = List.of(new Character("Thief", 5, 5, 50, 50, null));
+    protected final List<Character> rareCharacters = List.of(new Character("Thief", 5, 5, 50, 50));
 
     protected final List<Character> epicCharacters = List.of();
 
