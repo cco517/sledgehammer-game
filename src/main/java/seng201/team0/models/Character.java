@@ -62,7 +62,7 @@ public class Character {
         }
     }
 
-    public void addEquipment(Item item){
+    public void setEquipment(Item item){
         if (heldItem == null){
             this.heldItem = item;
             heldItem.setCharacter(this);
@@ -101,7 +101,9 @@ public class Character {
 
     public int getPerception() { return perception; }
 
-    public Item getHeld_item() { return heldItem; }
+    public Item getHeldItem() { return heldItem; }
+
+    public int getExpeditionsInRow() { return expeditionsInRow; }
 
     public void setName(String name) { this.name = name; }
 }
