@@ -13,6 +13,7 @@ public class ItemTest {
     private Item testItem2;
     private final GameEnvironment gameEnvironment = new GameEnvironment();
     Character testCharacter = new Character("test", 0,0,0,0);
+
     @BeforeEach
     void setUpTestItem() {
         testItem1 = new Item("Armour", 20, "stamina", 20, true, gameEnvironment);
@@ -25,7 +26,6 @@ public class ItemTest {
         testItem1.use(testCharacter);
         assertEquals("Armour", testCharacter.getHeldItem().getName());
         testItem2.use(testCharacter);
-
-
+        assertEquals("Armour", testCharacter.getHeldItem().getName());
     }
 }

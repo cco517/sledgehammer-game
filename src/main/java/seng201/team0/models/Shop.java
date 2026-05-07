@@ -9,29 +9,22 @@ public abstract class Shop {
     protected final Random random = new Random();
 
     protected final List<Item> commonItems;
-
     protected final List<Item> rareItems;
-
-    protected final List<Item> epicItems = List.of(); //To be implemented
-
-    protected final List<Item> legendaryItems = List.of();
+    protected final List<Item> epicItems;
+    protected final List<Item> legendaryItems;
 
     protected final List<String> characterNames = List.of("Kram", "Caasi", "Nhoj", "Mas",
             "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
             "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam");
 
-    protected final List<Character> commonCharacters = List.of(new Character("Ranger", 2, 6, 30, 30),
-            new Character("Infantry", 6, 2, 30, 30));
+    protected final List<Character> commonCharacters;
 
-    protected final List<Character> rareCharacters = List.of(new Character("Thief", 5, 5, 50, 50));
+    protected final List<Character> rareCharacters;
 
-    protected final List<Character> epicCharacters = List.of();
+    protected final List<Character> epicCharacters;
 
-    protected final List<Character> legendaryCharacters = List.of();
-
-    //I think...
-    //We need...
-    //Some kind of record for all this!
+    protected final List<Character> legendaryCharacters;
+    //Potentially a builder class required for character and items.
 
 
     protected Shop(final GameEnvironment gameEnvironment) {
@@ -42,6 +35,15 @@ public abstract class Shop {
                 new Item("Steel Armour", 10, "Stamina", 30, true, gameEnvironment));
         rareItems = List.of(new Item("Good Stamina", 40, "Stamina", 40, false, gameEnvironment),
                 new Item("Good Perception", 40, "Perception", 40, false, gameEnvironment));
+        epicItems = List.of();
+        legendaryItems = List.of();
+
+        commonCharacters = List.of(new Character("Ranger", 2, 6, 30, 30),
+                new Character("Infantry", 6, 2, 30, 30));
+        rareCharacters = List.of(new Character("Thief", 5, 5, 50, 50));
+        epicCharacters = List.of();
+        legendaryCharacters = List.of();
+
     }
 
     protected Rarity getRarity() {
