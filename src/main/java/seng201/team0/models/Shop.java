@@ -8,13 +8,13 @@ public abstract class Shop {
     protected final GameEnvironment gameEnvironment;
     protected final Random random = new Random();
 
-    protected final List<Item> commonItems = List.of(new Item("Basic Stamina", 20, "Stamina", 20, false),
-            new Item("Basic Perception", 20, "Perception", 20, false),
-            new Item("Goggles", 10, "Perception", 30,true),
-            new Item("Steel Armour", 10, "Stamina", 30, true));
+    protected final List<Item> commonItems = List.of(new Item("Basic Stamina", 20, "Stamina", 20, false, gameEnvironment),
+            new Item("Basic Perception", 20, "Perception", 20, false, gameEnvironment),
+            new Item("Goggles", 10, "Perception", 30,true, gameEnvironment),
+            new Item("Steel Armour", 10, "Stamina", 30, true, gameEnvironment));
 
-    protected final List<Item> rareItems = List.of(new Item("Good Stamina", 40, "Stamina", 40, false),
-            new Item("Good Perception", 40, "Perception", 40, false));
+    protected final List<Item> rareItems = List.of(new Item("Good Stamina", 40, "Stamina", 40, false, gameEnvironment),
+            new Item("Good Perception", 40, "Perception", 40, false, gameEnvironment));
 
     protected final List<Item> epicItems = List.of(); //To be implemented
 

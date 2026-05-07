@@ -16,8 +16,7 @@ public class GameEnvironment {
     private Faction faction;
     private ArrayList<Item> inUse;
 
-    //Will probably need to add more fields to this constructor.
-    public GameEnvironment(Faction faction) {
+    public void setFaction(Faction faction){
         this.faction = faction;
     }
 

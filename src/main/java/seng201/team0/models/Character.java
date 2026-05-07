@@ -65,8 +65,7 @@ public class Character {
     public void setEquipment(Item item){
         if (heldItem == null){
             this.heldItem = item;
-            heldItem.setCharacter(this);
-            heldItem.use();  // implemented by individual item
+            heldItem.use(this);  // implemented by individual item
         }else{
             System.out.println(name + " already has an item");
         }
