@@ -15,10 +15,8 @@ public class MarketTest {
 
     @BeforeEach
     void setUpMarketTest() {
-        gameEnvironment = new GameEnvironment(testFaction);
+        gameEnvironment = new GameEnvironment();
         testMarket = new Market(gameEnvironment);
     }
 
-    @Test
-    void
 }

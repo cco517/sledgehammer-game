@@ -3,6 +3,7 @@ package seng201.team0.unittests.services;
 import seng201.team0.models.Character;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CharacterTest {
     private Character testCharacter;
+    private final GameEnvironment gameEnvironment = new GameEnvironment();
 
     @BeforeEach
     void setUpTestCharacter() {
@@ -68,10 +70,10 @@ public class CharacterTest {
     @Test
     void setEquipmentTest() {
         assertEquals(null, testCharacter.getHeldItem());
-        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true));
+        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true, gameEnvironment));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Shield", 10, "perception", 20, true));
+        testCharacter.setEquipment(new Item("Shield", 10, "perception", 20, true, gameEnvironment));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
     }
     @Test
@@ -79,7 +81,7 @@ public class CharacterTest {
         assertEquals(null, testCharacter.getHeldItem());
         testCharacter.removeEquipment();
         assertEquals(null, testCharacter.getHeldItem());
-        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true));
+        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true, gameEnvironment));
         testCharacter.removeEquipment();
         assertEquals(null, testCharacter.getHeldItem());
     }
