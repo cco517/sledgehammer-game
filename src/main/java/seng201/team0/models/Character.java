@@ -100,7 +100,13 @@ public class Character {
 
     public int getPerception() { return perception; }
 
-    public Item getHeldItem() { return heldItem; }
+    public Item getHeldItem() {
+        if (heldItem != null){
+            return heldItem;
+        }else{
+            System.out.println(name + "does not have an item");
+        }
+    }
 
     public int getExpeditionsInRow() { return expeditionsInRow; }
 
