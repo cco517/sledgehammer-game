@@ -7,6 +7,7 @@ import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 
 public class CharacterTest {
@@ -75,15 +76,23 @@ public class CharacterTest {
         assertEquals(50, testCharacter.getMaxStamina());
         testCharacter.setEquipment(new Item("Shield", 10, "perception", 20, true, gameEnvironment));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
+        assertEquals(50, testCharacter.getMaxStamina());
+        testCharacter.setEquipment(new Item("Stamina potion", 10, "stamina", 20, false, gameEnvironment));
+        assertEquals(70, testCharacter.getMaxStamina());
     }
     @Test
     void removeEquipment() {
-        assertEquals(null, testCharacter.getHeldItem());
         testCharacter.removeEquipment();
-        assertEquals(null, testCharacter.getHeldItem());
+        assertNull(testCharacter.getHeldItem());
         testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true, gameEnvironment));
+        assertEquals(50, testCharacter.getMaxStamina());
+        testCharacter.setEquipment(new Item("Stamina potion", 20, "stamina", 20, false, gameEnvironment));
+        assertEquals(70, testCharacter.getMaxStamina());
         testCharacter.removeEquipment();
-        assertEquals(null, testCharacter.getHeldItem());
+        assertNull(testCharacter.getHeldItem());
+        assertEquals(50, testCharacter.getMaxStamina());
+        testCharacter.removeTempItems();
+        assertEquals(30, testCharacter.getMaxStamina());
     }
     @Test
     void expeditionsTest() {

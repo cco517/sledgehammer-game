@@ -14,7 +14,6 @@ public class GameEnvironment {
     private String difficulty;
     private int gold = 0;
     private Faction faction;
-    private ArrayList<Item> inUse;
 
     public void setFaction(Faction faction){
         this.faction = faction;
@@ -34,14 +33,8 @@ public class GameEnvironment {
         this.factionName = faction;
     }
 
-    public void addInUse(Item item){
-        inUse.addLast(item);
-    }
-
-    public void clearItems(){
-        for (Item item : inUse){
-            item.unUse();
-        }
+    public void clearItems(){           //We will need to change this so that
+                                       //it loops over characters then calls their remove temp items function.
     }
 
 

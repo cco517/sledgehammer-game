@@ -18,28 +18,20 @@ public class Item{
         this.gameEnvironment = gameEnvironment;
     }
 
-    public void use(Character character) {
-        this.character = character;
-        if (!equippable) {
-            gameEnvironment.addInUse(this); // need to connect GameEnvironment
-            //Instead of connecting game environment,
-            // call use with character so that it sets it to the object.
-        } else { //Else needed?
-            switch (statType) {
-                case "stamina":
-                    character.increaseMaxStamina(statIncrease);
-                    break;
-                case "perception":
-                    character.increasePerception(statIncrease);
-            }
+    public void equip(Character character) { //This function should not be called
+        this.character = character;       // Instead call equip method within the character class
+        if (statType == "stamina") {
+            character.increaseMaxStamina(statIncrease);
+        } else {
+            character.increasePerception(statIncrease);
         }
     }
 
-    public void unUse(){
+
+    public void unequip() { // This should not be used if the item is equippable
         switch (statType) {
             case "stamina":
                 character.decreaseMaxStamina(statIncrease);
-                break;
             case "perception":
                 character.decreasePerception(statIncrease);
         }
@@ -48,4 +40,6 @@ public class Item{
     public String getName() { return name; }
 
     public int getPrice() { return price; }
+
+    public boolean getEquippableStatus() { return equippable; }
 }

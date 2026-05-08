@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
+
 public class Character {
 
     private String name;
@@ -10,6 +12,7 @@ public class Character {
     private final int pay;
     private int expeditionsInRow;
     private Item heldItem;
+    private ArrayList<Item> tempItems;
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -20,6 +23,7 @@ public class Character {
         this.pay = pay;
         this.heldItem = null;
         expeditionsInRow = 0;
+        this.tempItems = new ArrayList();
     }
 
     public void decreaseStamina(int damage) {
@@ -63,20 +67,33 @@ public class Character {
     }
 
     public void setEquipment(Item item){
-        if (heldItem == null){
-            this.heldItem = item;
-            heldItem.use(this);  // implemented by individual item
-        }else{
-            System.out.println(name + " already has an item");
+        if (item.getEquippableStatus()) {       //If its equippable
+            if (heldItem == null) {            //And there is no held item already
+                this.heldItem = item;
+                item.equip(this);     //Equip it and use the item
+            } else {
+                System.out.println(name + " already has an item");
+            }
+        } else {
+            tempItems.add(item);            //If not equippable use item and add to tempItems
+            item.equip(this);       //Then use the item
         }
     }
 
-    public void removeEquipment(){
+    public void removeEquipment() {
         if (heldItem != null){
-            heldItem.unUse();
+            heldItem.unequip();
+            heldItem = null;
         }else{
             System.out.println(name + " has no item");
         }
+    }
+
+    public void removeTempItems() {
+        for (Item item : tempItems) {
+            item.unequip();
+        }
+        tempItems.clear(); // Removes all items from array.
     }
 
     public void increaseExpeditions(){
@@ -104,9 +121,12 @@ public class Character {
         if (heldItem != null){
             return heldItem;
         }else{
-            System.out.println(name + "does not have an item");
+            System.out.println(name + " does not have an item");
+            return null;
         }
     }
+
+    public ArrayList<Item> getTempItems() { return tempItems; }
 
     public int getExpeditionsInRow() { return expeditionsInRow; }
 
