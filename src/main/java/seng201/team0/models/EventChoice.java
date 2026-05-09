@@ -11,9 +11,11 @@ public class EventChoice {
     private final ArrayList<ChoiceOption> penaltyOptions;
     private final Random random = new Random();
     private String message;
+    private final String description;
 
-    public EventChoice(int chanceOfSuccess, ArrayList<ChoiceOption> rewardOptions, ArrayList<ChoiceOption> penaltyOptions){
+    public EventChoice(int chanceOfSuccess, String description, ArrayList<ChoiceOption> rewardOptions, ArrayList<ChoiceOption> penaltyOptions){
         this.chanceOfSuccess = chanceOfSuccess;
+        this.description = description;
         this.rewardOptions = rewardOptions;
         this.penaltyOptions = penaltyOptions;
     }
@@ -64,5 +66,9 @@ public class EventChoice {
             }
         }
     }
+
+    public String getDescription(){ return description;}
+
+    public String getMessage(){return  message;}
 
 }
