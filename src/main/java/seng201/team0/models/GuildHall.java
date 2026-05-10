@@ -1,5 +1,8 @@
 package seng201.team0.models;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 public class GuildHall extends Shop {
 
     private final Faction faction;
@@ -9,27 +12,30 @@ public class GuildHall extends Shop {
     public GuildHall(GameEnvironment gameEnvironment) {
         super(gameEnvironment);
         this.faction = getGameEnvironment().getFaction();
-        getCharacters(availableCharacters);
+        createShopCharacters(availableCharacters);
     }
 
-    private void buyCharacter(Character character) {
+    public void buyCharacter(Character character) {
         int cost = character.getHiringCost();
         if (getGameEnvironment().getGold() >= cost) {
             faction.addToParty(character);
             getGameEnvironment().setGold(getGameEnvironment().getGold() - character.getHiringCost());
-            //Do not replace the item for balance reasons?
+            int index = Arrays.asList(availableCharacters).indexOf(character);
+            availableCharacters[index] = null;
         } else {
             System.out.printf("%s could not be purchased, insufficient funds.", character.getName());
         }
     }
 
-    private void getCharacters(Character[] availableCharacters) {
-        Rarity rarity = getRarity();
+    public void createShopCharacters(Character[] availableCharacters) {
+        Rarity rarity;
         for (int i = 0; i < availableCharacters.length; i++) {
+            rarity = getRarity();
             Character character = getCharacter(rarity);
             availableCharacters[i] = character;
+            Collections.shuffle(characterNames);
         } //Should we return the list of items
     }
 
-
+    public Character[] getAvailableCharacters() { return availableCharacters; }
 }

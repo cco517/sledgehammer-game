@@ -1,7 +1,6 @@
 package seng201.team0.models;
 
 public class Item{
-    private final GameEnvironment gameEnvironment;
     private String name;
     private int price;
     private Character character;
@@ -9,13 +8,12 @@ public class Item{
     private String statType;
     private boolean equippable;
 
-    public Item(String name, int price, String statType, int statIncrease, boolean equippable, final GameEnvironment gameEnvironment){
+    public Item(String name, int price, String statType, int statIncrease, boolean equippable){
         this.name = name;
         this.price = price;
         this.statIncrease = statIncrease;
         this.statType = statType;
         this.equippable = equippable;
-        this.gameEnvironment = gameEnvironment;
     }
 
     public void equip(Character character) { //This function should not be called

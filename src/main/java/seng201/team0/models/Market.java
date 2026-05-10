@@ -1,6 +1,7 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Market extends Shop {
@@ -11,24 +12,29 @@ public class Market extends Shop {
     public Market(GameEnvironment gameEnviroment) {
         super(gameEnviroment);
         this.faction = getGameEnvironment().getFaction();
-        getItem(availableItems);
+        createShopItems(availableItems);
     }
-    private void buyItem(Item item) {
+    public void buyItem(Item item) {
         int cost = item.getPrice();
         if (getGameEnvironment().getGold() >= cost) {
             faction.addToStorage(item);
             getGameEnvironment().setGold(getGameEnvironment().getGold() - item.getPrice());
+            int index = Arrays.asList(availableItems).indexOf(item);
+            availableItems[index] = null;
             //Do not replace the item.
         } else {
-            System.out.printf("%s could not be purchased, insufficient funds.", item);
+            System.out.printf("%s could not be purchased, insufficient funds.", item.getName());
         }
     }
-    private void getItem(Item[] availableItems) {
-        Rarity rarity = getRarity();
+    public void createShopItems(Item[] availableItems) {
+        Rarity rarity;
         for (int i = 0; i < availableItems.length; i++) {
+            rarity = getRarity();
             Item item = getItem(rarity);
             availableItems[i] = item;
-        } //Should we return the list of items
+        }
     }
+
+    public Item[] getAvailableItems() { return availableItems; }
 
 }

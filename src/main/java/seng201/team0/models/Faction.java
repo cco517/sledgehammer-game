@@ -22,24 +22,24 @@ public class Faction {
         this.storage = new ArrayList<Item>();
     }
 
-    public void addToParty(Character character) throws FactionException{
+    public void addToParty(Character character) throws FactionException {
         if (partySize + 1 > 5) {
             throw new FactionException("Too many characters in party. " + character + " could not be added.");
-        }
-        else {
+        } else {
             party.addLast(character);
             partySize++;
         }
     }
+
     public void addToReserves(Character character) throws FactionException {
         if (reservesSize + 1 > 5) {
-            throw new FactionException("Too many characters in reserves. " + character + " could not be added." );
-        }
-        else {
+            throw new FactionException("Too many characters in reserves. " + character + " could not be added.");
+        } else {
             reserves.addLast(character);
             reservesSize++;
         }
     }
+
     public void partyToReserves(Character character) {
         try {
             addToReserves(character);
@@ -49,6 +49,7 @@ public class Faction {
             System.out.println(e.getMessage());
         }
     }
+
     public void reservesToParty(Character character) {
         try {
             addToParty(character);
@@ -58,6 +59,7 @@ public class Faction {
             System.out.println(e.getMessage());
         }
     }
+
     //Again the function calling retire() will need to check the character is in the faction.
     public void retire(Character character) {
         if (party.contains(character)) {
@@ -73,11 +75,7 @@ public class Faction {
         storageSize++;
     }
 
-    // Yet to be implemented.
-//    public useItem(Item item) {
-//
-//    }
-//    public equipItem(Item item) {
-//
-//    }
+    public ArrayList<Item> getStorage() { return storage; }
+    public ArrayList<Character> getParty() { return party; }
+    public ArrayList<Character> getReserves() { return reserves; }
 }

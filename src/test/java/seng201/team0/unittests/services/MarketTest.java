@@ -3,20 +3,47 @@ package seng201.team0.unittests.services;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.*;
-import seng201.team0.models.Character;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 public class MarketTest {
-
     private Market testMarket;
+    private Item[] availableItems;
     private GameEnvironment gameEnvironment;
-    private Faction testFaction = new Faction("test");
+    private Faction testFaction = new Faction("Test Faction");
 
     @BeforeEach
     void setUpMarketTest() {
         gameEnvironment = new GameEnvironment();
+        gameEnvironment.setFaction(testFaction);
         testMarket = new Market(gameEnvironment);
+        gameEnvironment.setGold(30);
+        availableItems = testMarket.getAvailableItems();
+    }
+
+    @Test
+    void createShopItemsTest() {
+        assertEquals(5, availableItems.length);
+        for (Item item : availableItems) {
+            System.out.println(item);
+            assertInstanceOf(Item.class, item);
+            System.out.println(item.getName());
+        }
+    }
+    @Test
+    void buyItemTest() {
+        Item sword = new Item("Sword", 20, "Stamina", 20, true);
+        Item potion = new Item("Potion", 20, "Perception", 20, false);
+        availableItems[0] = sword;
+        availableItems[1] = potion;
+        testMarket.buyItem(sword);
+        assertEquals(10, gameEnvironment.getGold());
+        assertEquals(1, testFaction.getStorage().size());
+        assertEquals("Sword", testFaction.getStorage().getFirst().getName());
+        testMarket.buyItem(potion);
+        assertEquals(10, gameEnvironment.getGold());
+        assertEquals(1, testFaction.getStorage().size());
     }
 
 }

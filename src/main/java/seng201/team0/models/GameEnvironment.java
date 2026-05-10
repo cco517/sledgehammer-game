@@ -34,7 +34,7 @@ public class GameEnvironment {
     }
 
     public void clearItems(){           //We will need to change this so that
-                                       //it loops over characters then calls their remove temp items function.
+                                       // it loops over characters then calls their remove temp items function.
     }
 
 

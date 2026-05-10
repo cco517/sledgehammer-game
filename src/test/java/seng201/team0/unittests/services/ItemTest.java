@@ -19,9 +19,9 @@ public class ItemTest {
     @BeforeEach
     void setUpTestItem() {
         testCharacter = new Character("test", 0,0,0,0);
-        testItem1 = new Item("Armour", 20, "stamina", 20, true, gameEnvironment);
-        testItem2 = new Item("Perception potion", 20, "perception", 20, false, gameEnvironment);
-        testItem3 = new Item("Stamina potion", 20, "stamina", 20, false, gameEnvironment);
+        testItem1 = new Item("Armour", 20, "stamina", 20, true);
+        testItem2 = new Item("Perception potion", 20, "perception", 20, false);
+        testItem3 = new Item("Stamina potion", 20, "stamina", 20, false);
     }
     //Will need a working implementation of item to fun these tests.
     // (Must add game environment connectivity to item class).
