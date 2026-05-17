@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.7709030100334449" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.FactionScreenController">
+    <items>
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="312.5" minHeight="0.0" prefHeight="26.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="344.0" minHeight="0.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="10.0" prefHeight="65.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="7.5" prefHeight="17.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="10.0" prefHeight="95.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="6.5" prefHeight="17.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="10.0" prefHeight="77.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="10.0" prefHeight="72.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="346.0" minHeight="10.0" prefHeight="24.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" GridPane.columnIndex="4" />
+                <Label fx:id="factionNameLabel" text="Faction name:" GridPane.columnSpan="3">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                    <padding>
+                        <Insets left="20.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="goldLabel" text="Gold:" GridPane.columnIndex="3" GridPane.columnSpan="2">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label text="Party:" GridPane.rowIndex="1">
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Button fx:id="party1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="party2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv1Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv2Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM" />
+                <Button fx:id="inv3Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets right="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv6Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv7Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv8Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets right="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv9Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="42.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv4Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="42.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv10Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets right="30.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="inv5Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets right="30.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="party3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="party4Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="party5Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="reserve1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="reserve2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="reserve5Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="4" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="reserve3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="2" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Button fx:id="reserve4Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="3" GridPane.rowIndex="4" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Label text="Reserves:" GridPane.halignment="LEFT" GridPane.rowIndex="4" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="5.0" />
+                    </GridPane.margin>
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label text="Inventory:" GridPane.halignment="LEFT" GridPane.rowIndex="6" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <ComboBox fx:id="locationComboBox" prefWidth="150.0" promptText="Select location" GridPane.columnIndex="3" GridPane.columnSpan="2" GridPane.rowIndex="6">
+                    <GridPane.margin>
+                        <Insets left="20.0" />
+                    </GridPane.margin>
+                </ComboBox>
+                <Label fx:id="partyName1Label" text="Name:" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="partyName2Label" text="Name:" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="partyName3Label" text="Name:" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="partyName4Label" text="Name:" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="partyName5Label" text="Name:" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="resName1Label" text="Name:" GridPane.rowIndex="5">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="resName2Label" text="Name:" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="resName3Label" text="Name:" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="resName4Label" text="Name:" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+                <Label fx:id="resName5Label" text="Name:" GridPane.columnIndex="4" GridPane.rowIndex="5">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                    <padding>
+                        <Insets left="10.0" />
+                    </padding>
+                </Label>
+            </children>
+        </GridPane>
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="227.5" minHeight="10.0" prefHeight="160.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="227.5" minHeight="10.0" prefHeight="131.5" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="353.0" minHeight="10.0" prefHeight="42.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="372.0" minHeight="10.0" prefHeight="64.5" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="140.0" GridPane.rowIndex="3">
+                    <children>
+                        <Button fx:id="acceptButton" layoutX="41.0" layoutY="14.0" mnemonicParsing="false" text="Accept" AnchorPane.leftAnchor="41.0" AnchorPane.topAnchor="14.0" />
+                        <Label fx:id="errorMessageLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="42.0" prefHeight="17.0" prefWidth="120.0" textAlignment="CENTER">
+                            <font>
+                                <Font size="10.0" />
+                            </font>
+                        </Label>
+                    </children></AnchorPane>
+                <Button fx:id="marketButton" mnemonicParsing="false" text="Market" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="10.0" />
+                    </GridPane.margin>
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Button>
+                <Button fx:id="guildHallButton" mnemonicParsing="false" text="Guild Hall" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                    <GridPane.margin>
+                        <Insets right="10.0" top="10.0" />
+                    </GridPane.margin>
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Button>
+                <Label text="Selected item:" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                <Label fx:id="selectedItemStatBoostLabel" text="Stat boost:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets bottom="30.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedItemNameLabel" text="Name:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets bottom="60.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedItemStatTypeLabel" text="Stat type:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Button fx:id="itemUseButton" mnemonicParsing="false" text="Use" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets />
+                    </GridPane.margin>
+                </Button>
+                <Label fx:id="selectedItemEquippableLabel" text="Equippable:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="30.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label text="Selected character:" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets top="5.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterNameLabel" text="Name:" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets bottom="100.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterStaminaLabel" text="Stamina:" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets bottom="70.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterPerceptionLabel" text="Perception:" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets bottom="40.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterPayLabel" text="Pay:">
+                    <GridPane.margin>
+                        <Insets bottom="10.0" left="10.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterRarityLabel" text="Rarity:">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="20.0" />
+                    </GridPane.margin>
+                </Label>
+                <Label fx:id="selectedCharacterExpeditionsLabel" text="Expeditions:" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="50.0" />
+                    </GridPane.margin>
+                </Label>
+                <Button fx:id="retireButton" mnemonicParsing="false" text="Retire" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                    <GridPane.margin>
+                        <Insets bottom="10.0" />
+                    </GridPane.margin>
+                </Button>
+                <Label fx:id="selectedItemRarityLabel" text="Rarity:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <GridPane.margin>
+                        <Insets left="10.0" top="60.0" />
+                    </GridPane.margin>
+                </Label>
+            </children>
+        </GridPane>
+    </items>
+</SplitPane>

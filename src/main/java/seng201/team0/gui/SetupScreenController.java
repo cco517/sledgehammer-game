@@ -1,0 +1,134 @@
+package seng201.team0.gui;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import seng201.team0.models.Character;
+import seng201.team0.models.GameEnvironment;
+import seng201.team0.models.GuildHall;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SetupScreenController extends ScreenController {
+
+    @Override
+    public String getFxmlFile() { return "/fxml/setup_screen.fxml"; }
+
+    @Override
+    public String getName() { return "Setup Screen"; }
+
+    private GameEnvironment gameEnvironment;
+    private Character[] startCharacters = new Character[4];
+    private List<Character> chosenCharacters = new ArrayList<>();
+
+    public SetupScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
+
+    @FXML
+    private TextField enterFactionTextField;
+    @FXML
+    private Slider expeditionsSlider;
+    @FXML
+    private ComboBox<String> difficultyComboBox;
+    @FXML
+    private Button acceptButton;
+    @FXML
+    private Button character1Button;
+    @FXML
+    private Button character2Button;
+    @FXML
+    private Button character3Button;
+    @FXML
+    private Button character4Button;
+    @FXML
+    private Label name1Label;
+    @FXML
+    private Label name2Label;
+    @FXML
+    private Label name3Label;
+    @FXML
+    private Label name4Label;
+    @FXML
+    private Label stamina1Label;
+    @FXML
+    private Label stamina2Label;
+    @FXML
+    private Label stamina3Label;
+    @FXML
+    private Label stamina4Label;
+    @FXML
+    private Label perception1Label;
+    @FXML
+    private Label perception2Label;
+    @FXML
+    private Label perception3Label;
+    @FXML
+    private Label perception4Label;
+    @FXML
+    private Label numberOfSelectedAdventurersLabel;
+    @FXML
+    private Label errorMessageLabel;
+
+    @FXML
+    public void initialize() {
+        List<Button> characterButtons = List.of(character1Button, character2Button, character3Button, character4Button);
+        List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label);
+        List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label);
+        List<Label> perceptionLabels = List.of(perception1Label, perception2Label, perception3Label, perception4Label);
+
+
+        GuildHall guildHall = new GuildHall(gameEnvironment);
+        guildHall.createShopCharacters(startCharacters);
+        startCharacters = guildHall.getAvailableCharacters();
+        Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
+        numberOfSelectedAdventurersLabel.setText(chosenCharacters.size() + "/3");
+
+        for (int i = 0; i < startCharacters.length; i ++) {
+            nameLabels.get(i).setText(startCharacters[i].getName());
+            staminaLabels.get(i).setText(String.valueOf(startCharacters[i].getStamina()));
+            perceptionLabels.get(i).setText(String.valueOf(startCharacters[i].getPerception()));
+            ImageView imageView = new ImageView(image);
+            imageView.setFitHeight(50);
+            imageView.setFitWidth(50);
+            characterButtons.get(i).setGraphic(imageView);
+            int index = i;
+            characterButtons.get(i).setOnAction(event -> {
+                onCharacterButtonClicked(characterButtons.get(index), startCharacters[index]);
+            });
+        }
+        difficultyComboBox.getItems().addAll("Normal", "Hard");
+        acceptButton.setOnAction(event -> onAcceptButtonClicked());
+    }
+
+    private void onCharacterButtonClicked(Button characterButton, Character character) {
+        if (chosenCharacters.contains(character)) {
+            chosenCharacters.remove(character);
+            characterButton.setStyle("");
+            numberOfSelectedAdventurersLabel.setText(chosenCharacters.size() + "/3");
+        }
+        else {
+            if (chosenCharacters.size() < 3) {
+                chosenCharacters.add(character);
+                characterButton.setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+                numberOfSelectedAdventurersLabel.setText(chosenCharacters.size() + "/3");
+            }
+            else {
+                errorMessageLabel.setText("Too many characters selected");
+            }
+        }
+    }
+
+    private void onAcceptButtonClicked() {
+        if (difficultyComboBox.getValue() == null) {
+            errorMessageLabel.setText("Select difficulty");
+        } else if (enterFactionTextField.getText().isEmpty()) {
+            errorMessageLabel.setText("Enter faction name");
+        } else if (chosenCharacters.size() < 3) {
+            errorMessageLabel.setText("Not enough adventurers");
+        }
+        else {
+            gameEnvironment.onSetupComplete(enterFactionTextField.getText(), chosenCharacters, difficultyComboBox.getValue(), (int) expeditionsSlider.getValue());
+        }
+    }
+}

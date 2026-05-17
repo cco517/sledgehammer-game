@@ -1,7 +1,11 @@
 package seng201.team0.models;
 
+import seng201.team0.gui.ScreenNavigator;
+
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.List;
+
 
 /**
  * This class keeps track of variables and game state.
@@ -12,12 +16,19 @@ import java.util.Random;
 public class GameEnvironment {
     private final Random random = new Random();
     private String factionName;
-    private int expeditions;
-    private int currentExpedition;
+    private Character[] party = new Character[5];
+    private int currentExpeditions;
+    private int maxExpeditions;
+    private int currentExpedition = 0;
     private String difficulty;
     private int gold = 0;
     private Faction faction;
+    private ScreenNavigator navigator;
 
+    public GameEnvironment(ScreenNavigator navigator) {
+        this.navigator = navigator;
+
+    }
     public void setFaction(Faction faction){
         this.faction = faction;
     }
@@ -78,6 +89,18 @@ public class GameEnvironment {
 
     public void clearItems(){           //We will need to change this so that
                                        // it loops over characters then calls their remove temp items function.
+    }
+
+    public void onStartComplete() { navigator.launchSetupScreen(this); }
+
+    public void onSetupComplete(String factionName, List<Character> startCharacters, String difficulty, int maxExpeditions) {
+        this.factionName = factionName;
+        this.difficulty = difficulty;
+        this.maxExpeditions = maxExpeditions;
+        for (int i = 0; i < 3; i++) {
+            faction.addToParty(startCharacters.get(i));
+        }
+        navigator.launchFactionScreen(gameEnvitonment);
     }
 
 

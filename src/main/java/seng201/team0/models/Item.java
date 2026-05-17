@@ -5,10 +5,10 @@ public class Item{
     private int price;
     private Character character;
     private int statIncrease;
-    private String statType;
+    private Stat statType;
     private boolean equippable;
 
-    public Item(String name, int price, String statType, int statIncrease, boolean equippable){
+    public Item(String name, int price, Stat statType, int statIncrease, boolean equippable){
         this.name = name;
         this.price = price;
         this.statIncrease = statIncrease;
@@ -18,7 +18,7 @@ public class Item{
 
     public void equip(Character character) { //This function should not be called
         this.character = character;       // Instead call equip method within the character class
-        if (statType == "stamina") {
+        if (statType == Stat.STAMINA) {
             character.increaseMaxStamina(statIncrease);
         } else {
             character.increasePerception(statIncrease);
@@ -28,9 +28,9 @@ public class Item{
 
     public void unequip() { // This should not be used if the item is equippable
         switch (statType) {
-            case "stamina":
+            case Stat.STAMINA:
                 character.decreaseMaxStamina(statIncrease);
-            case "perception":
+            case Stat.PERCEPTION:
                 character.decreasePerception(statIncrease);
         }
     }
