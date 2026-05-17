@@ -38,7 +38,7 @@ public abstract class Shop {
         rareItems = List.of(new Item("Good Stamina", 40, "Stamina", 40, false),
                 new Item("Good Perception", 40, "Perception", 40, false));
         epicItems = List.of(new Item("Power Sword", 50, "Stamina", 60, true));
-        legendaryItems = List.of(new Item("Bat of Sahur", 70, "Stamina", 80, true));
+        legendaryItems = List.of(new Item("Bat of Ruhas", 70, "Stamina", 80, true));
 
         commonCharacters = List.of(new Character("Ranger", 20, 60, 30, 30),
                 new Character("Infantry", 60, 20, 30, 30));

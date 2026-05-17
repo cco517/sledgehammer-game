@@ -4,32 +4,29 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class EventChoice {
-    private int perception = 5; // temp number need to link with perception
+    private int perception;
     private int difficultyModifier = 10; // temp number need to link with difficulty
     private final int chanceOfSuccess;
-    private final ArrayList<ChoiceOption> rewardOptions;
-    private final ArrayList<ChoiceOption> penaltyOptions;
+    private final ArrayList<ChoiceOutcome> rewardOutcomes;
+    private final ArrayList<ChoiceOutcome> penaltyOutcomes;
     private final Random random = new Random();
     private String message;
     private final String description;
 
-    public EventChoice(int chanceOfSuccess, String description, ArrayList<ChoiceOption> rewardOptions, ArrayList<ChoiceOption> penaltyOptions){
+    public EventChoice(int chanceOfSuccess, String description, ArrayList<ChoiceOutcome> rewardOutcomes, ArrayList<ChoiceOutcome> penaltyOutcomes){
         this.chanceOfSuccess = chanceOfSuccess;
         this.description = description;
-        this.rewardOptions = rewardOptions;
-        this.penaltyOptions = penaltyOptions;
+        this.rewardOutcomes = rewardOutcomes;
+        this.penaltyOutcomes = penaltyOutcomes;
     }
 
-    public boolean partyWin(){
+    public boolean partyWin(Faction faction){
         int percentage = random.nextInt(0, 100);
-        if (percentage + perception >= chanceOfSuccess + difficultyModifier){
-            return true;
-        }
-        return false;
+        return (percentage + faction.getTotalPerception() >= chanceOfSuccess + difficultyModifier);
     }
 
-    public void doChoice(){
-        boolean win = partyWin();
+    public void doChoice(Faction faction){
+        boolean win = partyWin(faction);
         if (win){
             doReward();
         }else{
@@ -40,7 +37,7 @@ public class EventChoice {
     public void doReward(){
         int percentage = random.nextInt(0, 100);
         int chance = 0;
-        for (ChoiceOption reward : rewardOptions){
+        for (ChoiceOutcome reward : rewardOutcomes){
             chance += reward.getChance();
             if (percentage <= chance){
                 message = reward.getMessage(); // will display in javaFX when set up
@@ -52,7 +49,7 @@ public class EventChoice {
     public void doPenalty(){
         int percentage = random.nextInt(0, 100);
         int chance = 0;
-        for (ChoiceOption penalty : penaltyOptions){
+        for (ChoiceOutcome penalty : penaltyOutcomes){
             chance += penalty.getChance();
             if (percentage <= chance){
                 switch(penalty.getStat()) {

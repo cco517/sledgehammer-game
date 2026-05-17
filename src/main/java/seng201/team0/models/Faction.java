@@ -8,9 +8,9 @@ public class Faction {
     private String name;
     private ArrayList<Character> party;
     private ArrayList<Character> reserves;
-    private ArrayList<Item> storage; //Will need an item class.
+    private ArrayList<Item> storage;
     private int storageSize = 0;
-    private int partySize = 0;
+    private int partySize = 0;  // do we need partysize?
     private int reservesSize = 0;
     private int gold;
 
@@ -75,6 +75,13 @@ public class Faction {
         storageSize++;
     }
 
+    public int getTotalPerception() {
+        int totalPerception = 0;
+        for( int i = 0; i <= partySize; i++){
+            totalPerception += party.get(i).getPerception();
+        }
+        return totalPerception;
+    }
     public ArrayList<Item> getStorage() { return storage; }
     public ArrayList<Character> getParty() { return party; }
     public ArrayList<Character> getReserves() { return reserves; }

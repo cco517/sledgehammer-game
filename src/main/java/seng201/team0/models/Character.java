@@ -55,6 +55,10 @@ public class Character {
         decreaseStamina(amount); //This breaks if MaxStamina decreases by more than the character has left
     }
 
+    public void replenishStamina(){
+        stamina = maxStamina;
+    }
+
     public void increasePerception(int amount){
         perception += amount;
     }

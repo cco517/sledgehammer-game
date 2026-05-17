@@ -11,9 +11,11 @@ public class Event {
         this.choices = choices;
     }
 
-    public void choose(int i){
-        choices.get(i).doChoice();
+    public void choose(int i, Faction faction){
+        choices.get(i).doChoice(faction);
     }
+
+    public ArrayList<EventChoice> getChoices(){ return choices; }
 
     public String getEventDescription(){ return eventDescription;}
 }

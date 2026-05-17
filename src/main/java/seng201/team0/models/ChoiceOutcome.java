@@ -1,19 +1,19 @@
 package seng201.team0.models;
 
-public class ChoiceOption {
+public class ChoiceOutcome {
     private final String message;
     private final int chance;
     private final String stat;
     private final int change;
 
-    public ChoiceOption(String message, int chance, int change){
+    public ChoiceOutcome(String message, int chance, int change){
         this.message = message;
         this.chance = chance;
         this.stat = "gold";
         this.change = change;
     }
 
-    public ChoiceOption(String message, int chance, String stat, int change){
+    public ChoiceOutcome(String message, int chance, String stat, int change){
         this.message = message;
         this.chance = chance;
         this.stat = stat;
