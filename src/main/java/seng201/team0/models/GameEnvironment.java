@@ -40,12 +40,9 @@ public class GameEnvironment {
             Character character = party.get(i);
             character.replenishStamina();
             character.increaseExpeditions();
-            // remove potion effects
-            ArrayList<Item> tempItems = character.getTempItems();
-            for (int j = 0; j <= tempItems.size(); j++){
-                tempItems.get(j).unequip();
-            }
+            character.removeTempItems();
             // character might retire if expeditionInRow >= 3
+
             if (character.getExpeditionsInRow() >= 3){
                 int chanceOfRetirement = random.nextInt(1,10);
                 // 10% chance per expedition in row > 3

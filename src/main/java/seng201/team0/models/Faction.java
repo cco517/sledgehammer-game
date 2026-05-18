@@ -1,6 +1,7 @@
 package seng201.team0.models;
 import seng201.team0.exceptions.FactionException;
 
+import java.lang.classfile.instruction.CharacterRange;
 import java.util.ArrayList;
 
 public class Faction {
@@ -9,9 +10,6 @@ public class Faction {
     private ArrayList<Character> party;
     private ArrayList<Character> reserves;
     private ArrayList<Item> storage;
-    private int storageSize = 0;
-    private int partySize = 0;  // do we need partysize?
-    private int reservesSize = 0;
     private int gold;
 
 
@@ -23,20 +21,18 @@ public class Faction {
     }
 
     public void addToParty(Character character) throws FactionException {
-        if (partySize + 1 > 5) {
+        if (party.size() + 1 > 5) {
             throw new FactionException("Too many characters in party. " + character + " could not be added.");
         } else {
             party.addLast(character);
-            partySize++;
         }
     }
 
     public void addToReserves(Character character) throws FactionException {
-        if (reservesSize + 1 > 5) {
+        if (reserves.size() + 1 > 5) {
             throw new FactionException("Too many characters in reserves. " + character + " could not be added.");
         } else {
             reserves.addLast(character);
-            reservesSize++;
         }
     }
 
@@ -72,16 +68,33 @@ public class Faction {
 
     public void addToStorage(Item item) {
         storage.add(item);
-        storageSize++;
     }
 
     public int getTotalPerception() {
         int totalPerception = 0;
-        for( int i = 0; i <= partySize; i++){
-            totalPerception += party.get(i).getPerception();
+        for(Character character : party){
+            if (character.getStamina() != 0){
+                totalPerception += character.getPerception();
+            }
         }
         return totalPerception;
     }
+
+    public void resetNumberOfExpeditions(){
+        for(Character character : reserves){
+            character.resetExpeditions();
+        }
+    }
+
+    public Boolean isPartyAlive(){
+        for (Character character : party){
+            if (character.getStamina() == 0){
+                return false;
+            }
+        }
+        return true;
+    }
+
     public ArrayList<Item> getStorage() { return storage; }
     public ArrayList<Character> getParty() { return party; }
     public ArrayList<Character> getReserves() { return reserves; }

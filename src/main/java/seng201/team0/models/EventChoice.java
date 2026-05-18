@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class EventChoice {
-    private int perception;
     private int difficultyModifier = 10; // temp number need to link with difficulty
     private final int chanceOfSuccess;
     private final ArrayList<ChoiceOutcome> rewardOutcomes;
@@ -53,10 +52,10 @@ public class EventChoice {
             chance += penalty.getChance();
             if (percentage <= chance){
                 switch(penalty.getStat()) {
-                    case "gold":
+                    case GOLD:
                         message = penalty.getMessage(); // will display in javaFX when set up
                         // decrease gold by option.getchange()
-                    case "stamina":
+                    case STAMINA:
                         message = penalty.getMessage(); // will display in javaFX when set up
                         // decrease stamina by option.getchange()
                 }
