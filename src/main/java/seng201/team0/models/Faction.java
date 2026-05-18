@@ -1,6 +1,7 @@
 package seng201.team0.models;
 import seng201.team0.exceptions.FactionException;
 
+import java.lang.classfile.instruction.CharacterRange;
 import java.util.ArrayList;
 
 public class Faction {
@@ -71,11 +72,29 @@ public class Faction {
 
     public int getTotalPerception() {
         int totalPerception = 0;
-        for( int i = 0; i <= party.size(); i++){
-            totalPerception += party.get(i).getPerception();
+        for(Character character : party){
+            if (character.getStamina() != 0){
+                totalPerception += character.getPerception();
+            }
         }
         return totalPerception;
     }
+
+    public void resetNumberOfExpeditions(){
+        for(Character character : reserves){
+            character.resetExpeditions();
+        }
+    }
+
+    public Boolean isPartyAlive(){
+        for (Character character : party){
+            if (character.getStamina() == 0){
+                return false;
+            }
+        }
+        return true;
+    }
+
     public ArrayList<Item> getStorage() { return storage; }
     public ArrayList<Character> getParty() { return party; }
     public ArrayList<Character> getReserves() { return reserves; }

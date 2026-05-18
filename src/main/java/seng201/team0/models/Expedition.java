@@ -17,9 +17,10 @@ public class Expedition {
     }
 
     public void doExpedition(){
+        gameEnvironment.getFaction().resetNumberOfExpeditions();
         int numOfEvents = random.nextInt(5,7);
         for (int i = 0; i <= numOfEvents; i++){
-            if( getStamina() != 0){ // implement get stamina
+            if( gameEnvironment.getFaction().isPartyAlive()){ // implement get stamina
                 startEvent();
             }else{
                 break;

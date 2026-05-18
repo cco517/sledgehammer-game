@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class EventChoice {
-    private int perception;
     private int difficultyModifier = 10; // temp number need to link with difficulty
     private final int chanceOfSuccess;
     private final ArrayList<ChoiceOutcome> rewardOutcomes;
