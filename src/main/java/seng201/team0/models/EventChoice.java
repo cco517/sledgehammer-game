@@ -24,28 +24,29 @@ public class EventChoice {
         return (percentage + faction.getTotalPerception() >= chanceOfSuccess + difficultyModifier);
     }
 
-    public void doChoice(Faction faction){
-        boolean win = partyWin(faction);
+    public void doChoice(GameEnvironment gameEnvironment){
+        boolean win = partyWin(gameEnvironment.getFaction());
         if (win){
-            doReward();
+            doReward(gameEnvironment);
         }else{
-            doPenalty();
+            doPenalty(gameEnvironment);
         }
     }
 
-    public void doReward(){
+    public void doReward(GameEnvironment gameEnvironment){
         int percentage = random.nextInt(0, 100);
         int chance = 0;
         for (ChoiceOutcome reward : rewardOutcomes){
             chance += reward.getChance();
             if (percentage <= chance){
                 message = reward.getMessage(); // will display in javaFX when set up
-                // increase gold by option.getgold
+                gameEnvironment.setGold(gameEnvironment.getGold() + reward.getChange());
             }
         }
     }
 
-    public void doPenalty(){
+    public void doPenalty(GameEnvironment gameEnvironment){
+        Faction faction = gameEnvironment.getFaction();
         int percentage = random.nextInt(0, 100);
         int chance = 0;
         for (ChoiceOutcome penalty : penaltyOutcomes){
@@ -54,10 +55,11 @@ public class EventChoice {
                 switch(penalty.getStat()) {
                     case GOLD:
                         message = penalty.getMessage(); // will display in javaFX when set up
-                        // decrease gold by option.getchange()
+                        gameEnvironment.setGold(gameEnvironment.getGold() - penalty.getChange());
                     case STAMINA:
                         message = penalty.getMessage(); // will display in javaFX when set up
-                        // decrease stamina by option.getchange()
+                        int i = random.nextInt(0,faction.getParty().size());
+                        faction.getParty().get(i).decreaseStamina(penalty.getChange());
                 }
             }
         }

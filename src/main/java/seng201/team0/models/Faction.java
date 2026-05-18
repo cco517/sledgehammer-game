@@ -10,7 +10,6 @@ public class Faction {
     private ArrayList<Character> party;
     private ArrayList<Character> reserves;
     private ArrayList<Item> storage;
-    private int gold;
 
 
     public Faction(String name) {

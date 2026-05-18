@@ -17,7 +17,6 @@ public class GameEnvironment {
     private final Random random = new Random();
     private String factionName;
     private Character[] party = new Character[5];
-    private int currentExpeditions;
     private int maxExpeditions;
     private int currentExpedition = 0;
     private String difficulty;
