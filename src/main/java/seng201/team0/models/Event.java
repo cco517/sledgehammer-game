@@ -11,8 +11,8 @@ public class Event {
         this.choices = choices;
     }
 
-    public void choose(int i, Faction faction){
-        choices.get(i).doChoice(faction);
+    public void choose(int i, GameEnvironment gameEnvironment){
+        choices.get(i).doChoice(gameEnvironment);
     }
 
     public ArrayList<EventChoice> getChoices(){ return choices; }
