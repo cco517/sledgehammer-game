@@ -22,9 +22,10 @@ public class Expedition {
             if( getStamina() != 0){ // implement get stamina
                 startEvent();
             }else{
-                gameEnvironment.endExpedition();
+                break;
             }
         }
+        gameEnvironment.endExpedition();
     }
 
     public void startEvent(){
