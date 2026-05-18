@@ -3,17 +3,17 @@ package seng201.team0.models;
 public class ChoiceOutcome {
     private final String message;
     private final int chance;
-    private final String stat;
+    private final Stat stat;
     private final int change;
 
     public ChoiceOutcome(String message, int chance, int change){
         this.message = message;
         this.chance = chance;
-        this.stat = "gold";
+        this.stat = Stat.GOLD;
         this.change = change;
     }
 
-    public ChoiceOutcome(String message, int chance, String stat, int change){
+    public ChoiceOutcome(String message, int chance, Stat stat, int change){
         this.message = message;
         this.chance = chance;
         this.stat = stat;
@@ -24,7 +24,7 @@ public class ChoiceOutcome {
 
     public int getChance(){ return chance;}
 
-    public String getStat(){ return stat;}
+    public Stat getStat(){ return stat;}
 
     public int getChange(){ return change;}
 

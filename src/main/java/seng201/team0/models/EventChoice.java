@@ -53,10 +53,10 @@ public class EventChoice {
             chance += penalty.getChance();
             if (percentage <= chance){
                 switch(penalty.getStat()) {
-                    case "gold":
+                    case GOLD:
                         message = penalty.getMessage(); // will display in javaFX when set up
                         // decrease gold by option.getchange()
-                    case "stamina":
+                    case STAMINA:
                         message = penalty.getMessage(); // will display in javaFX when set up
                         // decrease stamina by option.getchange()
                 }

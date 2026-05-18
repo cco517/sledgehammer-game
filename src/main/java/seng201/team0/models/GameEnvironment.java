@@ -100,7 +100,7 @@ public class GameEnvironment {
         for (int i = 0; i < 3; i++) {
             faction.addToParty(startCharacters.get(i));
         }
-        navigator.launchFactionScreen(gameEnvitonment);
+        navigator.launchFactionScreen(this);
     }
 
 
