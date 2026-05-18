@@ -5,15 +5,13 @@ import java.util.Random;
 
 public class Expedition {
     private final Random random = new Random();
-    private String area;
+    private Area area;
     private ArrayList<Event> events;
     private GameEnvironment gameEnvironment;
-    private int expeditionNumber;
 
-    public Expedition(String area, GameEnvironment gameEnvironment){
+    public Expedition(Area area, GameEnvironment gameEnvironment){
         this.area = area;
         this.gameEnvironment = gameEnvironment;
-        this.expeditionNumber = gameEnvironment.getCurrentExpedition();
     }
 
     public void doExpedition(){
