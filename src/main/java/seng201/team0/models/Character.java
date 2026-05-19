@@ -108,7 +108,6 @@ public class Character {
         expeditionsInRow = 0;
     }
 
-
     public int getHiringCost() { return hiringCost; }
 
     public int getPay(){ return pay; }
