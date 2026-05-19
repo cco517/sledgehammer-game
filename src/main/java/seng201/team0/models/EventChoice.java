@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import seng201.team0.services.FactionService;
+
 import java.util.List;
 import java.util.Random;
 
@@ -19,10 +21,11 @@ public class EventChoice {
     }
 
     public boolean partyWin(GameEnvironment gameEnvironment){
+        FactionService factionService = gameEnvironment.getFactionService();
         Faction faction = gameEnvironment.getFaction();
         int difficultyModifier = gameEnvironment.getDifficultyModifier();
         int percentage = random.nextInt(0, 100);
-        return (percentage + faction.getTotalPerception() >= chanceOfSuccess + difficultyModifier);
+        return (percentage + factionService.getTotalPerception(faction) >= chanceOfSuccess + difficultyModifier);
     }
 
     public void doChoice(GameEnvironment gameEnvironment){
