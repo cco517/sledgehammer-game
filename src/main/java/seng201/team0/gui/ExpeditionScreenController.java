@@ -22,7 +22,7 @@ public class ExpeditionScreenController extends ScreenController {
 
     private ArrayList<Character> party;
 
-    Boolean selected = false;
+    Boolean selected;
 
     public ExpeditionScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
 
@@ -75,13 +75,15 @@ public class ExpeditionScreenController extends ScreenController {
     @FXML
     private Pane gridPane;
 
-    List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
-    List<ImageView> characterImages = List.of(character1ImageView, character2ImageView, character3ImageView, character4ImageView, character5ImageView);
-    List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label, name5Label);
-    List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
+
 
     @FXML
     public void initialize() {
+        selected = false;
+        List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
+        List<ImageView> characterImages = List.of(character1ImageView, character2ImageView, character3ImageView, character4ImageView, character5ImageView);
+        List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label, name5Label);
+        List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
 
         party = getGameEnvironment().getFaction().getParty();
         Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
@@ -98,8 +100,9 @@ public class ExpeditionScreenController extends ScreenController {
         }
         for (int i = 0; i < choiceButtons.size() - 1; i++){
             choiceButtons.get(i).setText(getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i).getDescription());
+            int index = i;
             choiceButtons.get(i).setOnAction(event -> {
-                onChoiceButtonClicked(choiceButtons.get(i), getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i));
+                onChoiceButtonClicked(choiceButtons.get(index), getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(index));
             });
         }
         gridPane.sceneProperty().addListener((obs, oldScene, scene) -> {
@@ -118,16 +121,13 @@ public class ExpeditionScreenController extends ScreenController {
         if (! selected){
             selected = true;
             outcomeMessageLabel.setText(choice.doChoice(getGameEnvironment()));
+            eventLabel.setText("Press SPACE to continue");
         }
     }
 
     public void onSpacePressed(){
         if (selected) {
-            selected = false;
-            getGameEnvironment().getExpedition().nextEvent();
-            for (int i = 0; i < choiceButtons.size() - 1; i++) {
-                choiceButtons.get(i).setText(getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i).getDescription());
-            }
+            initialize();
         }
     }
 
