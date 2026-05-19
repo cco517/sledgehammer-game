@@ -15,7 +15,7 @@ import java.util.List;
 public class ExpeditionScreenController extends ScreenController {
 
     @Override
-    public String getFxmlFile() { return "/fxml/expidetion_screen.fxml"; }
+    public String getFxmlFile() { return "/fxml/expedition.fxml"; }
 
     @Override
     public String getName() { return "Expedition Screen"; }
@@ -27,7 +27,7 @@ public class ExpeditionScreenController extends ScreenController {
     public ExpeditionScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
 
     @FXML
-    private Label expiditionNumberLabel;
+    private Label expeditionNumberLabel;
     @FXML
     private Label eventLabel;
     @FXML
@@ -87,7 +87,7 @@ public class ExpeditionScreenController extends ScreenController {
 
         party = getGameEnvironment().getFaction().getParty();
         Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
-        expiditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpedition()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
+        expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpedition()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         goldLabel.setText(String.valueOf(getGameEnvironment().getGold()));
 

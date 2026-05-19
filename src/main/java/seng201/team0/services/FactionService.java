@@ -33,7 +33,7 @@ public class FactionService {
         }
     }
 
-    private void addToParty(Faction faction, Character character) throws FactionException {
+    public void addToParty(Faction faction, Character character) throws FactionException {
         if (faction.getParty().size() >= 5) {
             throw new FactionException("Too many characters in party: " + character);
         }
