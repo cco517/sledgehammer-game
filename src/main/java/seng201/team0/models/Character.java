@@ -111,6 +111,8 @@ public class Character {
 
     public int getHiringCost() { return hiringCost; }
 
+    public int getPay(){ return pay; }
+
     public String getName() {
         return name;
     }

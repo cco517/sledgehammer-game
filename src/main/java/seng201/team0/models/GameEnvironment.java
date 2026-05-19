@@ -35,14 +35,18 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
-        if (currentExpedition < maxExpeditions){
-            Expedition expedition = new Expedition(area, this);
-            expedition.doExpedition();
+        if(faction.getTotalPay() <= gold){
+            if (currentExpedition < maxExpeditions){
+                faction.payCharacters(this);
+                Expedition expedition = new Expedition(area, this);
+                expedition.doExpedition();
+            }else{
+                //end game
+            }
         }else{
-            //end game
+            // message player not enough gold
         }
     }
-
 
     public void endExpedition(){
         ArrayList<Character> party = faction.getParty();
