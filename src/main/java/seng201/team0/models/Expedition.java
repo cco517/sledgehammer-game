@@ -11,26 +11,27 @@ public class Expedition {
     private final GameEnvironment gameEnvironment;
     private final EventCreator eventCreator = new EventCreator();
     private Event currentEvent;
+    private Faction faction;
+    FactionService factionService = new FactionService();
+    int totalNumOfEvents;
+    int currentNumOfEvent = 1;
 
     public Expedition(Area area, GameEnvironment gameEnvironment) {
         this.area = area;
         this.gameEnvironment = gameEnvironment;
+        faction = gameEnvironment.getFaction();
+        FactionService factionService = gameEnvironment.getFactionService();
+        totalNumOfEvents = random.nextInt(5, 7);
+        currentEvent = eventCreator.createEvent(area);
     }
 
-    public void doExpedition() {
-
-        Faction faction = gameEnvironment.getFaction();
-        FactionService factionService = gameEnvironment.getFactionService();
-        factionService.resetNumberOfExpeditions(faction);
-        int numOfEvents = random.nextInt(5, 7);
-        for (int i = 0; i < numOfEvents; i++) {
-            if (!factionService.isPartyAlive(faction)) {
-                break;
-            }
+    public void nextEvent() {
+        currentNumOfEvent ++;
+        if (!factionService.isPartyAlive(faction)) {
+            //end game
+        } else if (currentNumOfEvent < totalNumOfEvents) {
             currentEvent = eventCreator.createEvent(area);
-            startEvent();
         }
-
         // End expedition
         gameEnvironment.endExpedition();
     }

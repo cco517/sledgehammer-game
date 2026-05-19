@@ -26,6 +26,7 @@ public class GameEnvironment {
     private Faction faction;
     private ScreenNavigator navigator;
     private Area area;
+    private Expedition expedition;
     private final FactionService factionService = new FactionService();
     private final CharacterService characterService = new CharacterService();
 
@@ -43,8 +44,9 @@ public class GameEnvironment {
         if(factionService.getTotalPay(faction) <= gold){
             if (currentExpedition < maxExpeditions){
                 factionService.payCharacters(faction, this);
-                Expedition expedition = new Expedition(area, this);
-                expedition.doExpedition();
+                expedition = new Expedition(area, this);
+                factionService.resetNumberOfExpeditions(faction);
+
             }else{
                 //end game
             }
@@ -101,6 +103,12 @@ public class GameEnvironment {
     public void setGold(int gold) {
         this.gold = gold;
     }
+
+    public int getCurrentExpedition(){return currentExpedition; }
+
+    public int getMaxExpeditions(){return maxExpeditions; }
+
+    public Expedition getExpedition() {return expedition; }
 
     public int getDifficultyModifier() {
         switch (difficulty) {
