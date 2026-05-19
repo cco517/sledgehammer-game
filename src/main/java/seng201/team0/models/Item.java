@@ -43,4 +43,10 @@ public class Item{
     public int getPrice() { return price; }
 
     public boolean getEquippableStatus() { return equippable; }
+
+    public Stat getStatType() { return statType; }
+
+    public int getStatIncrease() { return statIncrease; }
+
+
 }
