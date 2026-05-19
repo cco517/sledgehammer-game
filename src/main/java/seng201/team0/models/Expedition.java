@@ -19,14 +19,12 @@ public class Expedition {
 
     public void doExpedition() {
 
-        // Cache references (cleaner + faster + easier to read)
         Faction faction = gameEnvironment.getFaction();
         FactionService factionService = gameEnvironment.getFactionService();
 
         // Reset expedition counters
         factionService.resetNumberOfExpeditions(faction);
 
-        // FIX: correct loop condition (no off-by-one bug)
         int numOfEvents = random.nextInt(5, 7);
 
         for (int i = 0; i < numOfEvents; i++) {
