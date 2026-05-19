@@ -15,10 +15,10 @@ public class Expedition {
     }
 
     public void doExpedition(){
-        gameEnvironment.getFaction().resetNumberOfExpeditions();
+        gameEnvironment.getFactionService().resetNumberOfExpeditions(gameEnvironment.getFaction());
         int numOfEvents = random.nextInt(5,7);
         for (int i = 0; i <= numOfEvents; i++){
-            if( gameEnvironment.getFaction().isPartyAlive()){
+            if( gameEnvironment.getFactionService().isPartyAlive(gameEnvironment.getFaction())){
                 startEvent();
             }else{
                 break;

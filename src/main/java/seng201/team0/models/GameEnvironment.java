@@ -1,6 +1,7 @@
 package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.services.FactionService;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -24,6 +25,7 @@ public class GameEnvironment {
     private Faction faction;
     private ScreenNavigator navigator;
     private Area area;
+    private final FactionService factionService = new FactionService();
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -36,9 +38,9 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
-        if(faction.getTotalPay() <= gold){
+        if(factionService.getTotalPay(faction) <= gold){
             if (currentExpedition < maxExpeditions){
-                faction.payCharacters(this);
+                factionService.payCharacters(faction, this);
                 Expedition expedition = new Expedition(area, this);
                 expedition.doExpedition();
             }else{
@@ -63,7 +65,7 @@ public class GameEnvironment {
                 int chanceOfRetirement = random.nextInt(1,10);
                 // 10% chance per expedition in row > 3
                 if (chanceOfRetirement + (character.getExpeditionsInRow() - 3) >= 10){
-                    faction.retire(character);
+                    factionService.retire(faction, character);
                     // notify player of retirement
                 }
             }
@@ -111,6 +113,8 @@ public class GameEnvironment {
         }
     }
 
+    public FactionService getFactionService() { return factionService; }
+
 
     public void setArea(Area area){ this.area = area; }
 
@@ -129,10 +133,11 @@ public class GameEnvironment {
         this.difficulty = difficulty;
         this.maxExpeditions = maxExpeditions;
         for (int i = 0; i < 3; i++) {
-            faction.addToParty(startCharacters.get(i));
+            factionService.addToParty(faction, startCharacters.get(i));
         }
         navigator.launchFactionScreen(this);
     }
+
 
 
 }
