@@ -7,6 +7,7 @@ import javafx.scene.image.ImageView;
 import seng201.team0.models.Character;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.GuildHall;
+import seng201.team0.models.Shop;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,9 +77,8 @@ public class SetupScreenController extends ScreenController {
         List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label);
         List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label);
         List<Label> perceptionLabels = List.of(perception1Label, perception2Label, perception3Label, perception4Label);
+        GuildHall guildHall = (GuildHall) gameEnvironment.getGuildHall();
 
-
-        GuildHall guildHall = new GuildHall(gameEnvironment);
         guildHall.createShopCharacters(startCharacters);
         startCharacters = guildHall.getAvailableCharacters();
         Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
