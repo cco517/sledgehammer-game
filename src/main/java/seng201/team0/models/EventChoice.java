@@ -11,7 +11,6 @@ public class EventChoice {
     private final List<ChoiceOutcome> rewardOutcomes;
     private final List<ChoiceOutcome> penaltyOutcomes;
     private final Random random = new Random();
-    private String message;
     private final String description;
     private final CharacterService characterService = new CharacterService();
 
@@ -30,28 +29,29 @@ public class EventChoice {
         return (percentage + factionService.getTotalPerception(faction) >= chanceOfSuccess + difficultyModifier);
     }
 
-    public void doChoice(GameEnvironment gameEnvironment){
+    public String doChoice(GameEnvironment gameEnvironment){
         boolean win = partyWin(gameEnvironment);
         if (win){
-            doReward(gameEnvironment);
+            return doReward(gameEnvironment);
         }else{
-            doPenalty(gameEnvironment);
+            return doPenalty(gameEnvironment);
         }
     }
 
-    public void doReward(GameEnvironment gameEnvironment){
+    public String doReward(GameEnvironment gameEnvironment){
         int percentage = random.nextInt(0, 100);
         int chance = 0;
         for (ChoiceOutcome reward : rewardOutcomes){
             chance += reward.getChance();
             if (percentage <= chance){
-                message = reward.getMessage(); // will display in javaFX when set up
                 gameEnvironment.setGold(gameEnvironment.getGold() + reward.getChange());
+                return reward.getMessage();
             }
         }
+        return "";
     }
 
-    public void doPenalty(GameEnvironment gameEnvironment){
+    public String doPenalty(GameEnvironment gameEnvironment){
         Faction faction = gameEnvironment.getFaction();
         int percentage = random.nextInt(0, 100);
         int chance = 0;
@@ -60,19 +60,21 @@ public class EventChoice {
             if (percentage <= chance){
                 switch(penalty.getStat()) {
                     case GOLD:
-                        message = penalty.getMessage(); // will display in javaFX when set up
                         gameEnvironment.setGold(gameEnvironment.getGold() - penalty.getChange());
+                        return penalty.getMessage();
                     case STAMINA:
-                        message = penalty.getMessage(); // will display in javaFX when set up
                         int i = random.nextInt(0,faction.getParty().size());
                         characterService.decreaseStamina(faction.getParty().get(i), penalty.getChange());
+                        return penalty.getMessage();
+                    default:
+                        return "";
                 }
             }
         }
+        return "";
     }
 
     public String getDescription(){ return description;}
 
-    public String getMessage(){return  message;}
 
 }

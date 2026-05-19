@@ -48,4 +48,10 @@ public class Expedition {
         // display choices with:
         // currentEvent.getChoices()
     }
+
+    public int getTotalNumOfEvents(){return totalNumOfEvents; }
+
+    public int getCurrentNumOfEvent(){return currentNumOfEvent; }
+
+    public Event getCurrentEvent(){ return currentEvent; }
 }
