@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import seng201.team0.models.GameEnvironment;
 
@@ -39,6 +40,16 @@ public class ScreenNavigator {
 
     public void launchFactionScreen(GameEnvironment gameEnvironment) {
         ScreenController controller = new FactionScreenController(gameEnvironment);
+        launchScreen(controller);
+    }
+
+    public void launchMarketScreen(GameEnvironment gameEnvironment) {
+        ScreenController controller = new MarketScreenController(gameEnvironment);
+        launchScreen(controller);
+    }
+
+    public void launchGuildHallScreen(GameEnvironment gameENvironment) {
+        ScreenController controller = new GuildHallScreenController(gameEnvironment);
         launchScreen(controller);
     }
 
