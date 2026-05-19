@@ -10,7 +10,6 @@ public class Faction {
     private ArrayList<Character> party;
     private ArrayList<Character> reserves;
     private ArrayList<Item> storage;
-    private int gold;
 
 
     public Faction(String name) {
@@ -66,6 +65,12 @@ public class Faction {
         System.out.println(character + ", " + name + " thanks you for your service");
     }
 
+    public void payCharacters(GameEnvironment gameEnvironment){
+        for (Character character : party){
+            gameEnvironment.setGold(gameEnvironment.getGold() - character.getPay());
+        }
+    }
+
     public void addToStorage(Item item) {
         storage.add(item);
     }
@@ -78,6 +83,14 @@ public class Faction {
             }
         }
         return totalPerception;
+    }
+
+    public int getTotalPay(){
+        int totalPay = 0;
+        for (Character character : party){
+            totalPay += character.getPay();
+        }
+        return totalPay;
     }
 
     public void resetNumberOfExpeditions(){
