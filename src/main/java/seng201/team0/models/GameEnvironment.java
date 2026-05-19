@@ -15,8 +15,6 @@ import java.util.List;
 
 public class GameEnvironment {
     private final Random random = new Random();
-    private String factionName;
-    private Character[] party = new Character[5];
     private Shop market;
     private Shop guildHall;
     private int maxExpeditions;
@@ -95,7 +93,6 @@ public class GameEnvironment {
     public void onStartComplete() { navigator.launchSetupScreen(this); }
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, String difficulty, int maxExpeditions) {
-        this.factionName = factionName;
         this.faction = new Faction(factionName);
         this.difficulty = difficulty;
         this.maxExpeditions = maxExpeditions;
