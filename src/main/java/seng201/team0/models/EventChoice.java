@@ -1,17 +1,17 @@
 package seng201.team0.models;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class EventChoice {
     private final int chanceOfSuccess;
-    private final ArrayList<ChoiceOutcome> rewardOutcomes;
-    private final ArrayList<ChoiceOutcome> penaltyOutcomes;
+    private final List<ChoiceOutcome> rewardOutcomes;
+    private final List<ChoiceOutcome> penaltyOutcomes;
     private final Random random = new Random();
     private String message;
     private final String description;
 
-    public EventChoice(int chanceOfSuccess, String description, ArrayList<ChoiceOutcome> rewardOutcomes, ArrayList<ChoiceOutcome> penaltyOutcomes){
+    public EventChoice(int chanceOfSuccess, String description, List<ChoiceOutcome> rewardOutcomes, List<ChoiceOutcome> penaltyOutcomes){
         this.chanceOfSuccess = chanceOfSuccess;
         this.description = description;
         this.rewardOutcomes = rewardOutcomes;
