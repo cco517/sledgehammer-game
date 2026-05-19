@@ -17,6 +17,8 @@ public class GameEnvironment {
     private final Random random = new Random();
     private String factionName;
     private Character[] party = new Character[5];
+    private Shop market;
+    private Shop guildHall;
     private int maxExpeditions;
     private int currentExpedition = 0;
     private String difficulty;
@@ -26,7 +28,8 @@ public class GameEnvironment {
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
-
+        this.market = new Market(this);
+        this.guildHall = new GuildHall(this);
     }
     public void setFaction(Faction faction){
         this.faction = faction;
@@ -62,8 +65,8 @@ public class GameEnvironment {
 
             }
         }
-        // refresh market
-        // refresh guild hall
+        refreshMarket();
+        refreshGuildHall();
         currentExpedition ++;
     }
 
@@ -71,26 +74,29 @@ public class GameEnvironment {
         return faction;
     }
 
+    public Shop getMarket(){ return market; }
+
+    public Shop getGuildHall(){ return guildHall; }
+
     public int getGold() { return gold;}
 
     public void setGold(int gold) {
         this.gold = gold;
     }
 
-    public int getCurrentExpedition(){ return currentExpedition; }
-
-    public void setFactionName(String faction) {
-        this.factionName = faction;
+    public void refreshMarket(){
+        this.market = new Market(this);
     }
 
-    public void clearItems(){           //We will need to change this so that
-                                       // it loops over characters then calls their remove temp items function.
+    public void refreshGuildHall(){
+        this.guildHall = new GuildHall(this);
     }
 
     public void onStartComplete() { navigator.launchSetupScreen(this); }
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, String difficulty, int maxExpeditions) {
         this.factionName = factionName;
+        this.faction = new Faction(factionName);
         this.difficulty = difficulty;
         this.maxExpeditions = maxExpeditions;
         for (int i = 0; i < 3; i++) {
