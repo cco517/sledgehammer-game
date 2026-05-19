@@ -8,26 +8,51 @@ import seng201.team0.models.Faction;
 
 public class FactionService {
 
-    public void addToParty(Faction faction, Character character) throws FactionException {
+    public void swap(Faction faction, Character selectedCharacter, Character swappedCharacter) throws FactionException {
+
+        boolean selectedInParty = faction.getParty().contains(selectedCharacter);
+        boolean swappedInParty = faction.getParty().contains(swappedCharacter);
+        // If we are swapping with null just move selectedCharacter to opposite group
+        if (swappedCharacter == null) {
+            if (faction.getParty().contains(selectedCharacter)) {
+                partyToReserves(faction, selectedCharacter);
+            } else if (faction.getReserves().contains(selectedCharacter)) {
+                reservesToParty(faction, selectedCharacter);
+            }
+            return;
+        }
+        if (selectedInParty == swappedInParty) {
+            return;
+        }
+        if (selectedInParty) {
+            partyToReserves(faction, selectedCharacter);
+            reservesToParty(faction, swappedCharacter);
+        } else {
+            reservesToParty(faction, selectedCharacter);
+            partyToReserves(faction, swappedCharacter);
+        }
+    }
+
+    private void addToParty(Faction faction, Character character) throws FactionException {
         if (faction.getParty().size() >= 5) {
             throw new FactionException("Too many characters in party: " + character);
         }
         faction.getParty().add(character);
     }
 
-    public void addToReserves(Faction faction, Character character) throws FactionException {
+    private void addToReserves(Faction faction, Character character) throws FactionException {
         if (faction.getReserves().size() >= 5) {
             throw new FactionException("Too many characters in reserves: " + character);
         }
         faction.getReserves().add(character);
     }
 
-    public void partyToReserves(Faction faction, Character character) throws FactionException {
+    private void partyToReserves(Faction faction, Character character) throws FactionException {
         faction.getParty().remove(character);
         addToReserves(faction, character);
     }
 
-    public void reservesToParty(Faction faction, Character character) throws FactionException {
+    private void reservesToParty(Faction faction, Character character) throws FactionException {
         faction.getReserves().remove(character);
         addToParty(faction, character);
     }
@@ -78,5 +103,24 @@ public class FactionService {
             }
         }
         return false;
+    }
+
+    public void useItem(Item item, Character character, Faction faction) {
+        if (character.getHeldItem() != null) {
+            character.setEquipment(item);
+        } else {
+            Item oldItem = character.getHeldItem();
+            character.removeEquipment();
+            addToStorage(faction, oldItem);
+            character.setEquipment(item);
+        }
+    }
+
+    public boolean isInParty(Faction faction, Character character) {
+        return faction.getParty().contains(character);
+    }
+
+    public boolean isInReserves(Faction faction, Character character) {
+        return faction.getReserves().contains(character);
     }
 }
