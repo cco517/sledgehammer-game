@@ -338,7 +338,7 @@
                         <Insets bottom="10.0" left="10.0" />
                     </GridPane.margin>
                 </Label>
-                <Label fx:id="selectedCharacterRarityLabel" text="Rarity:">
+                <Label fx:id="selectedCharacterHeldItemLabel" text="Held Item:">
                     <GridPane.margin>
                         <Insets left="10.0" top="20.0" />
                     </GridPane.margin>
@@ -353,11 +353,6 @@
                         <Insets bottom="10.0" />
                     </GridPane.margin>
                 </Button>
-                <Label fx:id="selectedItemRarityLabel" text="Rarity:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                    <GridPane.margin>
-                        <Insets left="10.0" top="60.0" />
-                    </GridPane.margin>
-                </Label>
             </children>
         </GridPane>
     </items>

@@ -24,4 +24,5 @@ public class Faction {
     public ArrayList<Item> getStorage() { return storage; }
     public ArrayList<Character> getParty() { return party; }
     public ArrayList<Character> getReserves() { return reserves; }
+    public String getName() { return name; }
 }
