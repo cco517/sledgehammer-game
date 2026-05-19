@@ -102,6 +102,10 @@ public class GameEnvironment {
         this.gold = gold;
     }
 
+    public int getCurrentExpedition(){return currentExpedition; }
+
+    public int getMaxExpeditions(){return maxExpeditions; }
+
     public int getDifficultyModifier() {
         switch (difficulty) {
             case Difficulty.EASY:
