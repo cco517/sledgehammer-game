@@ -32,7 +32,8 @@ public class Character {
                 this.heldItem = item;
                 item.equip(this);     //Equip it and use the item
             } else {
-                System.out.println(name + " already has an item");
+                removeEquipment();
+                setEquipment(item);
             }
         } else {
             tempItems.add(item);            //If not equippable use item and add to tempItems
