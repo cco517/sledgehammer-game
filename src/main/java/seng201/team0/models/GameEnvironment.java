@@ -98,16 +98,19 @@ public class GameEnvironment {
         this.gold = gold;
     }
 
-    public int getDifficultyModifier(){
-        switch (difficulty){
+    public int getDifficultyModifier() {
+        switch (difficulty) {
             case Difficulty.EASY:
                 return 10;
             case Difficulty.MEDIUM:
                 return 20;
             case Difficulty.HARD:
                 return 30;
+            default:
+                return 0;
         }
     }
+
 
     public void setArea(Area area){ this.area = area; }
 
