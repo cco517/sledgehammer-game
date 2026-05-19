@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import seng201.team0.services.FactionService;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -7,17 +9,19 @@ import java.util.List;
 public class Market extends Shop {
 
     private final Faction faction;
+    private final FactionService factionService;
     private Item[] availableItems = new Item[5];
 
     public Market(GameEnvironment gameEnviroment) {
         super(gameEnviroment);
         this.faction = getGameEnvironment().getFaction();
+        this.factionService = getGameEnvironment().getFactionService();
         createShopItems(availableItems);
     }
     public void buyItem(Item item) {
         int cost = item.getPrice();
         if (getGameEnvironment().getGold() >= cost) {
-            faction.addToStorage(item);
+            factionService.addToStorage(faction, item);
             getGameEnvironment().setGold(getGameEnvironment().getGold() - item.getPrice());
             int index = Arrays.asList(availableItems).indexOf(item);
             availableItems[index] = null;

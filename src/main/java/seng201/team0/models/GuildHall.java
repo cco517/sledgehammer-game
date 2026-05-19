@@ -1,16 +1,20 @@
 package seng201.team0.models;
 
+import seng201.team0.services.FactionService;
+
 import java.util.Arrays;
 import java.util.Collections;
 
 public class GuildHall extends Shop {
 
     private final Faction faction;
+    private final FactionService factionService;
     private Character[] availableCharacters = new Character[5];
 
 
     public GuildHall(GameEnvironment gameEnvironment) {
         super(gameEnvironment);
+        this.factionService = getGameEnvironment().getFactionService();
         this.faction = getGameEnvironment().getFaction();
         createShopCharacters(availableCharacters);
     }
@@ -18,7 +22,7 @@ public class GuildHall extends Shop {
     public void buyCharacter(Character character) {
         int cost = character.getHiringCost();
         if (getGameEnvironment().getGold() >= cost) {
-            faction.addToParty(character);
+            factionService.addToParty(faction, character);
             getGameEnvironment().setGold(getGameEnvironment().getGold() - character.getHiringCost());
             int index = Arrays.asList(availableCharacters).indexOf(character);
             availableCharacters[index] = null;
