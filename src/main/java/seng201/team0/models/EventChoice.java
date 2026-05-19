@@ -1,5 +1,6 @@
 package seng201.team0.models;
 
+import seng201.team0.services.CharacterService;
 import seng201.team0.services.FactionService;
 
 import java.util.List;
@@ -12,6 +13,7 @@ public class EventChoice {
     private final Random random = new Random();
     private String message;
     private final String description;
+    private final CharacterService characterService = new CharacterService();
 
     public EventChoice(int chanceOfSuccess, String description, List<ChoiceOutcome> rewardOutcomes, List<ChoiceOutcome> penaltyOutcomes){
         this.chanceOfSuccess = chanceOfSuccess;
@@ -63,7 +65,7 @@ public class EventChoice {
                     case STAMINA:
                         message = penalty.getMessage(); // will display in javaFX when set up
                         int i = random.nextInt(0,faction.getParty().size());
-                        faction.getParty().get(i).decreaseStamina(penalty.getChange());
+                        characterService.decreaseStamina(faction.getParty().get(i), penalty.getChange());
                 }
             }
         }

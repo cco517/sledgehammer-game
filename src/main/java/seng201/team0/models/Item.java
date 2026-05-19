@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import seng201.team0.services.CharacterService;
+
 public class Item{
     private String name;
     private int price;
@@ -7,6 +9,7 @@ public class Item{
     private int statIncrease;
     private Stat statType;
     private boolean equippable;
+    private final CharacterService characterService = new CharacterService();
 
     public Item(String name, int price, Stat statType, int statIncrease, boolean equippable){
         this.name = name;
@@ -19,9 +22,9 @@ public class Item{
     public void equip(Character character) { //This function should not be called
         this.character = character;       // Instead call equip method within the character class
         if (statType == Stat.STAMINA) {
-            character.increaseMaxStamina(statIncrease);
+            characterService.increaseMaxStamina(character, statIncrease);
         } else {
-            character.increasePerception(statIncrease);
+            characterService.increasePerception(character, statIncrease);
         }
     }
 
@@ -29,9 +32,9 @@ public class Item{
     public void unequip() { // This should not be used if the item is equippable
         switch (statType) {
             case Stat.STAMINA:
-                character.decreaseMaxStamina(statIncrease);
+                characterService.decreaseMaxStamina(character, statIncrease);
             case Stat.PERCEPTION:
-                character.decreasePerception(statIncrease);
+                characterService.decreasePerception(character, statIncrease);
         }
     }
 

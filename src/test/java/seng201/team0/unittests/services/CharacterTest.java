@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 import seng201.team0.models.Stat;
+import seng201.team0.services.CharacterService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 public class CharacterTest {
     private Character testCharacter;
     private final GameEnvironment gameEnvironment = new GameEnvironment(null);
+    private final CharacterService characterService = new CharacterService();
 
     @BeforeEach
     void setUpTestCharacter() {
@@ -23,50 +25,50 @@ public class CharacterTest {
     @Test
     void decreaseStaminaTest() {
         assertEquals(30, testCharacter.getStamina());
-        testCharacter.decreaseStamina(30);
+        characterService.decreaseStamina(testCharacter, 30);
         assertEquals(0, testCharacter.getStamina());
-        testCharacter.decreaseStamina(10);
+        characterService.decreaseStamina(testCharacter, 10);
         assertEquals(0, testCharacter.getStamina());
     }
     @Test
     void decreaseMaxStaminaTest() {
         assertEquals(30, testCharacter.getMaxStamina());
-        testCharacter.decreaseMaxStamina(10);
+        characterService.decreaseMaxStamina(testCharacter, 10);
         assertEquals(20, testCharacter.getMaxStamina());
         assertEquals(20, testCharacter.getStamina());
-        testCharacter.decreaseMaxStamina(30);
+        characterService.decreaseMaxStamina(testCharacter, 30);
         assertEquals(0, testCharacter.getMaxStamina());
         assertEquals(0, testCharacter.getStamina());
     }
     @Test
     void increaseStaminaTest() {
         assertEquals(30, testCharacter.getStamina());
-        testCharacter.increaseStamina(30);
+        characterService.increaseStamina(testCharacter, 30);
         assertEquals(30, testCharacter.getStamina());
         assertEquals(30, testCharacter.getMaxStamina());
-        testCharacter.decreaseStamina(30);
-        testCharacter.increaseStamina(20);
+        characterService.decreaseStamina(testCharacter, 30);
+        characterService.increaseStamina(testCharacter, 20);
         assertEquals(20, testCharacter.getStamina());
         assertEquals(30, testCharacter.getMaxStamina());
     }
     @Test
     void increaseMaxStaminaTest() {
-        testCharacter.increaseMaxStamina(10);
+        characterService.increaseMaxStamina(testCharacter, 10);
         assertEquals(40, testCharacter.getMaxStamina());
         assertEquals(40, testCharacter.getStamina());
-        testCharacter.decreaseStamina(20);
-        testCharacter.increaseMaxStamina(10);
+        characterService.decreaseStamina(testCharacter, 20);
+        characterService.increaseMaxStamina(testCharacter, 10);
         assertEquals(50, testCharacter.getMaxStamina());
         assertEquals(30, testCharacter.getStamina());
     }
     @Test
     void PerceptionTest() {
         assertEquals(30, testCharacter.getPerception());
-        testCharacter.increasePerception(10);
+        characterService.increasePerception(testCharacter, 10);
         assertEquals(40, testCharacter.getPerception());
-        testCharacter.decreasePerception(10);
+        characterService.decreasePerception(testCharacter, 10);
         assertEquals(30, testCharacter.getPerception());
-        testCharacter.decreasePerception(50);
+        characterService.decreasePerception(testCharacter, 50);
         assertEquals(0, testCharacter.getPerception());
     }
     @Test

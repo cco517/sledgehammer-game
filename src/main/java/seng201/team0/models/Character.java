@@ -26,50 +26,6 @@ public class Character {
         this.tempItems = new ArrayList();
     }
 
-    public void decreaseStamina(int damage) {
-        stamina -= damage;
-        if (stamina < 0) {
-           stamina =  0;
-        }
-    }
-
-    public void increaseStamina(int heal) {
-        stamina += heal;
-        if (stamina > maxStamina) {
-            stamina = maxStamina;
-        }
-    }
-
-// could use increase stat class instead as they will be similar
-
-    public void increaseMaxStamina(int amount) {
-        maxStamina += amount;
-        increaseStamina(amount);
-    }
-
-    public void decreaseMaxStamina(int amount) {
-        maxStamina -= amount;
-        if (maxStamina < 0) {
-            maxStamina = 0;
-        }
-        decreaseStamina(amount); //This breaks if MaxStamina decreases by more than the character has left
-    }
-
-    public void replenishStamina(){
-        stamina = maxStamina;
-    }
-
-    public void increasePerception(int amount){
-        perception += amount;
-    }
-
-    public void decreasePerception(int amount){
-        perception -= amount;
-        if (perception < 0){
-            perception = 0;
-        }
-    }
-
     public void setEquipment(Item item){
         if (item.getEquippableStatus()) {       //If its equippable
             if (heldItem == null) {            //And there is no held item already
@@ -98,6 +54,10 @@ public class Character {
             item.unequip();
         }
         tempItems.clear(); // Removes all items from array.
+    }
+
+    public void die(){
+
     }
 
     public void increaseExpeditions(){
@@ -136,4 +96,13 @@ public class Character {
     public int getExpeditionsInRow() { return expeditionsInRow; }
 
     public void setName(String name) { this.name = name; }
+
+    public void setExpeditionsInRow(int expeditionsInRow) {this.expeditionsInRow = expeditionsInRow;}
+
+    public void setStamina(int stamina){this.stamina = stamina; }
+
+    public void setMaxStamina(int maxStamina){this.maxStamina = maxStamina; }
+
+    public void setPerception(int perception){this.perception = perception; }
+
 }

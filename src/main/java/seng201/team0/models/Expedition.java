@@ -21,15 +21,9 @@ public class Expedition {
 
         Faction faction = gameEnvironment.getFaction();
         FactionService factionService = gameEnvironment.getFactionService();
-
-        // Reset expedition counters
         factionService.resetNumberOfExpeditions(faction);
-
         int numOfEvents = random.nextInt(5, 7);
-
         for (int i = 0; i < numOfEvents; i++) {
-
-            // Check if party is still alive
             if (!factionService.isPartyAlive(faction)) {
                 break;
             }

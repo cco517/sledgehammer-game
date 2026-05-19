@@ -4,6 +4,8 @@ import java.util.List;
 
 public class ChoiceCreator {
 
+    // Regular choices
+
     public EventChoice runAway(int chanceOfSuccess) {
         return new EventChoice(chanceOfSuccess, "Run Away", List.of(new ChoiceOutcome("You successfully escape", 90, 0),
                                                                                 new ChoiceOutcome("You escaped and stole 15 gold!", 10, 15)),
@@ -31,5 +33,14 @@ public class ChoiceCreator {
                                                                                 new ChoiceOutcome("They agree to a truce and you both move on", 70, 0)),
                                                                         List.of(new ChoiceOutcome("They would rather speak with actions then words and attack", 80,Stat.STAMINA, 8),
                                                                                 new ChoiceOutcome("They punch your adventurer in the face and continue", 20,Stat.STAMINA, 2)));
+    }
+
+    // Ship choices
+
+    public EventChoice fixHyperDrive(int chanceOfSuccess) {
+        return new EventChoice(chanceOfSuccess, "Fix it yourself", List.of(new ChoiceOutcome("You're so convincing they agree to give you their golden pocket watch as a token of friendship", 20, 25),
+                                                                                     new ChoiceOutcome("They agree to a truce and you both move on", 70, 0)),
+                                                                             List.of(new ChoiceOutcome("They would rather speak with actions then words and attack", 80,Stat.STAMINA, 8),
+                                                                                     new ChoiceOutcome("They punch your adventurer in the face and continue", 20,Stat.STAMINA, 2)));
     }
 }
