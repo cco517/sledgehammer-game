@@ -1,6 +1,7 @@
 package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.services.CharacterService;
 import seng201.team0.services.FactionService;
 
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ public class GameEnvironment {
     private ScreenNavigator navigator;
     private Area area;
     private final FactionService factionService = new FactionService();
+    private final CharacterService characterService = new CharacterService();
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -56,7 +58,7 @@ public class GameEnvironment {
         // Reset each character in party
         for (int i = 0; i <= party.size(); i++){
             Character character = party.get(i);
-            character.replenishStamina();
+            characterService.replenishStamina(character);
             character.increaseExpeditions();
             character.removeTempItems();
             // character might retire if expeditionInRow >= 3
@@ -74,9 +76,9 @@ public class GameEnvironment {
             if (chanceOfSkillIncrease == 1){
                 int skill = random.nextInt(0,1);
                 if (skill == 0){
-                    character.increaseMaxStamina(currentExpedition); // increase by expedition number
+                    characterService.increaseMaxStamina(character, currentExpedition); // increase by expedition number
                 } else{
-                    character.increasePerception(currentExpedition);
+                    characterService.increasePerception(character, currentExpedition);
                 }
 
             }
