@@ -23,6 +23,7 @@ public class GameEnvironment {
     private int gold = 0;
     private Faction faction;
     private ScreenNavigator navigator;
+    private Area area;
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -32,6 +33,16 @@ public class GameEnvironment {
     public void setFaction(Faction faction){
         this.faction = faction;
     }
+
+    public void startExpedition(){
+        if (currentExpedition < maxExpeditions){
+            Expedition expedition = new Expedition(area, this);
+            expedition.doExpedition();
+        }else{
+            //end game
+        }
+    }
+
 
     public void endExpedition(){
         ArrayList<Character> party = faction.getParty();
@@ -81,6 +92,8 @@ public class GameEnvironment {
     public void setGold(int gold) {
         this.gold = gold;
     }
+
+    public void setArea(Area area){ this.area = area; }
 
     public void refreshMarket(){
         this.market = new Market(this);
