@@ -1,9 +1,14 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 public class CharacterCreator {
+    protected final List<String> characterNames = new ArrayList<>(List.of("Kram", "Caasi", "Nhoj", "Mas",
+                                                                                    "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
+                                                                                    "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam"));
+
     protected final List<String> commonCharacters = List.of("Ranger", "Infantry");
     protected final List<String> rareCharacters = List.of("Thief");
     protected final List<String> epicCharacters = List.of("Space Marine Biologist");

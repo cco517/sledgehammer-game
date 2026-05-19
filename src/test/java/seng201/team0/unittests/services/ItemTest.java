@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import seng201.team0.models.Character;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
+import seng201.team0.models.Stat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -13,15 +14,15 @@ public class ItemTest {
     private Item testItem1;
     private Item testItem2;
     private Item testItem3;
-    private final GameEnvironment gameEnvironment = new GameEnvironment();
+    private final GameEnvironment gameEnvironment = new GameEnvironment(null);
     private Character testCharacter;
 
     @BeforeEach
     void setUpTestItem() {
         testCharacter = new Character("test", 0,0,0,0);
-        testItem1 = new Item("Armour", 20, "stamina", 20, true);
-        testItem2 = new Item("Perception potion", 20, "perception", 20, false);
-        testItem3 = new Item("Stamina potion", 20, "stamina", 20, false);
+        testItem1 = new Item("Armour", 20, Stat.STAMINA, 20, true);
+        testItem2 = new Item("Perception potion", 20, Stat.PERCEPTION, 20, false);
+        testItem3 = new Item("Stamina potion", 20, Stat.STAMINA, 20, false);
     }
     //Will need a working implementation of item to fun these tests.
     // (Must add game environment connectivity to item class).

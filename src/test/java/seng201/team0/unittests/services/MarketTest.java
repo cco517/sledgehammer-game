@@ -15,7 +15,7 @@ public class MarketTest {
 
     @BeforeEach
     void setUpMarketTest() {
-        gameEnvironment = new GameEnvironment();
+        gameEnvironment = new GameEnvironment(null);
         gameEnvironment.setFaction(testFaction);
         testMarket = new Market(gameEnvironment);
         gameEnvironment.setGold(30);
@@ -33,8 +33,8 @@ public class MarketTest {
     }
     @Test
     void buyItemTest() {
-        Item sword = new Item("Sword", 20, "Stamina", 20, true);
-        Item potion = new Item("Potion", 20, "Perception", 20, false);
+        Item sword = new Item("Sword", 20, Stat.STAMINA, 20, true);
+        Item potion = new Item("Potion", 20, Stat.PERCEPTION, 20, false);
         availableItems[0] = sword;
         availableItems[1] = potion;
         testMarket.buyItem(sword);

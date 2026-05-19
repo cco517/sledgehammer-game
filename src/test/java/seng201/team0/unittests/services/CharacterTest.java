@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
+import seng201.team0.models.Stat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -12,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class CharacterTest {
     private Character testCharacter;
-    private final GameEnvironment gameEnvironment = new GameEnvironment();
+    private final GameEnvironment gameEnvironment = new GameEnvironment(null);
 
     @BeforeEach
     void setUpTestCharacter() {
@@ -71,22 +72,22 @@ public class CharacterTest {
     @Test
     void setEquipmentTest() {
         assertEquals(null, testCharacter.getHeldItem());
-        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true));
+        testCharacter.setEquipment(new Item("Sword", 10, Stat.STAMINA, 20, true));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Shield", 10, "perception", 20, true));
+        testCharacter.setEquipment(new Item("Shield", 10, Stat.PERCEPTION, 20, true));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Stamina potion", 10, "stamina", 20, false));
+        testCharacter.setEquipment(new Item("Stamina potion", 10, Stat.STAMINA, 20, false));
         assertEquals(70, testCharacter.getMaxStamina());
     }
     @Test
     void removeEquipment() {
         testCharacter.removeEquipment();
         assertNull(testCharacter.getHeldItem());
-        testCharacter.setEquipment(new Item("Sword", 10, "stamina", 20, true));
+        testCharacter.setEquipment(new Item("Sword", 10, Stat.STAMINA, 20, true));
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Stamina potion", 20, "stamina", 20, false));
+        testCharacter.setEquipment(new Item("Stamina potion", 20, Stat.STAMINA, 20, false));
         assertEquals(70, testCharacter.getMaxStamina());
         testCharacter.removeEquipment();
         assertNull(testCharacter.getHeldItem());

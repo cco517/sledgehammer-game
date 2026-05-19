@@ -17,9 +17,6 @@ public abstract class Shop {
             "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
             "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam"));
 
-    //Potentially a builder class required for character and items.
-
-
     public Shop(final GameEnvironment gameEnvironment) {
         this.gameEnvironment = gameEnvironment;
     }

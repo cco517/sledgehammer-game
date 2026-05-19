@@ -19,7 +19,7 @@ public class GuildHallTest {
 
     @BeforeEach
     void setGuildHallTest() {
-        gameEnvironment = new GameEnvironment();
+        gameEnvironment = new GameEnvironment(null);
         gameEnvironment.setFaction(testFaction);
         testGuildHall = new GuildHall(gameEnvironment);
         availableCharacters = testGuildHall.getAvailableCharacters();
