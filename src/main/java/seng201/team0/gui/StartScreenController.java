@@ -7,8 +7,6 @@ import seng201.team0.models.GameEnvironment;
 
 public class StartScreenController extends ScreenController{
 
-    private GameEnvironment gameEnviroment;
-
     public StartScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
 
     @Override
@@ -22,15 +20,21 @@ public class StartScreenController extends ScreenController{
 
     @FXML
     public void initialize() {
-        startPane.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.SPACE) {
-                onSpacePressed();
-            }
+
+        startPane.sceneProperty().addListener((obs, oldScene, scene) -> {
+            if (scene == null) return;
+            scene.setOnKeyPressed(event -> {
+                switch (event.getCode()) {
+                    case SPACE -> onSpacePressed();
+                    default -> {}
+                }
+            });
+            scene.getRoot().requestFocus();
         });
     }
 
     @FXML
     private void onSpacePressed() {
-        gameEnviroment.onStartComplete();
+        getGameEnvironment().onStartComplete();
     }
 }
