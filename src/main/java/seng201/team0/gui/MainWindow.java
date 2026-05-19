@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import seng201.team0.models.GameEnvironment;
 
 import java.io.IOException;
 
@@ -21,16 +22,12 @@ public class MainWindow extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws IOException {
-        FXMLLoader baseLoader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-        Parent root = baseLoader.load();
 
-        MainController baseController = baseLoader.getController();
-        baseController.init(primaryStage);
+        ScreenNavigator navigator = new ScreenNavigator(primaryStage);
 
-        primaryStage.setTitle("SENG201 Example App");
-        Scene scene = new Scene(root, 600, 400);
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        GameEnvironment gameEnvironment = new GameEnvironment(navigator);
+
+        navigator.launchStartScreen(gameEnvironment);
     }
 
     /**
