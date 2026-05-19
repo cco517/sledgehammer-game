@@ -108,6 +108,8 @@ public class Faction {
         return true;
     }
 
+    public void setName(String name){ this.name = name; }
+
     public ArrayList<Item> getStorage() { return storage; }
     public ArrayList<Character> getParty() { return party; }
     public ArrayList<Character> getReserves() { return reserves; }

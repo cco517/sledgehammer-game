@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class EventChoice {
-    private int difficultyModifier = 10; // temp number need to link with difficulty
     private final int chanceOfSuccess;
     private final ArrayList<ChoiceOutcome> rewardOutcomes;
     private final ArrayList<ChoiceOutcome> penaltyOutcomes;
@@ -19,13 +18,15 @@ public class EventChoice {
         this.penaltyOutcomes = penaltyOutcomes;
     }
 
-    public boolean partyWin(Faction faction){
+    public boolean partyWin(GameEnvironment gameEnvironment){
+        Faction faction = gameEnvironment.getFaction();
+        int difficultyModifier = gameEnvironment.getDifficultyModifier();
         int percentage = random.nextInt(0, 100);
         return (percentage + faction.getTotalPerception() >= chanceOfSuccess + difficultyModifier);
     }
 
     public void doChoice(GameEnvironment gameEnvironment){
-        boolean win = partyWin(gameEnvironment.getFaction());
+        boolean win = partyWin(gameEnvironment);
         if (win){
             doReward(gameEnvironment);
         }else{
