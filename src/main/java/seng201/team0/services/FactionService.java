@@ -112,7 +112,7 @@ public class FactionService {
     }
 
     public void useItem(Item item, Character character, Faction faction) {
-        if (character.getHeldItem() != null) {
+        if (character.getHeldItem() == null) {
             character.setEquipment(item);
         } else {
             Item oldItem = character.getHeldItem();
