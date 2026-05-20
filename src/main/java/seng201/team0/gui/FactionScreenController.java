@@ -277,7 +277,7 @@ public class FactionScreenController extends ScreenController {
 
         Character clicked = getGameEnvironment().getFaction().getReserves().get(index);
 
-        if (clicked == null) {
+        if (selectedCharacter == null) {
 
             selectedCharacter = clicked;
 
@@ -396,7 +396,6 @@ public class FactionScreenController extends ScreenController {
                     onInventoryButtonPressed(inventoryButtons, index)
             );
             updateCharacter(selectedCharacter);
-            updateInventoryButtons(inventoryButtons);
         }
     }
 

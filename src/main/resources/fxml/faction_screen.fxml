@@ -69,47 +69,77 @@
                     <GridPane.margin>
                         <Insets left="10.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
-                <Button fx:id="inv2Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM" />
+                <Button fx:id="inv2Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
+               <font>
+                  <Font size="7.0" />
+               </font></Button>
                 <Button fx:id="inv3Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
                     <GridPane.margin>
                         <Insets right="10.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv6Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <GridPane.margin>
                         <Insets left="10.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv7Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <GridPane.margin>
                         <Insets />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv8Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <GridPane.margin>
                         <Insets right="10.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv9Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <GridPane.margin>
                         <Insets left="42.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv4Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
                     <GridPane.margin>
                         <Insets left="42.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv10Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" GridPane.valignment="CENTER">
                     <GridPane.margin>
                         <Insets right="30.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="inv5Button" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6" GridPane.valignment="BOTTOM">
                     <GridPane.margin>
                         <Insets right="30.0" />
                     </GridPane.margin>
+               <font>
+                  <Font size="7.0" />
+               </font>
                 </Button>
                 <Button fx:id="party3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="70.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                     <GridPane.margin>

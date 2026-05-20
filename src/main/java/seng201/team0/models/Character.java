@@ -33,7 +33,7 @@ public class Character {
                 item.equip(this);     //Equip it and use the item
             } else {
                 removeEquipment();
-                setEquipment(item);
+                heldItem = item;
             }
         } else {
             tempItems.add(item);            //If not equippable use item and add to tempItems
