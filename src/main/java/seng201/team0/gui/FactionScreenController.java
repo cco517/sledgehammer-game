@@ -16,6 +16,8 @@ import java.util.Objects;
 public class FactionScreenController extends ScreenController {
 
     @FXML
+    private Label errorMessageLabel;
+    @FXML
     private Label factionNameLabel;
     @FXML
     private Label goldLabel;
@@ -307,7 +309,12 @@ public class FactionScreenController extends ScreenController {
         getGameEnvironment().onGuildHallButtonClicked();
     }
     private void onAcceptButtonClicked() {
-        getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
+        if (locationComboBox.getValue() != null) {
+            getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
+        }
+        else {
+            errorMessageLabel.setText("Select area");
+        }
     }
 }
 
