@@ -10,7 +10,8 @@ public class EventCreator {
     protected final List<String> regularEvents = List.of("Pirates", "Aliens", "DistressSignal", "ImperialRaid", "Ruins", "SystemInstability", "UnknownPresence",
             "AbandonedCache", "HostileContact", "AnomalousPhenomenon");
     protected final List<String> moonEvents = List.of("CraterField", "AbandonedBase", "LowGravityDrift", "LunarSignal", "MoonInstability");
-    protected final List<String> planetEvents = List.of("VolcanicZone", "AncientRuins", "HostileEcosystem", "ResourceField", "PlanetaryDisturbance");
+    protected final List<String> planetEvents = List.of("VolcanicZone", "AncientRuins", "HostileEcosystem", "ResourceField", "PlanetaryDisturbance", "CrystalCanyons",
+            "MeteorCrashSite", "ToxicGasFields", "CollapsedMiningColony", "MoltenCoreExpedition");
     protected final List<String> shipEvents = List.of("Hyperdrive", "DerelictShip", "Anomaly", "SpaceStation");
 
     public Event createEvent(Area area){
@@ -144,48 +145,93 @@ public class EventCreator {
                             )
                     );
             case "VolcanicZone" ->
-                    new Event("You enter an unstable volcanic region rich with rare minerals",
+                    new Event("You enter an unstable volcanic region overflowing with rare minerals",
                             List.of(
-                                    choiceCreator.exploreHazard(90),
-                                    choiceCreator.scanSurface(50),
-                                    choiceCreator.investigate(80),
-                                    choiceCreator.evade(80)
+                                    choiceCreator.crossLavaFields(85),
+                                    choiceCreator.harvestVolatileGas(80),
+                                    choiceCreator.mineCrystalVeins(75),
+                                    choiceCreator.evade(60)
                             )
                     );
             case "AncientRuins" ->
-                    new Event("You discover ancient ruins buried beneath alien soil",
+                    new Event("Ancient alien vaults lie buried beneath the planet surface",
                             List.of(
-                                    choiceCreator.investigateCrater(50),
-                                    choiceCreator.studyArtifact(60),
-                                    choiceCreator.salvage(70),
-                                    choiceCreator.sacrifice(90)
+                                    choiceCreator.raidAncientVault(95),
+                                    choiceCreator.descendIntoCaverns(80),
+                                    choiceCreator.searchMeteorImpact(70),
+                                    choiceCreator.evade(65)
                             )
                     );
             case "HostileEcosystem" ->
-                    new Event("The environment itself seems hostile and unpredictable",
+                    new Event("Violent storms and dangerous wildlife cover the resource-rich terrain",
                             List.of(
-                                    choiceCreator.evade(50),
-                                    choiceCreator.exploreHazard(80),
-                                    choiceCreator.forceThrough(100),
-                                    choiceCreator.attemptRepair(80)
+                                    choiceCreator.stripMineSurface(85),
+                                    choiceCreator.crossLavaFields(90),
+                                    choiceCreator.mineCrystalVeins(75),
+                                    choiceCreator.evade(55)
                             )
                     );
             case "ResourceField" ->
-                    new Event("A rich surface resource field is detected nearby",
+                    new Event("Scanners detect enormous underground resource deposits",
                             List.of(
-                                    choiceCreator.salvage(90),
-                                    choiceCreator.scanSurface(40),
-                                    choiceCreator.scout(60),
-                                    choiceCreator.investigate(80)
+                                    choiceCreator.stripMineSurface(80),
+                                    choiceCreator.mineCrystalVeins(70),
+                                    choiceCreator.searchMeteorImpact(85),
+                                    choiceCreator.harvestVolatileGas(90)
                             )
                     );
             case "PlanetaryDisturbance" ->
-                    new Event("Strange seismic activity disrupts the surrounding area",
+                    new Event("Seismic instability tears through a region packed with valuable resources",
                             List.of(
-                                    choiceCreator.overchargeSystems(90),
-                                    choiceCreator.evade(100),
-                                    choiceCreator.investigate(70),
-                                    choiceCreator.scanSurface(50)
+                                    choiceCreator.descendIntoCaverns(85),
+                                    choiceCreator.searchMeteorImpact(75),
+                                    choiceCreator.harvestVolatileGas(95),
+                                    choiceCreator.crossLavaFields(80)
+                            )
+                    );
+            case "CrystalCanyons" ->
+                    new Event("Massive crystal formations stretch across dangerous canyon systems",
+                            List.of(
+                                    choiceCreator.mineCrystalVeins(70),
+                                    choiceCreator.descendIntoCaverns(85),
+                                    choiceCreator.crossLavaFields(90),
+                                    choiceCreator.evade(60)
+                            )
+                    );
+            case "MeteorCrashSite" ->
+                    new Event("A recent meteor strike may contain valuable exotic materials",
+                            List.of(
+                                    choiceCreator.searchMeteorImpact(75),
+                                    choiceCreator.stripMineSurface(85),
+                                    choiceCreator.harvestVolatileGas(95),
+                                    choiceCreator.evade(50)
+                            )
+                    );
+            case "ToxicGasFields" ->
+                    new Event("Dense toxic gas clouds cover a highly valuable extraction zone",
+                            List.of(
+                                    choiceCreator.harvestVolatileGas(80),
+                                    choiceCreator.mineCrystalVeins(85),
+                                    choiceCreator.descendIntoCaverns(90),
+                                    choiceCreator.evade(55)
+                            )
+                    );
+            case "CollapsedMiningColony" ->
+                    new Event("A destroyed mining colony may still contain untouched resources",
+                            List.of(
+                                    choiceCreator.stripMineSurface(75),
+                                    choiceCreator.raidAncientVault(90),
+                                    choiceCreator.searchMeteorImpact(80),
+                                    choiceCreator.descendIntoCaverns(70)
+                            )
+                    );
+            case "MoltenCoreExpedition" ->
+                    new Event("Sensors reveal valuable materials close to the planet's unstable core",
+                            List.of(
+                                    choiceCreator.crossLavaFields(85),
+                                    choiceCreator.harvestVolatileGas(90),
+                                    choiceCreator.mineCrystalVeins(80),
+                                    choiceCreator.raidAncientVault(100)
                             )
                     );
             case "CraterField" ->
