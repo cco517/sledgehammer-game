@@ -444,6 +444,7 @@ public class FactionScreenController extends ScreenController {
         selectedItemStatTypeLabel.setText("Stat type:");
         selectedItemEquippableLabel.setText("Equippable:");
         updateInventoryButtons(inventoryButtons);
+        updateCharacter(selectedCharacter);
     }
 
     private void onRetireButtonClicked(List<Button> partyButtons, List<Button> reserveButtons, List<Label> partyLabels, List<Label> reserveLabels) {

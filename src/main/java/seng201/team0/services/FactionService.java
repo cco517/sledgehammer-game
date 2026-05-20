@@ -129,6 +129,7 @@ public class FactionService {
                 character.setEquipment(item);
             }
         } else {
+            faction.getStorage().remove(item);
             character.useTempItem(item);
         }
     }
