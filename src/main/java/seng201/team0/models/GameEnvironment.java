@@ -102,6 +102,10 @@ public class GameEnvironment {
 
     public void onStartComplete() { navigator.launchSetupScreen(this); }
 
+    public Boolean isValidFactionName(String str) {
+        return (str.length() < 3 || str.length() >= 15) && str.matches("[a-zA-Z0-9]+");
+    }
+
     public void onSetupComplete(String factionName, List<Character> startCharacters, Difficulty difficulty, int maxExpeditions) {
         this.faction = new Faction(factionName);
         faction.setName(factionName);
@@ -113,6 +117,7 @@ public class GameEnvironment {
         refreshGuildHall();
         navigator.launchFactionScreen(this);
     }
+
     public void onMarketButtonClicked() {
         navigator.launchMarketScreen(this);
     }

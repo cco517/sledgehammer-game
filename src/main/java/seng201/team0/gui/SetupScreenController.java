@@ -125,7 +125,12 @@ public class SetupScreenController extends ScreenController {
             errorMessageLabel.setText("Not enough adventurers");
         }
         else {
-            getGameEnvironment().onSetupComplete(enterFactionTextField.getText(), chosenCharacters, difficultyComboBox.getValue(), (int) expeditionsSlider.getValue());
+            if (getGameEnvironment().isValidFactionName(enterFactionTextField.getText())) {
+                getGameEnvironment().onSetupComplete(enterFactionTextField.getText(), chosenCharacters, difficultyComboBox.getValue(), (int) expeditionsSlider.getValue());
+            }
+            else {
+                errorMessageLabel.setText("Invalid Faction Name.");
+            }
         }
     }
 }
