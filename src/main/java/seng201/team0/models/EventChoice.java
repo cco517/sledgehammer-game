@@ -39,13 +39,27 @@ public class EventChoice {
     }
 
     public String doReward(GameEnvironment gameEnvironment){
+        Faction faction = gameEnvironment.getFaction();
         int percentage = random.nextInt(0, 100);
         int chance = 0;
         for (ChoiceOutcome reward : rewardOutcomes){
-            chance += reward.getChance();
+            chance += reward.chance();
             if (percentage <= chance){
-                gameEnvironment.setGold(gameEnvironment.getGold() + reward.getChange());
-                return reward.getMessage();
+                switch(reward.stat()) {
+                    case GOLD:
+                        gameEnvironment.setGold(gameEnvironment.getGold() + reward.change());
+                        return reward.message();
+                    case STAMINA:
+                        int i = random.nextInt(0, faction.getParty().size());
+                        characterService.increaseStamina(faction.getParty().get(i), reward.change());
+                        return reward.message();
+                    case PERCEPTION:
+                        int j = random.nextInt(0, faction.getParty().size());
+                        characterService.increasePerception(faction.getParty().get(j), reward.change());
+                        return reward.message();
+                    default:
+                        return "";
+                }
             }
         }
         return "";
@@ -56,16 +70,20 @@ public class EventChoice {
         int percentage = random.nextInt(0, 100);
         int chance = 0;
         for (ChoiceOutcome penalty : penaltyOutcomes){
-            chance += penalty.getChance();
+            chance += penalty.chance();
             if (percentage <= chance){
-                switch(penalty.getStat()) {
+                switch(penalty.stat()) {
                     case GOLD:
-                        gameEnvironment.setGold(gameEnvironment.getGold() - penalty.getChange());
-                        return penalty.getMessage();
+                        gameEnvironment.setGold(gameEnvironment.getGold() - penalty.change());
+                        return penalty.message();
                     case STAMINA:
                         int i = random.nextInt(0,faction.getParty().size());
-                        characterService.decreaseStamina(faction.getParty().get(i), penalty.getChange());
-                        return penalty.getMessage();
+                        characterService.decreaseStamina(faction.getParty().get(i), penalty.change());
+                        return penalty.message();
+                    case PERCEPTION:
+                        int j = random.nextInt(0, faction.getParty().size());
+                        characterService.increasePerception(faction.getParty().get(j), penalty.change());
+                        return penalty.message();
                     default:
                         return "";
                 }

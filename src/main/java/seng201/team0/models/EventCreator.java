@@ -34,14 +34,14 @@ public class EventCreator {
                             choiceCreator.fightEasy(60),
                             choiceCreator.bribe(10),
                             choiceCreator.reason(10)));
-            case "Aliens" -> new Event("You're attacked by a group of Aliens", List.of(choiceCreator.runAway(80),
+            case "Aliens" -> new Event("You're attacked by a group of Aliens", List.of(choiceCreator.bribe(2),
+                    choiceCreator.reason(20),
                     choiceCreator.fightEasy(50),
-                    choiceCreator.bribe(2),
-                    choiceCreator.reason(20)));
-            case "Hyperdrive" -> new Event("Your Hyperdrive breaks down", List.of(choiceCreator.runAway(50),
-                    choiceCreator.fightEasy(60),
-                    choiceCreator.bribe(10),
-                    choiceCreator.reason(10)));
+                    choiceCreator.runAway(90)));
+            case "Hyperdrive" -> new Event("Your Hyperdrive breaks down", List.of(choiceCreator.fixYourself(80),
+                    choiceCreator.buyNew(60),
+                    choiceCreator.findDrive(10),
+                    choiceCreator.ignoreDrive(10)));
             default -> new Event("", List.of());
         };
     }
