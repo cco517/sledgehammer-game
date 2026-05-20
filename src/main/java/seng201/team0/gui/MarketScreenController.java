@@ -116,7 +116,6 @@ public class MarketScreenController extends ScreenController {
         for (int i = 0; i < itemButtons.size() ; i++) {
             Item[] shopItems = getGameEnvironment().getMarket().getAvailableItems();
             Item item = shopItems[i];
-            itemButtons.get(i).setText(item.getName());
 
             if (item == null) {
                 itemButtons.get(i).setText("");
