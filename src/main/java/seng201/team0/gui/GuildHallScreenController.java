@@ -78,15 +78,15 @@ public class GuildHallScreenController extends ScreenController {
     @FXML
     private Label errorLabel;
     @FXML
-    private Button displayCharacter1Button;
+    private Button character1Button;
     @FXML
-    private Button displayCharacter2Button;
+    private Button character2Button;
     @FXML
-    private Button displayCharacter3Button;
+    private Button character3Button;
     @FXML
-    private Button displayCharacter4Button;
+    private Button character4Button;
     @FXML
-    private Button displayCharacter5Button;
+    private Button character5Button;
     @FXML
     private Button buy1Button;
     @FXML
@@ -116,7 +116,7 @@ public class GuildHallScreenController extends ScreenController {
 
     @FXML
     public void initialize() {
-        List<Button> characterButtons = List.of(displayCharacter1Button, displayCharacter2Button, displayCharacter3Button, displayCharacter4Button, displayCharacter5Button);
+        List<Button> characterButtons = List.of(character1Button, character2Button, character3Button, character4Button, character5Button);
         List<Button> buyButtons = List.of(buy1Button, buy2Button, buy3Button, buy4Button, buy5Button);
         List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label, name5Label);
         List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
