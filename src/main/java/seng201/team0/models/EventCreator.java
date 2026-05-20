@@ -42,7 +42,7 @@ public class EventCreator {
                     choiceCreator.fightEasy(60),
                     choiceCreator.bribe(10),
                     choiceCreator.reason(10)));
-            default -> new Event("", null);
+            default -> new Event("", List.of());
         };
     }
 }

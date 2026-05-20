@@ -118,7 +118,7 @@ public class GameEnvironment {
         startExpedition();
         navigator.launchExpeditionScreen(this);
     }
-    public void onExpeditionComplete(){
+    public void onExpeditionScreenComplete(){
         factionService.expeditionEnd(faction, currentExpeditionNum);
         refreshMarket();
         refreshGuildHall();

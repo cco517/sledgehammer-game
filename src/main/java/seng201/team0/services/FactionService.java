@@ -124,13 +124,13 @@ public class FactionService {
 
     public void expeditionEnd(Faction faction, int currentExpeditionNum){
         ArrayList<Character> party = faction.getParty();
-        for (int i = 0; i <= party.size(); i++){
+        for (int i = 0; i <= party.size() - 1; i++){
             Character character = party.get(i);
             characterService.replenishStamina(character);
             character.increaseExpeditions();
             character.removeTempItems();
-            // character might retire if expeditionInRow >= 3
 
+            // character might retire if expeditionInRow >= 3
             if (character.getExpeditionsInRow() >= 3){
                 int chanceOfRetirement = random.nextInt(1,10);
                 // 10% chance per expedition in row > 3

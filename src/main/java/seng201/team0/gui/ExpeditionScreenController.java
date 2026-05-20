@@ -22,7 +22,9 @@ public class ExpeditionScreenController extends ScreenController {
 
     private ArrayList<Character> party;
 
-    Boolean selected;
+    private boolean selected;
+
+    private boolean expeditionFinished = false;
 
     public ExpeditionScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
 
@@ -128,6 +130,7 @@ public class ExpeditionScreenController extends ScreenController {
     }
 
     public void onSpacePressed(){
+        if (expeditionFinished) return;
         if (selected) {
            selected = false;
            outcomeMessageLabel.setText("");
@@ -135,7 +138,9 @@ public class ExpeditionScreenController extends ScreenController {
                setNextExpedition();
            }else{
                System.out.println("Complete");
-               getGameEnvironment().onExpeditionComplete();
+               expeditionFinished = true;
+               gridPane.setOnKeyPressed(null);
+               getGameEnvironment().onExpeditionScreenComplete();
            }
         }
     }
