@@ -33,6 +33,7 @@ public class Character {
         } else {
                 removeEquipment();
                 heldItem = item;
+                heldItem.equip(this);
             }
     }
 
@@ -42,11 +43,9 @@ public class Character {
     }
 
     public void removeEquipment() {
-        if (heldItem != null){
+        if (heldItem != null) {
             heldItem.unequip();
             heldItem = null;
-        }else{
-            System.out.println(name + " has no item");
         }
     }
 

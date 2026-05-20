@@ -73,15 +73,21 @@ public class CharacterServiceTest {
     }
     @Test
     void setEquipmentTest() {
-        assertEquals(null, testCharacter.getHeldItem());
+        assertNull(testCharacter.getHeldItem());
         testCharacter.setEquipment(new Item("Sword", 10, Stat.STAMINA, 20, true));
         assertEquals("Sword", testCharacter.getHeldItem().getName());
         assertEquals(50, testCharacter.getMaxStamina());
+        assertEquals(30, testCharacter.getPerception());
         testCharacter.setEquipment(new Item("Shield", 10, Stat.PERCEPTION, 20, true));
-        assertEquals("Sword", testCharacter.getHeldItem().getName());
+        assertEquals("Shield", testCharacter.getHeldItem().getName());
+        assertEquals(30, testCharacter.getMaxStamina());
+        assertEquals(50, testCharacter.getPerception());
+    }
+    @Test
+    void useTempItemTest() {
+        testCharacter.useTempItem(new Item("Stamina potion", 10, Stat.STAMINA, 20, false));
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Stamina potion", 10, Stat.STAMINA, 20, false));
-        assertEquals(70, testCharacter.getMaxStamina());
+        assertEquals("Stamina potion", testCharacter.getTempItems().get(0).getName());
     }
     @Test
     void removeEquipment() {
@@ -89,7 +95,8 @@ public class CharacterServiceTest {
         assertNull(testCharacter.getHeldItem());
         testCharacter.setEquipment(new Item("Sword", 10, Stat.STAMINA, 20, true));
         assertEquals(50, testCharacter.getMaxStamina());
-        testCharacter.setEquipment(new Item("Stamina potion", 20, Stat.STAMINA, 20, false));
+        testCharacter.useTempItem(new Item("Stamina potion", 20, Stat.STAMINA, 20, false));
+        assertEquals("Sword", testCharacter.getHeldItem().getName());
         assertEquals(70, testCharacter.getMaxStamina());
         testCharacter.removeEquipment();
         assertNull(testCharacter.getHeldItem());

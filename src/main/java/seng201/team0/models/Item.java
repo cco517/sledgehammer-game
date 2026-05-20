@@ -32,8 +32,10 @@ public class Item{
         switch (statType) {
             case Stat.STAMINA:
                 characterService.decreaseMaxStamina(character, statIncrease);
+                break;
             case Stat.PERCEPTION:
                 characterService.decreasePerception(character, statIncrease);
+                break;
         }
         this.character = null;
     }
