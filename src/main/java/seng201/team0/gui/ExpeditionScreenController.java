@@ -130,7 +130,9 @@ public class ExpeditionScreenController extends ScreenController {
     }
 
     public void onSpacePressed(){
+
         if (expeditionFinished) return;
+
         if (selected) {
            selected = false;
            outcomeMessageLabel.setText("");

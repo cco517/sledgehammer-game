@@ -40,18 +40,16 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
-        if(factionService.getTotalPay(faction) <= gold){
-            if (currentExpeditionNum <= maxExpeditions){
+        if(factionService.getTotalPay(faction) <= gold) {
+            if (currentExpeditionNum <= maxExpeditions) {
                 factionService.payCharacters(faction, this);
                 expedition = new Expedition(area, this);
                 factionService.resetNumberOfExpeditions(faction);
 
-            }else{
+            } else {
                 win = true;
-                navigator.launchEndScreen(this);
+                onEndScreenRequested();
             }
-        }else{
-            //not enough gold
         }
     }
 
@@ -106,7 +104,7 @@ public class GameEnvironment {
         return (str.length() > 3 && str.length() <= 15) && str.matches("[a-zA-Z0-9]+");
     }
 
-    public int startGold() {
+    private int startGold() {
         return switch (difficulty) {
             case Difficulty.EASY -> 200;
             case Difficulty.MEDIUM -> 100;
@@ -142,16 +140,22 @@ public class GameEnvironment {
     }
 
     public void onExpeditionScreenComplete(){
-        factionService.expeditionEnd(faction, currentExpeditionNum);
+        factionService.expeditionEnd(faction, currentExpeditionNum, gold, this);
         refreshMarket();
         refreshGuildHall();
         currentExpeditionNum++;
+
         if (currentExpeditionNum >= maxExpeditions) {
-            navigator.launchEndScreen(this);
+            win = true;
+            onEndScreenRequested();
         }
         else {
             navigator.launchFactionScreen(this);
         }
+    }
+
+    public void onEndScreenRequested() {
+        navigator.launchEndScreen(this);
     }
 
     public void onMarketScreenComplete() {

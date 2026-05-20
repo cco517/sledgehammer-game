@@ -25,20 +25,24 @@ public class Expedition {
     }
 
     public Boolean nextEvent() {
-        factionService.isPartyAlive(faction);
-        if (faction.getParty().size() == 0) {
+        if (!factionService.isPartyAlive(faction)) {
             gameEnvironment.onExpeditionScreenComplete();
             return false;
         }
-        currentNumOfEvent ++;
-        System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
-        if (currentNumOfEvent < totalNumOfEvents) {
-            currentEvent = eventCreator.createEvent(area);
-            System.out.println("True");
-            return true;
-        }else{
-            System.out.println("done");
-            return false;
+        else {
+            currentNumOfEvent++;
+
+            System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
+
+            if (currentNumOfEvent < totalNumOfEvents) {
+                currentEvent = eventCreator.createEvent(area);
+                System.out.println("True");
+                return true;
+
+            } else {
+                System.out.println("done");
+                return false;
+            }
         }
     }
 

@@ -106,12 +106,13 @@ public class FactionService {
         }
     }
 
-    public void isPartyAlive(Faction faction) {
-        for (Character c : faction.getParty()) {
-            if (c.getStamina() <= 0) {
-                faction.getParty().remove(c);
-            }
-        }
+    public boolean isPartyAlive(Faction faction) {
+
+        ArrayList<Character> party = faction.getParty();
+
+        party.removeIf(c -> c.getStamina() <= 0);
+
+        return !party.isEmpty();
     }
 
     public void useItem(Item item, Character character, Faction faction) {
@@ -133,7 +134,29 @@ public class FactionService {
         }
     }
 
-    public void expeditionEnd(Faction faction, int currentExpeditionNum){
+    public void expeditionEnd(Faction faction, int currentExpeditionNum, int gold, GameEnvironment gameEnvironment){
+
+        if (faction.getParty().isEmpty() && faction.getReserves().isEmpty()) {
+            gameEnvironment.onEndScreenRequested();
+            return;
+        }
+
+        int lowestPay = 10000;
+        for (Character c : faction.getParty()) {
+            if (lowestPay > c.getPay()) {
+                lowestPay = c.getPay();
+            }
+        }
+        for (Character c : faction.getReserves()) {
+            if (lowestPay > c.getPay()) {
+                lowestPay = c.getPay();
+            }
+        }
+        if (gold < lowestPay) {
+            gameEnvironment.onEndScreenRequested();
+            return;
+        }
+
         ArrayList<Character> party = faction.getParty();
         for (int i = 0; i <= party.size() - 1; i++){
             Character character = party.get(i);
@@ -153,7 +176,7 @@ public class FactionService {
             // chance for skill increase
             int chanceOfSkillIncrease = random.nextInt(1,5);
             if (chanceOfSkillIncrease == 1){
-                int skill = random.nextInt(0,1);
+                int skill = random.nextInt(0,2);
                 if (skill == 0){
                     characterService.increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
                 } else{

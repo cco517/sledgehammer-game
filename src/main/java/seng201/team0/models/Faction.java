@@ -19,6 +19,7 @@ public class Faction {
         this.storage = new ArrayList<Item>();
     }
 
+    public void removeFromParty (Character character) { party.remove(character); }
     public void setName(String name){ this.name = name; }
 
     public ArrayList<Item> getStorage() { return storage; }
