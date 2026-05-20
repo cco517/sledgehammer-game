@@ -27,6 +27,7 @@ public class GameEnvironment {
     private Area area;
     private Expedition expedition;
     private final FactionService factionService = new FactionService();
+    private Boolean win = false;
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -46,12 +47,15 @@ public class GameEnvironment {
                 factionService.resetNumberOfExpeditions(faction);
 
             }else{
-                //end game
+                win = true;
+                navigator.launchEndScreen(this);
             }
         }else{
             //not enough gold
         }
     }
+
+    public Boolean getWinStatus() { return win; }
 
     public Faction getFaction() {return faction;}
 
@@ -84,6 +88,7 @@ public class GameEnvironment {
 
     public FactionService getFactionService() { return factionService; }
 
+    public Difficulty getDifficulty() { return difficulty; }
 
     public void setArea(Area area){ this.area = area; }
 
@@ -110,14 +115,17 @@ public class GameEnvironment {
     public void onMarketButtonClicked() {
         navigator.launchMarketScreen(this);
     }
+
     public void onGuildHallButtonClicked() {
         navigator.launchGuildHallScreen(this);
     }
+
     public void onFactionScreenComplete(Area area) {
         this.area = area;
         startExpedition();
         navigator.launchExpeditionScreen(this);
     }
+
     public void onExpeditionScreenComplete(){
         factionService.expeditionEnd(faction, currentExpeditionNum);
         refreshMarket();
@@ -125,12 +133,13 @@ public class GameEnvironment {
         currentExpeditionNum++;
         navigator.launchFactionScreen(this);
     }
+
     public void onMarketScreenComplete() {
         navigator.launchFactionScreen(this);
     }
     public void onGuildHallScreenComplete() {
         navigator.launchFactionScreen(this);
     }
-
+    public void onQuitRequested() {System.exit(0); }
 
 }
