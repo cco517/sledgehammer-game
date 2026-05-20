@@ -25,7 +25,8 @@ public class Expedition {
     }
 
     public Boolean nextEvent() {
-        if (!factionService.isPartyAlive(faction)) {
+        factionService.isPartyAlive(faction);
+        if (faction.getParty().size() == 0) {
             gameEnvironment.onExpeditionScreenComplete();
             return false;
         }

@@ -106,13 +106,12 @@ public class FactionService {
         }
     }
 
-    public boolean isPartyAlive(Faction faction) {
+    public void isPartyAlive(Faction faction) {
         for (Character c : faction.getParty()) {
-            if (c.getStamina() > 0) {
-                return true;
+            if (c.getStamina() <= 0) {
+                faction.getParty().remove(c);
             }
         }
-        return false;
     }
 
     public void useItem(Item item, Character character, Faction faction) {

@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 
-public class CharacterTest {
+public class CharacterServiceTest {
     private Character testCharacter;
     private final GameEnvironment gameEnvironment = new GameEnvironment(null);
     private final CharacterService characterService = new CharacterService();

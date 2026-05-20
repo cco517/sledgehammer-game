@@ -4,10 +4,12 @@ import seng201.team0.models.Character;
 
 public class CharacterService {
 
+
     public void decreaseStamina(Character character, int damage) {
         character.setStamina(character.getStamina() - damage);
         if (character.getStamina() < 0) {
-            die();
+            character.setStamina(0);
+
         }
     }
 
@@ -28,7 +30,7 @@ public class CharacterService {
     public void decreaseMaxStamina(Character character, int amount) {
         character.setMaxStamina(character.getMaxStamina() - amount);
         if (character.getMaxStamina() < 0) {
-           die();
+           character.setMaxStamina(0);
         }
         decreaseStamina(character, amount);
     }
@@ -46,9 +48,5 @@ public class CharacterService {
         if (character.getPerception() < 0){
             character.setPerception(0);
         }
-    }
-
-    public void die(){
-        //die
     }
 }

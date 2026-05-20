@@ -57,10 +57,6 @@ public class Character {
         tempItems.clear(); // Removes all items from array.
     }
 
-    public void die(){
-
-    }
-
     public void increaseExpeditions(){
         expeditionsInRow ++;
     }
