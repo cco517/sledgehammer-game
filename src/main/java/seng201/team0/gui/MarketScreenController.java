@@ -193,6 +193,6 @@ public class MarketScreenController extends ScreenController {
     }
 
     private void onExitButtonClicked() {
-        getGameEnvironment().onGuildHallScreenComplete();
+        getGameEnvironment().onMarketScreenComplete();
     }
 }
