@@ -110,6 +110,7 @@ public class GameEnvironment {
         for (int i = 0; i < 3; i++) {
             factionService.addToParty(faction, startCharacters.get(i));
         }
+        refreshGuildHall();
         navigator.launchFactionScreen(this);
     }
     public void onMarketButtonClicked() {
