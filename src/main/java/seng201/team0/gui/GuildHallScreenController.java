@@ -175,20 +175,25 @@ public class GuildHallScreenController extends ScreenController {
 
         GameEnvironment gameEnvironment = getGameEnvironment();
 
-        if (character == null) {
-            errorLabel.setText("Already purchased.");
-        } else if ( gameEnvironment.getGold() < character.getHiringCost()) {
+        if (gameEnvironment.getGuildHall().getAvailableCharacters()[index] == null) {
+            errorLabel.setText("Item already purchased");
+        } else if (gameEnvironment.getGold() < character.getHiringCost()) {
             errorLabel.setText("Not enough gold!");
-        } else {
-            try {
-                gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
 
-                gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
+        }
+        else {
+            if (gameEnvironment.getFaction().getParty().size() >= 5) {
+                errorLabel.setText("Party full!");
+            }
+            else {
+                gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
                 gameEnvironment.getGuildHall().removeCharacter(index);
+                gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
 
                 // gets rid of error message upon success.
                 errorLabel.setText("");
                 goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+
                 characterButton.setGraphic(null);
                 nameLabel.setText("Name:");
                 staminaLabel.setText("Stamina:");
@@ -196,10 +201,6 @@ public class GuildHallScreenController extends ScreenController {
                 rarityLabel.setText("Rarity:");
                 payLabel.setText("Pay:");
                 hiringCostLabel.setText("Hiring cost:");
-
-            } catch (FactionException f) {
-                errorLabel.setText("Too many characters in party!");
-                System.out.print(f.getStackTrace());
             }
         }
     }

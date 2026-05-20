@@ -159,8 +159,8 @@ public class MarketScreenController extends ScreenController {
     {
         GameEnvironment gameEnvironment = getGameEnvironment();
 
-        if (item == null) {
-            errorLabel.setText("Already purchased.");
+        if (gameEnvironment.getMarket().getAvailableItems()[i] == null) {
+            errorLabel.setText("Item already purchased");
         } else if (gameEnvironment.getGold() < item.getPrice()) {
             errorLabel.setText("Not enough gold!");
         }
@@ -170,10 +170,6 @@ public class MarketScreenController extends ScreenController {
             }
             else {
                 gameEnvironment.getFactionService().addToStorage(gameEnvironment.getFaction(), item);
-                if (gameEnvironment.getMarket().getAvailableItems()[i] == null) {
-                    errorLabel.setText("Item already purchased");
-                    return;
-                }
                 gameEnvironment.getMarket().removeItem(i);
                 gameEnvironment.setGold(gameEnvironment.getGold() - item.getPrice());
 
