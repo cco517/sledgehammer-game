@@ -74,7 +74,7 @@ public class GuildHallScreenController extends ScreenController {
     @FXML
     private Label hiringCost4Label;
     @FXML
-    private Label hiringCost5label;
+    private Label hiringCost5Label;
     @FXML
     private Label errorLabel;
     @FXML
@@ -123,10 +123,11 @@ public class GuildHallScreenController extends ScreenController {
         List<Label> rarityLabels = List.of(rarity1Label, rarity2Label, rarity3Label, rarity4Label, rarity5Label);
         List<Label> perceptionLabels = List.of(perception1Label, perception2Label, perception3Label, perception4Label, perception5Label);
         List<Label> payLabels = List.of(pay1Label, pay2Label, pay3Label, pay4Label, pay5Label);
-        List<Label> hiringCostLabels = List.of(hiringCost1Label, hiringCost2Label, hiringCost3Label, hiringCost4Label, hiringCost5label);
+        List<Label> hiringCostLabels = List.of(hiringCost1Label, hiringCost2Label, hiringCost3Label, hiringCost4Label, hiringCost5Label);
 
         for (int i = 0; i < characterButtons.size(); i++) {
             Character[] shopCharacters = getGameEnvironment().getGuildHall().getAvailableCharacters();
+            System.out.println(shopCharacters[i]);
             Character character = shopCharacters[i];
             ImageView imageView = new ImageView(image);
             imageView.setFitHeight(50);
@@ -147,7 +148,7 @@ public class GuildHallScreenController extends ScreenController {
             nameLabels.get(i).setText(character.getName());
             staminaLabels.get(i).setText("Stamina: " + character.getMaxStamina());
             perceptionLabels.get(i).setText("Perception: " + character.getPerception());
-            rarityLabels.get(i).setText("Rarity: " + character.getRarity());
+//            rarityLabels.get(i).setText("Rarity: " + character.getRarity());
             payLabels.get(i).setText("Pay: " + character.getPay());
             hiringCostLabels.get(i).setText("Hiring cost: " + character.getHiringCost());
 
