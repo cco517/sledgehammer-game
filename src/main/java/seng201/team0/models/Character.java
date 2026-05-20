@@ -27,18 +27,18 @@ public class Character {
     }
 
     public void setEquipment(Item item){
-        if (item.getEquippableStatus()) {       //If its equippable
-            if (heldItem == null) {            //And there is no held item already
-                this.heldItem = item;
-                item.equip(this);     //Equip it and use the item
-            } else {
+        if (heldItem == null) {            //And there is no held item already
+            this.heldItem = item;
+            item.equip(this);     //Equip it and use the item
+        } else {
                 removeEquipment();
                 heldItem = item;
             }
-        } else {
-            tempItems.add(item);            //If not equippable use item and add to tempItems
-            item.equip(this);       //Then use the item
-        }
+    }
+
+    public void useTempItem(Item item) {
+        tempItems.add(item);
+        item.equip(this);
     }
 
     public void removeEquipment() {

@@ -116,13 +116,21 @@ public class FactionService {
     }
 
     public void useItem(Item item, Character character, Faction faction) {
-        faction.getStorage().remove(item);
-        if (character.getHeldItem() != null) {
-            Item oldItem = character.getHeldItem();
-            character.removeEquipment();
-            addToStorage(faction, oldItem);
+
+        if (item.getEquippableStatus()) {
+            faction.getStorage().remove(item);
+            if (character.getHeldItem() != null) {
+                Item oldItem = character.getHeldItem();
+                character.removeEquipment();
+                addToStorage(faction, oldItem);
+                character.setEquipment(item);
+            }
+            else {
+                character.setEquipment(item);
+            }
+        } else {
+            character.useTempItem(item);
         }
-        character.setEquipment(item);
     }
 
     public void expeditionEnd(Faction faction, int currentExpeditionNum){

@@ -28,7 +28,6 @@ public class Item{
         }
     }
 
-
     public void unequip() { // This should not be used if the item is equippable
         switch (statType) {
             case Stat.STAMINA:
@@ -36,7 +35,7 @@ public class Item{
             case Stat.PERCEPTION:
                 characterService.decreasePerception(character, statIncrease);
         }
-        System.out.println(character.getPerception() + character.getStamina());
+        this.character = null;
     }
 
     public String getName() { return name; }
