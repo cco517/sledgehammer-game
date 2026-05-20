@@ -30,15 +30,15 @@ public class CharacterCreator {
     public Character findCharacter(String name){
         switch (name) {
             case "Ranger":
-                return new Character("Ranger", 20, 60, 30, 30);
+                return new Character("Ranger", 15, 6, 30, 5);
             case "Infantry":
-                new Character("Infantry", 60, 20, 30, 30);
+                new Character("Infantry", 20, 3, 30, 5);
             case "Thief":
-                return new Character("Thief", 40, 40, 50, 50);
+                return new Character("Thief", 25, 6, 50, 10);
             case "Space Marine Biologist":
-                return new Character("Space Marine Biologist", 70, 40, 60, 60);
+                return new Character("Space Marine Biologist", 30, 6, 60, 20);
             case "Doom Bringer":
-                return new Character("Doom Bringer", 100, 70, 100, 100);
+                return new Character("Doom Bringer", 35, 8, 100, 35);
             default:
                 return new Character("", 0, 0, 0, 0);
         }
