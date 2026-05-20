@@ -113,7 +113,7 @@ public class MarketScreenController extends ScreenController {
         List<Label> costLabels = List.of(cost1Label, cost2Label, cost3Label, cost4Label, cost5Label);
 
 
-        for (int i = 0; i < itemButtons.size(); i++) {
+        for (int i = 0; i < itemButtons.size() - 1; i++) {
             Item[] shopItems = getGameEnvironment().getMarket().getAvailableItems();
             Item item = shopItems[i];
             itemButtons.get(i).setText(item.getName());
