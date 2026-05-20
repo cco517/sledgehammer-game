@@ -87,18 +87,18 @@ public class ExpeditionScreenController extends ScreenController {
 
         party = getGameEnvironment().getFaction().getParty();
         Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
-        expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpedition()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
+        expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpeditionNum()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         goldLabel.setText(String.valueOf(getGameEnvironment().getGold()));
 
-        for (int i = 0; i < party.size() - 1; i++){
+        for (int i = 0; i < party.size(); i++){
             nameLabels.get(i).setText(party.get(i).getName());
             staminaLabels.get(i).setText(String.valueOf(party.get(i).getStamina())+ " / "+ String.valueOf(party.get(i).getMaxStamina()));
             characterImages.get(i).setImage(image);
             characterImages.get(i).setFitHeight(50);
             characterImages.get(i).setFitWidth(50);
         }
-        for (int i = 0; i < choiceButtons.size() - 1; i++){
+        for (int i = 0; i < choiceButtons.size(); i++){
             choiceButtons.get(i).setText(getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i).getDescription());
             int index = i;
             choiceButtons.get(i).setOnAction(event -> {

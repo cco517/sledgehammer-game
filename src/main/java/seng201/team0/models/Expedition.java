@@ -20,7 +20,7 @@ public class Expedition {
         this.area = area;
         this.gameEnvironment = gameEnvironment;
         faction = gameEnvironment.getFaction();
-        totalNumOfEvents = random.nextInt(5, 7);
+        totalNumOfEvents = random.nextInt(5, 8);
         currentEvent = eventCreator.createEvent(area);
     }
 

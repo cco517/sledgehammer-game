@@ -20,7 +20,7 @@ public class GameEnvironment {
     private Market market;
     private GuildHall guildHall;
     private int maxExpeditions;
-    private int currentExpedition = 0;
+    private int currentExpeditionNum = 0;
     private Difficulty difficulty;
     private int gold = 1000;
     private Faction faction;
@@ -41,17 +41,20 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
+        System.out.print("start expd");
         if(factionService.getTotalPay(faction) <= gold){
-            if (currentExpedition < maxExpeditions){
+            if (currentExpeditionNum < maxExpeditions){
                 factionService.payCharacters(faction, this);
                 expedition = new Expedition(area, this);
+                System.out.print(expedition.getCurrentEvent().getEventDescription());
+                System.out.print(expedition.getCurrentEvent().getChoices());
                 factionService.resetNumberOfExpeditions(faction);
 
             }else{
-                //end game
+                System.out.print("end game");
             }
         }else{
-            // message player not enough gold
+            System.out.print("not enough gold");
         }
     }
 
@@ -78,16 +81,16 @@ public class GameEnvironment {
             if (chanceOfSkillIncrease == 1){
                 int skill = random.nextInt(0,1);
                 if (skill == 0){
-                    characterService.increaseMaxStamina(character, currentExpedition); // increase by expedition number
+                    characterService.increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
                 } else{
-                    characterService.increasePerception(character, currentExpedition);
+                    characterService.increasePerception(character, currentExpeditionNum);
                 }
 
             }
         }
         refreshMarket();
         refreshGuildHall();
-        currentExpedition ++;
+        currentExpeditionNum++;
     }
 
     public Faction getFaction() {
@@ -104,7 +107,7 @@ public class GameEnvironment {
         this.gold = gold;
     }
 
-    public int getCurrentExpedition(){return currentExpedition; }
+    public int getCurrentExpeditionNum(){return currentExpeditionNum; }
 
     public int getMaxExpeditions(){return maxExpeditions; }
 

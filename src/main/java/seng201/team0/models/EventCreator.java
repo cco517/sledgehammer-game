@@ -7,7 +7,7 @@ public class EventCreator {
     private final Random random = new Random();
     private final ChoiceCreator choiceCreator = new ChoiceCreator();
 
-    protected final List<String> regularEvents = List.of("Pirates, Aliens");
+    protected final List<String> regularEvents = List.of("Pirates", "Aliens");
     protected final List<String> moonEvents = List.of("");
     protected final List<String> planetEvents = List.of("");
     protected final List<String> shipEvents = List.of("Hyperdrive");
