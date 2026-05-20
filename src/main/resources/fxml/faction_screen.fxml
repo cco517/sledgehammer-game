@@ -169,7 +169,7 @@
                         <Insets left="20.0" />
                     </GridPane.margin>
                 </ComboBox>
-                <Label fx:id="partyName1Label" text="Name:" GridPane.rowIndex="3">
+                <Label fx:id="partyName1Label" GridPane.rowIndex="3">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -177,7 +177,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="partyName2Label" text="Name:" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label fx:id="partyName2Label" GridPane.columnIndex="1" GridPane.rowIndex="3">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -185,7 +185,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="partyName3Label" text="Name:" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                <Label fx:id="partyName3Label" GridPane.columnIndex="2" GridPane.rowIndex="3">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -193,7 +193,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="partyName4Label" text="Name:" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                <Label fx:id="partyName4Label" GridPane.columnIndex="3" GridPane.rowIndex="3">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -201,7 +201,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="partyName5Label" text="Name:" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                <Label fx:id="partyName5Label" GridPane.columnIndex="4" GridPane.rowIndex="3">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -209,7 +209,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="resName1Label" text="Name:" GridPane.rowIndex="5">
+                <Label fx:id="resName1Label" GridPane.rowIndex="5">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -217,7 +217,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="resName2Label" text="Name:" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <Label fx:id="resName2Label" GridPane.columnIndex="1" GridPane.rowIndex="5">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -225,7 +225,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="resName3Label" text="Name:" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                <Label fx:id="resName3Label" GridPane.columnIndex="2" GridPane.rowIndex="5">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -233,7 +233,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="resName4Label" text="Name:" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                <Label fx:id="resName4Label" GridPane.columnIndex="3" GridPane.rowIndex="5">
                     <font>
                         <Font size="10.0" />
                     </font>
@@ -241,7 +241,7 @@
                         <Insets left="10.0" />
                     </padding>
                 </Label>
-                <Label fx:id="resName5Label" text="Name:" GridPane.columnIndex="4" GridPane.rowIndex="5">
+                <Label fx:id="resName5Label" GridPane.columnIndex="4" GridPane.rowIndex="5">
                     <font>
                         <Font size="10.0" />
                     </font>

@@ -417,6 +417,8 @@ public class FactionScreenController extends ScreenController {
             reserveButtons.get(reserveIndex).setGraphic(null);
             reserveLabels.get(reserveIndex).setText("");
         }
+        reloadPartyButtons(partyButtons, partyLabels);
+        reloadReserveButtons(reserveButtons, reserveLabels);
     }
     private void onMarketButtonClicked() {
         getGameEnvironment().onMarketButtonClicked();
