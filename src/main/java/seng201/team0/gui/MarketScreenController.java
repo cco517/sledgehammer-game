@@ -171,9 +171,12 @@ public class MarketScreenController extends ScreenController {
             }
             else {
                 gameEnvironment.getFactionService().addToStorage(gameEnvironment.getFaction(), item);
-
-                gameEnvironment.setGold(gameEnvironment.getGold() - item.getPrice());
+                if (gameEnvironment.getMarket().getAvailableItems()[i] == null) {
+                    errorLabel.setText("Item already purchased");
+                    return;
+                }
                 gameEnvironment.getMarket().removeItem(i);
+                gameEnvironment.setGold(gameEnvironment.getGold() - item.getPrice());
 
                 // gets rid of error message upon success.
                 errorLabel.setText("");

@@ -181,21 +181,23 @@ public class FactionScreenController extends ScreenController {
 
             reserveButtons.get(i).setOnAction(event -> onReserveButtonPressed(reserveButtons, reserveNameLabels, index));
         }
-        for (int i = 0; i < faction.getStorage().size(); i++) {
-
+        for (int i = 0; i < inventoryButtons.size(); i++) {
             final int index = i;
 
-            if (faction.getStorage().get(i) != null) {
-
+            if (i < faction.getStorage().size() && faction.getStorage().get(i) != null) {
                 inventoryButtons.get(i).setText(faction.getStorage().get(i).getName());
+            } else {
+                inventoryButtons.get(i).setText("");
             }
 
-            reserveButtons.get(i).setOnAction(event -> onInventoryButtonPressed(inventoryButtons, index));
+            inventoryButtons.get(i).setOnAction(event ->
+                    onInventoryButtonPressed(inventoryButtons, index)
+            );
         }
 
         acceptButton.setOnAction(event -> { onAcceptButtonClicked();});
 
-        itemUseButton.setOnAction(event -> onUseButtonClicked(itemUseButton));
+        itemUseButton.setOnAction(event -> onUseButtonClicked(itemUseButton, inventoryButtons));
 
         retireButton.setOnAction(event -> onRetireButtonClicked(partyButtons, reserveButtons, partyNameLabels, reserveNameLabels));
 
@@ -334,6 +336,7 @@ public class FactionScreenController extends ScreenController {
 
     private void onInventoryButtonPressed(List<Button> inventoryButtons, int index) {
         currentItem = faction.getStorage().get(index);
+        System.out.println("ITEM SELECTED");
         if (currentItem != null) {
             selectedItemNameLabel.setText(currentItem.getName());
             selectedItemStatBoostLabel.setText("Stat boost: " + currentItem.getStatIncrease());
@@ -352,8 +355,6 @@ public class FactionScreenController extends ScreenController {
             button.setStyle("");
         }
     }
-
-
 
     private void clearSelectedCharacter() {
         selectedCharacterNameLabel.setText("Name:");
@@ -378,14 +379,37 @@ public class FactionScreenController extends ScreenController {
             selectedCharacterHeldItemLabel.setText("Held item: None");
         }
     }
-    private void onUseButtonClicked(Button itemUseButton) {
+
+    private void updateInventoryButtons(List<Button> inventoryButtons) {
+        for (int i = 0; i < inventoryButtons.size(); i++) {
+
+            if (i >= faction.getStorage().size() || faction.getStorage().get(i) == null) {
+                inventoryButtons.get(i).setText("");
+                inventoryButtons.get(i).setGraphic(null);
+            } else {
+                Item item = faction.getStorage().get(i);
+                inventoryButtons.get(i).setText(item.getName());
+            }
+
+            final int index = i;
+            inventoryButtons.get(i).setOnAction(event ->
+                    onInventoryButtonPressed(inventoryButtons, index)
+            );
+            updateCharacter(selectedCharacter);
+            updateInventoryButtons(inventoryButtons);
+        }
+    }
+
+    private void onUseButtonClicked(Button itemUseButton, List<Button> inventoryButtons) {
         factionService.useItem(currentItem, selectedCharacter, faction);
         currentItem = null;
         selectedItemNameLabel.setText("Name:");
         selectedItemStatBoostLabel.setText("Stat boost:");
         selectedItemStatTypeLabel.setText("Stat type:");
         selectedItemEquippableLabel.setText("Equippable:");
+        updateInventoryButtons(inventoryButtons);
     }
+
     private void onRetireButtonClicked(List<Button> partyButtons, List<Button> reserveButtons, List<Label> partyLabels, List<Label> reserveLabels) {
         if (selectedCharacter == null) return;
 

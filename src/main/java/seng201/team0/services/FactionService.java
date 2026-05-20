@@ -152,12 +152,4 @@ public class FactionService {
             }
         }
     }
-
-    public boolean isInParty(Faction faction, Character character) {
-        return faction.getParty().contains(character);
-    }
-
-    public boolean isInReserves(Faction faction, Character character) {
-        return faction.getReserves().contains(character);
-    }
 }
