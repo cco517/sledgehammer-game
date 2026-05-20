@@ -21,7 +21,7 @@ public class GameEnvironment {
     private int maxExpeditions;
     private int currentExpeditionNum = 1;
     private Difficulty difficulty;
-    private int gold = 1000;
+    private int gold;
     private Faction faction;
     private ScreenNavigator navigator;
     private Area area;
@@ -103,13 +103,25 @@ public class GameEnvironment {
     public void onStartComplete() { navigator.launchSetupScreen(this); }
 
     public Boolean isValidFactionName(String str) {
-        return (str.length() < 3 && str.length() <= 15) && str.matches("[a-zA-Z0-9]+");
+        return (str.length() > 3 && str.length() <= 15) && str.matches("[a-zA-Z0-9]+");
+    }
+
+    public void startGold() {
+        switch (difficulty) {
+            case Difficulty.EASY:
+                gold = 200;
+            case Difficulty.MEDIUM:
+                gold = 100;
+            case Difficulty.HARD:
+                gold = 50;
+        }
     }
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, Difficulty difficulty, int maxExpeditions) {
         this.faction = new Faction(factionName);
         faction.setName(factionName);
         this.difficulty = difficulty;
+        startGold();
         this.maxExpeditions = maxExpeditions;
         for (int i = 0; i < 3; i++) {
             factionService.addToParty(faction, startCharacters.get(i));
