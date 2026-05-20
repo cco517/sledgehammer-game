@@ -16,7 +16,7 @@ public class CharacterService {
     public void increaseStamina(Character character, int heal) {
         character.setStamina(character.getStamina() + heal);
         if (character.getStamina() > character.getMaxStamina()) {
-            character.setStamina(character.getStamina());
+            character.setStamina(character.getMaxStamina());
         }
     }
 
