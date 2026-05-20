@@ -125,8 +125,8 @@ public class ExpeditionScreenController extends ScreenController {
                 staminaLabels.get(i).setText(String.valueOf(party.get(i).getStamina())+ " / "+ String.valueOf(party.get(i).getMaxStamina()));
             }
             eventLabel.setText("Press SPACE to continue");
-            gridPane.requestFocus();
         }
+        gridPane.requestFocus();
     }
 
     public void onSpacePressed(){

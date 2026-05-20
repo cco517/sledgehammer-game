@@ -36,6 +36,7 @@ public class Item{
             case Stat.PERCEPTION:
                 characterService.decreasePerception(character, statIncrease);
         }
+        System.out.println(character.getPerception() + character.getStamina());
     }
 
     public String getName() { return name; }

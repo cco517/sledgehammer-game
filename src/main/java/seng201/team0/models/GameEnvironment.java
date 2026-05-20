@@ -131,7 +131,12 @@ public class GameEnvironment {
         refreshMarket();
         refreshGuildHall();
         currentExpeditionNum++;
-        navigator.launchFactionScreen(this);
+        if (currentExpeditionNum >= maxExpeditions) {
+            navigator.launchEndScreen(this);
+        }
+        else {
+            navigator.launchFactionScreen(this);
+        }
     }
 
     public void onMarketScreenComplete() {

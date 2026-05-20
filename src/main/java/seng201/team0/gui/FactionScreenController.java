@@ -375,7 +375,6 @@ public class FactionScreenController extends ScreenController {
 
     private void onInventoryButtonPressed(List<Button> inventoryButtons, int index) {
         currentItem = faction.getStorage().get(index);
-        System.out.println("ITEM SELECTED");
         if (currentItem != null) {
             selectedItemNameLabel.setText(currentItem.getName());
             selectedItemStatBoostLabel.setText("Stat boost: " + currentItem.getStatIncrease());

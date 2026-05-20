@@ -26,8 +26,7 @@ public class Expedition {
 
     public Boolean nextEvent() {
         if (!factionService.isPartyAlive(faction)) {
-            //end game
-            System.out.println("dead");
+            gameEnvironment.onExpeditionScreenComplete();
             return false;
         }
         currentNumOfEvent ++;
