@@ -6,6 +6,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import seng201.team0.exceptions.FactionException;
 import seng201.team0.models.*;
 import seng201.team0.models.Character;
 import seng201.team0.services.FactionService;
@@ -115,9 +116,15 @@ public class FactionScreenController extends ScreenController {
     private ComboBox locationComboBox;
 
     private FactionService factionService = getGameEnvironment().getFactionService();
+
     private Faction faction = getGameEnvironment().getFaction();
+
     private Character selectedCharacter = null;
+
     private Item currentItem = null;
+
+    private Button selectedButton;
+
     private final Image characterImage =
             new Image(Objects.requireNonNull(getClass()
                     .getResourceAsStream("/images/charactericon.png")));
@@ -147,131 +154,182 @@ public class FactionScreenController extends ScreenController {
         for (int i = 0; i < faction.getParty().size(); i++) {
             // Sets the images for the buttons who have characters.
             ImageView imageView = new ImageView(characterImage);
+
             imageView.setFitHeight(50);
             imageView.setFitWidth(50);
+
             partyButtons.get(i).setGraphic(imageView);
+
             partyNameLabels.get(i).setText(faction.getParty().get(i).getName());
+
             int index = i;
+
             partyButtons.get(i).setOnAction(event -> onPartyButtonPressed(partyButtons, partyNameLabels, index));
         }
         for (int i = 0; i < faction.getReserves().size(); i++) {
             // Sets the images for the buttons who have characters.
             ImageView imageView = new ImageView(characterImage);
+
             imageView.setFitHeight(50);
             imageView.setFitWidth(50);
+
             reserveButtons.get(i).setGraphic(imageView);
+
             reserveNameLabels.get(i).setText(faction.getReserves().get(i).getName());
+
             int index = i;
-            reserveButtons.get(i).setOnAction(event -> onReservesButtonPressed(reserveButtons, reserveNameLabels, index));
+
+            reserveButtons.get(i).setOnAction(event -> onReserveButtonPressed(reserveButtons, reserveNameLabels, index));
         }
         for (int i = 0; i < faction.getStorage().size(); i++) {
+
             final int index = i;
+
             if (faction.getStorage().get(i) != null) {
+
                 inventoryButtons.get(i).setText(faction.getStorage().get(i).getName());
             }
+
             reserveButtons.get(i).setOnAction(event -> onInventoryButtonPressed(inventoryButtons, index));
         }
+
+        acceptButton.setOnAction(event -> { onAcceptButtonClicked();});
+
         itemUseButton.setOnAction(event -> onUseButtonClicked(itemUseButton));
-        retireButton.setOnAction(event -> onRetireButtonClicked(retireButton));
+
+        retireButton.setOnAction(event -> onRetireButtonClicked(partyButtons, reserveButtons, partyNameLabels, reserveNameLabels));
+
         marketButton.setOnAction(event -> {onMarketButtonClicked();});
+
         guildHallButton.setOnAction(event -> {onGuildHallButtonClicked();});
 
         goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+
         factionNameLabel.setText("Faction name: " + getGameEnvironment().getFaction().getName());
 
         locationComboBox.getItems().addAll(Area.MOON, Area.PLANET, Area.SHIP);
     }
 
-    private void onPartyButtonPressed(List<Button> partyButtons, List<Label> partyLabels, int index) {
+    private void onPartyButtonPressed(List<Button> partyButtons, List<Label> partyNameLabels, int index) {
 
         Character clicked = faction.getParty().get(index);
 
-        if (Objects.equals(selectedCharacter, clicked)) {
+        if (selectedCharacter == null) {
 
-            selectedCharacter = null;
+            selectedCharacter = clicked;
 
-            selectedCharacterExpeditionsLabel.setText("Expeditions:");
-            selectedCharacterNameLabel.setText("Name:");
-            selectedCharacterPayLabel.setText("Pay:");
-            selectedCharacterStaminaLabel.setText("Stamina:");
-            selectedCharacterPerceptionLabel.setText("Perception:");
-            selectedCharacterHeldItemLabel.setText("Held Item:");
-            partyButtons.get(index).setStyle("");
-
-            return;
+            clearSelectedButton(partyButtons);
+            partyButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+            selectedButton = partyButtons.get(index);
+            updateCharacter(clicked);
         }
+        else {
+            if (selectedCharacter == clicked) {
+                selectedCharacter = null;
 
-        factionService.swap(faction, clicked, selectedCharacter);
-        selectedCharacter = clicked;
+                if (selectedButton != null) {
+                    selectedButton.setStyle("");
+                }
+                selectedButton = null;
 
-        selectedCharacterExpeditionsLabel.setText("Expeditions: " + selectedCharacter.getExpeditionsInRow());
-        selectedCharacterNameLabel.setText(selectedCharacter.getName());
-        selectedCharacterPayLabel.setText("Pay: " + selectedCharacter.getPay());
-        selectedCharacterStaminaLabel.setText("Stamina: " + selectedCharacter.getStamina() + "/" + selectedCharacter.getMaxStamina());
-        selectedCharacterPerceptionLabel.setText("Perception: " + selectedCharacter.getPerception());
+                clearSelectedCharacter();
+            }
+            else {
+                try {
+                    factionService.swap(faction, selectedCharacter, clicked);
+                    clearSelectedButton(partyButtons);
 
-        partyButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+                    selectedCharacter = null;
+                    selectedButton = null;
+                    reloadPartyButtons(partyButtons, partyNameLabels);
 
-        if (selectedCharacter.getHeldItem() != null) {
-            selectedCharacterHeldItemLabel.setText("Held Item: " + selectedCharacter.getHeldItem().getName());
-        } else {
-            selectedCharacterHeldItemLabel.setText("Held Item: None");
+                } catch (FactionException e) {
+                    errorMessageLabel.setText(e.getMessage());
+                }
+            }
         }
-
-        ImageView imageView = new ImageView(characterImage);
-        imageView.setFitWidth(30);
-        imageView.setFitHeight(30);
-        imageView.setPreserveRatio(true);
-
-        partyButtons.get(index).setGraphic(imageView);
-        partyLabels.get(index).setText(clicked.getName());
-        acceptButton.setOnAction(event -> { onAcceptButtonClicked(); });
     }
 
-    private void onReservesButtonPressed(List<Button> reserveButtons, List<Label> reserveLabels, int index) {
+    private void reloadPartyButtons(List<Button> partyButtons, List<Label> partyNameLabels) {
+        for (int i = 0; i < partyButtons.size(); i++) {
 
-        Character clicked = faction.getReserves().get(index);
+            if (i >= faction.getParty().size()) {
 
-        if (Objects.equals(selectedCharacter, clicked)) {
+                partyButtons.get(i).setGraphic(null);
+                partyNameLabels.get(i).setText("");
+            }
+            else {
+                Character character = faction.getParty().get(i);
 
-            selectedCharacter = null;
+                ImageView imageView =
+                        new ImageView(characterImage);
+                imageView.setFitHeight(50);
+                imageView.setFitWidth(50);
+                partyButtons.get(i).setGraphic(imageView);
+                partyNameLabels.get(i).setText(character.getName());
+            }
+        }
+    }
 
-            selectedCharacterExpeditionsLabel.setText("Expeditions:");
-            selectedCharacterNameLabel.setText("Name:");
-            selectedCharacterPayLabel.setText("Pay:");
-            selectedCharacterStaminaLabel.setText("Stamina:");
-            selectedCharacterPerceptionLabel.setText("Perception:");
-            selectedCharacterHeldItemLabel.setText("Held Item:");
+    private void onReserveButtonPressed(List<Button> reserveButtons, List<Label> reserveNameLabels, int index) {
 
-            reserveButtons.get(index).setStyle("");
+        Character clicked = getGameEnvironment().getFaction().getReserves().get(index);
 
-            return;
+        if (clicked == null) {
+
+            selectedCharacter = clicked;
+
+            clearSelectedButton(reserveButtons);
+            reserveButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+            selectedButton = reserveButtons.get(index);
+            updateCharacter(clicked);
+        }
+        else {
+            if (selectedCharacter == clicked) {
+                selectedCharacter = null;
+
+                if (selectedButton != null) {
+                    selectedButton.setStyle("");
+                }
+                selectedButton = null;
+
+                clearSelectedCharacter();
+            } else {
+                try {
+                    factionService.swap(faction, selectedCharacter, clicked);
+                    clearSelectedButton(reserveButtons);
+
+                    selectedCharacter = null;
+                    selectedButton = null;
+                    reloadReserveButtons(reserveButtons, reserveNameLabels);
+
+                } catch (FactionException e) {
+                    errorMessageLabel.setText(e.getMessage());
+                }
+            }
         }
 
-        factionService.swap(faction, clicked, selectedCharacter);
-        selectedCharacter = clicked;
+    }
 
-        selectedCharacterExpeditionsLabel.setText("Expeditions: " + selectedCharacter.getExpeditionsInRow());
-        selectedCharacterNameLabel.setText(selectedCharacter.getName());
-        selectedCharacterPayLabel.setText("Pay: " + selectedCharacter.getPay());
-        selectedCharacterStaminaLabel.setText("Stamina: " + selectedCharacter.getStamina() + "/" + selectedCharacter.getMaxStamina());
-        selectedCharacterPerceptionLabel.setText("Perception: " + selectedCharacter.getPerception());
+    private void reloadReserveButtons(List<Button> reserveButtons, List<Label> reserveNameLabels) {
+        for (int i = 0; i < reserveButtons.size(); i++) {
 
-        reserveButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+            if (i >= faction.getReserves().size()) {
 
-        if (selectedCharacter.getHeldItem() != null) {
-            selectedCharacterHeldItemLabel.setText("Held Item: " + selectedCharacter.getHeldItem().getName());
-        } else {
-            selectedCharacterHeldItemLabel.setText("Held Item: None");
+                reserveButtons.get(i).setGraphic(null);
+                reserveNameLabels.get(i).setText("");
+            }
+            else {
+                Character character = faction.getReserves().get(i);
+
+                ImageView imageView =
+                        new ImageView(characterImage);
+                imageView.setFitHeight(50);
+                imageView.setFitWidth(50);
+                reserveButtons.get(i).setGraphic(imageView);
+                reserveNameLabels.get(i).setText(character.getName());
+            }
         }
-
-        ImageView imageView = new ImageView(characterImage);
-        imageView.setFitWidth(30);
-        imageView.setFitHeight(30);
-        imageView.setPreserveRatio(true);
-
-        reserveButtons.get(index).setGraphic(imageView);
-        reserveLabels.get(index).setText(clicked.getName());
     }
 
     private void onInventoryButtonPressed(List<Button> inventoryButtons, int index) {
@@ -289,6 +347,37 @@ public class FactionScreenController extends ScreenController {
         }
     }
 
+    private void clearSelectedButton(List<Button> buttons) {
+        for (Button button : buttons) {
+            button.setStyle("");
+        }
+    }
+
+
+
+    private void clearSelectedCharacter() {
+        selectedCharacterNameLabel.setText("Name:");
+        selectedCharacterPayLabel.setText("Pay:");
+        selectedCharacterStaminaLabel.setText("Stamina:");
+        selectedCharacterPerceptionLabel.setText("Perception:");
+        selectedCharacterHeldItemLabel.setText("Held Item:");
+        selectedCharacterExpeditionsLabel.setText("Expeditions:");
+    }
+
+    private void updateCharacter(Character clicked) {
+        selectedCharacterNameLabel.setText(clicked.getName());
+        selectedCharacterPayLabel.setText("Pay: " + clicked.getPay());
+        selectedCharacterStaminaLabel.setText("Stamina: " + clicked.getStamina());
+        selectedCharacterPerceptionLabel.setText("Perception: " + clicked.getPerception());
+        selectedCharacterExpeditionsLabel.setText("Expeditions: " + clicked.getExpeditionsInRow());
+
+        if (clicked.getHeldItem() != null) {
+            selectedCharacterHeldItemLabel.setText("Held item: " + clicked.getHeldItem().getName());
+        }
+        else {
+            selectedCharacterHeldItemLabel.setText("Held item: None");
+        }
+    }
     private void onUseButtonClicked(Button itemUseButton) {
         factionService.useItem(currentItem, selectedCharacter, faction);
         currentItem = null;
@@ -297,10 +386,23 @@ public class FactionScreenController extends ScreenController {
         selectedItemStatTypeLabel.setText("Stat type:");
         selectedItemEquippableLabel.setText("Equippable:");
     }
-    private void onRetireButtonClicked(Button retireButton) {
+    private void onRetireButtonClicked(List<Button> partyButtons, List<Button> reserveButtons, List<Label> partyLabels, List<Label> reserveLabels) {
         if (selectedCharacter != null) {
+            if (!faction.getParty().contains(selectedCharacter)) {
+                int index = faction.getReserves().indexOf(selectedCharacter);
+                selectedButton = reserveButtons.get(index);
+            } else {
+                int index = faction.getParty().indexOf(selectedCharacter);
+                selectedButton = partyButtons.get(index);
             factionService.retire(faction, selectedCharacter);
+            selectedCharacter = null;
+            clearSelectedCharacter();
+            clearSelectedButton(partyButtons);
+            clearSelectedButton(reserveButtons);
+            selectedButton.setGraphic(null);
+            }
         }
+
     }
     private void onMarketButtonClicked() {
         getGameEnvironment().onMarketButtonClicked();
