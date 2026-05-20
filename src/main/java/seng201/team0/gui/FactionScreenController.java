@@ -387,22 +387,36 @@ public class FactionScreenController extends ScreenController {
         selectedItemEquippableLabel.setText("Equippable:");
     }
     private void onRetireButtonClicked(List<Button> partyButtons, List<Button> reserveButtons, List<Label> partyLabels, List<Label> reserveLabels) {
-        if (selectedCharacter != null) {
-            if (!faction.getParty().contains(selectedCharacter)) {
-                int index = faction.getReserves().indexOf(selectedCharacter);
-                selectedButton = reserveButtons.get(index);
-            } else {
-                int index = faction.getParty().indexOf(selectedCharacter);
-                selectedButton = partyButtons.get(index);
+        if (selectedCharacter == null) return;
+
+        List<Character> party = faction.getParty();
+        List<Character> reserves = faction.getReserves();
+
+        int partyIndex = party.indexOf(selectedCharacter);
+        int reserveIndex = reserves.indexOf(selectedCharacter);
+
+        try {
             factionService.retire(faction, selectedCharacter);
-            selectedCharacter = null;
-            clearSelectedCharacter();
-            clearSelectedButton(partyButtons);
-            clearSelectedButton(reserveButtons);
-            selectedButton.setGraphic(null);
-            }
+        } catch (Exception e) {
+            errorMessageLabel.setText(e.getMessage());
+            return;
         }
 
+        selectedCharacter = null;
+        clearSelectedCharacter();
+
+        clearSelectedButton(partyButtons);
+        clearSelectedButton(reserveButtons);
+
+        if (partyIndex != -1 && partyIndex < partyButtons.size()) {
+            partyButtons.get(partyIndex).setGraphic(null);
+            partyLabels.get(partyIndex).setText("");
+        }
+
+        if (reserveIndex != -1 && reserveIndex < reserveButtons.size()) {
+            reserveButtons.get(reserveIndex).setGraphic(null);
+            reserveLabels.get(reserveIndex).setText("");
+        }
     }
     private void onMarketButtonClicked() {
         getGameEnvironment().onMarketButtonClicked();
