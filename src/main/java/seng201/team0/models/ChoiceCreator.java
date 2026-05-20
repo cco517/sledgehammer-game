@@ -66,7 +66,7 @@ public class ChoiceCreator {
     public EventChoice overchargeSystems(int chanceOfSuccess) {
         return new EventChoice(chanceOfSuccess, "Overcharge Systems",
                 List.of(
-                        new ChoiceOutcome("You push the systems beyond limits and gain a massive boost in power", 40, Stat.PERCEPTION, 2),
+                        new ChoiceOutcome("It has no affect", 40, Stat.GOLD, 0),
                         new ChoiceOutcome("The surge stabilises and you gain a small advantage", 60, Stat.STAMINA, 3)
                 ),
                 List.of(
@@ -80,7 +80,7 @@ public class ChoiceCreator {
         return new EventChoice(chanceOfSuccess, "Hack the System",
                 List.of(
                         new ChoiceOutcome("You gain control and extract valuable data", 80, Stat.GOLD, 15),
-                        new ChoiceOutcome("You bypass security and gain tactical insight", 20, Stat.PERCEPTION, 1)
+                        new ChoiceOutcome("You bypass security and steal essential resources", 20, Stat.GOLD, 25)
                 ),
                 List.of(
                         new ChoiceOutcome("Security trace damages your systems", 50, Stat.STAMINA, 6),
@@ -277,5 +277,116 @@ public class ChoiceCreator {
                 )
         );
     }
+
+    public EventChoice mineCrystalVeins(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Mine Crystal Veins",
+                List.of(
+                        new ChoiceOutcome("You uncover a massive crystal deposit worth a fortune", 30, Stat.GOLD, 40),
+                        new ChoiceOutcome("You extract several valuable crystal clusters", 50, Stat.GOLD, 25),
+                        new ChoiceOutcome("You recover a small amount of usable material", 20, Stat.GOLD, 10)
+                ),
+                List.of(
+                        new ChoiceOutcome("Toxic fumes exhaust your crew during mining", 50, Stat.STAMINA, 8),
+                        new ChoiceOutcome("A cave collapse injures everyone involved", 30, Stat.STAMINA, 15),
+                        new ChoiceOutcome("Your equipment is damaged during excavation", 20, Stat.GOLD, 10)
+                )
+        );
+    }
+
+    public EventChoice descendIntoCaverns(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Descend Into Caverns",
+                List.of(
+                        new ChoiceOutcome("Deep underground you discover rare alien minerals", 40, Stat.GOLD, 35),
+                        new ChoiceOutcome("You recover valuable salvage from ancient tunnels", 60, Stat.GOLD, 20)
+                ),
+                List.of(
+                        new ChoiceOutcome("The harsh environment drains your stamina", 60, Stat.STAMINA, 10),
+                        new ChoiceOutcome("You become trapped for hours trying to escape", 40, Stat.STAMINA, 18)
+                )
+        );
+    }
+
+    public EventChoice harvestVolatileGas(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Harvest Volatile Gas",
+                List.of(
+                        new ChoiceOutcome("You safely contain highly valuable gases", 50, Stat.GOLD, 30),
+                        new ChoiceOutcome("The harvest exceeds expectations and sells for huge profit", 20, Stat.GOLD, 45),
+                        new ChoiceOutcome("You recover enough gas to make the trip worthwhile", 30, Stat.GOLD, 15)
+                ),
+                List.of(
+                        new ChoiceOutcome("Gas exposure weakens your crew", 70, Stat.STAMINA, 9),
+                        new ChoiceOutcome("A containment failure destroys collected materials", 30, Stat.GOLD, 15)
+                )
+        );
+    }
+
+    public EventChoice crossLavaFields(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Cross Lava Fields",
+                List.of(
+                        new ChoiceOutcome("You discover rare minerals near the lava flows", 60, Stat.GOLD, 25),
+                        new ChoiceOutcome("You locate an untouched mineral cache", 40, Stat.GOLD, 35)
+                ),
+                List.of(
+                        new ChoiceOutcome("Extreme heat leaves the crew exhausted", 60, Stat.STAMINA, 12),
+                        new ChoiceOutcome("Molten debris damages your supplies", 40, Stat.GOLD, 10)
+                )
+        );
+    }
+
+    public EventChoice raidAncientVault(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Raid Ancient Vault",
+                List.of(
+                        new ChoiceOutcome("You crack open the vault and recover priceless artifacts", 25, Stat.GOLD, 50),
+                        new ChoiceOutcome("You loot valuable technology from inside", 50, Stat.GOLD, 30),
+                        new ChoiceOutcome("You escape with a modest haul", 25, Stat.GOLD, 15)
+                ),
+                List.of(
+                        new ChoiceOutcome("Ancient defenses severely drain your stamina", 50, Stat.STAMINA, 14),
+                        new ChoiceOutcome("A collapsing structure forces a costly retreat", 30, Stat.STAMINA, 20),
+                        new ChoiceOutcome("Security systems destroy part of your equipment", 20, Stat.GOLD, 15)
+                )
+        );
+    }
+
+    public EventChoice stripMineSurface(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Strip Mine Surface",
+                List.of(
+                        new ChoiceOutcome("The operation yields enormous profits", 40, Stat.GOLD, 40),
+                        new ChoiceOutcome("You recover large quantities of rare ore", 60, Stat.GOLD, 25)
+                ),
+                List.of(
+                        new ChoiceOutcome("The intense labour exhausts everyone involved", 70, Stat.STAMINA, 10),
+                        new ChoiceOutcome("Heavy machinery failures slow the operation", 30, Stat.GOLD, 12)
+                )
+        );
+    }
+
+    public EventChoice searchMeteorImpact(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Search Meteor Impact",
+                List.of(
+                        new ChoiceOutcome("The crater contains valuable exotic metals", 50, Stat.GOLD, 30),
+                        new ChoiceOutcome("You discover a dense concentration of rare resources", 50, Stat.GOLD, 20)
+                ),
+                List.of(
+                        new ChoiceOutcome("Radiation exposure weakens your crew", 60, Stat.STAMINA, 11),
+                        new ChoiceOutcome("Unstable terrain causes injuries during exploration", 40, Stat.STAMINA, 7)
+                )
+        );
+    }
+
 
 }
