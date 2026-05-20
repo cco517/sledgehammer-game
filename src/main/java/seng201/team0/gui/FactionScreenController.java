@@ -151,33 +151,43 @@ public class FactionScreenController extends ScreenController {
         List<Label> partyNameLabels = List.of(partyName1Label, partyName2Label, partyName3Label, partyName4Label, partyName5Label);
         List<Label> reserveNameLabels = List.of(resName1Label, resName2Label, resName3Label, resName4Label, resName5Label);
 
-        for (int i = 0; i < faction.getParty().size(); i++) {
+        for (int i = 0; i < partyButtons.size(); i++) {
             // Sets the images for the buttons who have characters.
-            ImageView imageView = new ImageView(characterImage);
-
-            imageView.setFitHeight(50);
-            imageView.setFitWidth(50);
-
-            partyButtons.get(i).setGraphic(imageView);
-
-            partyNameLabels.get(i).setText(faction.getParty().get(i).getName());
 
             int index = i;
 
+            if (i < faction.getParty().size()){
+                ImageView imageView = new ImageView(characterImage);
+
+                imageView.setFitHeight(50);
+                imageView.setFitWidth(50);
+
+                partyButtons.get(i).setGraphic(imageView);
+
+                partyNameLabels.get(i).setText(faction.getParty().get(i).getName());
+            } else {
+                partyButtons.get(i).setGraphic(null);
+                partyNameLabels.get(i).setText("");
+            }
             partyButtons.get(i).setOnAction(event -> onPartyButtonPressed(partyButtons, partyNameLabels, index));
         }
-        for (int i = 0; i < faction.getReserves().size(); i++) {
+        for (int i = 0; i < reserveButtons.size(); i++) {
             // Sets the images for the buttons who have characters.
-            ImageView imageView = new ImageView(characterImage);
-
-            imageView.setFitHeight(50);
-            imageView.setFitWidth(50);
-
-            reserveButtons.get(i).setGraphic(imageView);
-
-            reserveNameLabels.get(i).setText(faction.getReserves().get(i).getName());
 
             int index = i;
+            if(i < faction.getReserves().size()){
+                ImageView imageView = new ImageView(characterImage);
+
+                imageView.setFitHeight(50);
+                imageView.setFitWidth(50);
+
+                reserveButtons.get(i).setGraphic(imageView);
+
+                reserveNameLabels.get(i).setText(faction.getReserves().get(i).getName());
+            }else{
+                reserveButtons.get(i).setGraphic(null);
+                reserveNameLabels.get(i).setText("");
+            }
 
             reserveButtons.get(i).setOnAction(event -> onReserveButtonPressed(reserveButtons, reserveNameLabels, index));
         }
@@ -214,16 +224,23 @@ public class FactionScreenController extends ScreenController {
 
     private void onPartyButtonPressed(List<Button> partyButtons, List<Label> partyNameLabels, int index) {
 
-        Character clicked = faction.getParty().get(index);
+        Character clicked = null;
+
+        if (index < faction.getParty().size()) {
+            clicked = faction.getParty().get(index);
+        }
 
         if (selectedCharacter == null) {
+            if(clicked == null){
+                return;
+            }
 
-            selectedCharacter = clicked;
+        selectedCharacter = clicked;
 
-            clearSelectedButton(partyButtons);
-            partyButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
-            selectedButton = partyButtons.get(index);
-            updateCharacter(clicked);
+        clearSelectedButton(partyButtons);
+        partyButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
+        selectedButton = partyButtons.get(index);
+        updateCharacter(clicked);
         }
         else {
             if (selectedCharacter == clicked) {
@@ -242,8 +259,15 @@ public class FactionScreenController extends ScreenController {
                     clearSelectedButton(partyButtons);
 
                     selectedCharacter = null;
+
+                    if (selectedButton != null) {
+                        selectedButton.setStyle("");
+                    }
                     selectedButton = null;
+                    clearSelectedCharacter();
                     reloadPartyButtons(partyButtons, partyNameLabels);
+                    reloadReserveButtons(List.of(reserve1Button, reserve2Button, reserve3Button, reserve4Button, reserve5Button),
+                                         List.of(resName1Label, resName2Label, resName3Label, resName4Label, resName5Label));
 
                 } catch (FactionException e) {
                     errorMessageLabel.setText(e.getMessage());
@@ -275,9 +299,17 @@ public class FactionScreenController extends ScreenController {
 
     private void onReserveButtonPressed(List<Button> reserveButtons, List<Label> reserveNameLabels, int index) {
 
-        Character clicked = getGameEnvironment().getFaction().getReserves().get(index);
+        Character clicked = null;
+
+        if (index < faction.getReserves().size()) {
+            clicked = faction.getReserves().get(index);
+        }
 
         if (selectedCharacter == null) {
+
+            if(clicked == null) {
+                return;
+            }
 
             selectedCharacter = clicked;
 
@@ -302,8 +334,15 @@ public class FactionScreenController extends ScreenController {
                     clearSelectedButton(reserveButtons);
 
                     selectedCharacter = null;
+
+                    if (selectedButton != null) {
+                        selectedButton.setStyle("");
+                    }
                     selectedButton = null;
+
                     reloadReserveButtons(reserveButtons, reserveNameLabels);
+                    reloadPartyButtons(List.of(party1Button, party2Button, party3Button, party4Button, party5Button),
+                                       List.of(partyName1Label, partyName2Label, partyName3Label, partyName4Label, partyName5Label));
 
                 } catch (FactionException e) {
                     errorMessageLabel.setText(e.getMessage());
@@ -395,7 +434,6 @@ public class FactionScreenController extends ScreenController {
             inventoryButtons.get(i).setOnAction(event ->
                     onInventoryButtonPressed(inventoryButtons, index)
             );
-            updateCharacter(selectedCharacter);
         }
     }
 
