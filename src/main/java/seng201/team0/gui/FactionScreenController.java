@@ -144,14 +144,20 @@ public class FactionScreenController extends ScreenController {
 
         for (int i = 0; i < faction.getParty().size(); i++) {
             // Sets the images for the buttons who have characters.
-            partyButtons.get(i).setGraphic(characterImage);
+            ImageView imageView = new ImageView(characterImage);
+            imageView.setFitHeight(50);
+            imageView.setFitWidth(50);
+            partyButtons.get(i).setGraphic(imageView);
             partyNameLabels.get(i).setText(faction.getParty().get(i).getName());
             int index = i;
             partyButtons.get(i).setOnAction(event -> onPartyButtonPressed(partyButtons, partyNameLabels, index));
         }
         for (int i = 0; i < faction.getReserves().size(); i++) {
             // Sets the images for the buttons who have characters.
-            reserveButtons.get(i).setGraphic(characterImage);
+            ImageView imageView = new ImageView(characterImage);
+            imageView.setFitHeight(50);
+            imageView.setFitWidth(50);
+            reserveButtons.get(i).setGraphic(imageView);
             reserveNameLabels.get(i).setText(faction.getReserves().get(i).getName());
             int index = i;
             reserveButtons.get(i).setOnAction(event -> onReservesButtonPressed(reserveButtons, reserveNameLabels, index));
