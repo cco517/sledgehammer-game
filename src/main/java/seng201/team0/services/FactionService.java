@@ -31,11 +31,13 @@ public class FactionService {
             return;
         }
         if (selectedInParty) {
+            faction.getReserves().remove(swappedCharacter);
             partyToReserves(faction, selectedCharacter);
-            reservesToParty(faction, swappedCharacter);
+            faction.getParty().add(swappedCharacter);
         } else {
-            reservesToParty(faction, selectedCharacter);
+            faction.getReserves().remove(selectedCharacter);
             partyToReserves(faction, swappedCharacter);
+            faction.getParty().add(selectedCharacter);
         }
     }
 
@@ -54,8 +56,10 @@ public class FactionService {
     }
 
     private void partyToReserves(Faction faction, Character character) throws FactionException {
-        faction.getParty().remove(character);
-        addToReserves(faction, character);
+        if (faction.getParty().size() > 1){
+            faction.getParty().remove(character);
+            addToReserves(faction, character);
+        }
     }
 
     private void reservesToParty(Faction faction, Character character) throws FactionException {
