@@ -106,22 +106,19 @@ public class GameEnvironment {
         return (str.length() > 3 && str.length() <= 15) && str.matches("[a-zA-Z0-9]+");
     }
 
-    public void startGold() {
-        switch (difficulty) {
-            case Difficulty.EASY:
-                gold = 200;
-            case Difficulty.MEDIUM:
-                gold = 100;
-            case Difficulty.HARD:
-                gold = 50;
-        }
+    public int startGold() {
+        return switch (difficulty) {
+            case Difficulty.EASY -> 200;
+            case Difficulty.MEDIUM -> 100;
+            case Difficulty.HARD -> 50;
+        };
     }
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, Difficulty difficulty, int maxExpeditions) {
         this.faction = new Faction(factionName);
         faction.setName(factionName);
         this.difficulty = difficulty;
-        startGold();
+        gold = startGold();
         this.maxExpeditions = maxExpeditions;
         for (int i = 0; i < 3; i++) {
             factionService.addToParty(faction, startCharacters.get(i));
