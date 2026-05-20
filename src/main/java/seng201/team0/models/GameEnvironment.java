@@ -103,7 +103,7 @@ public class GameEnvironment {
     public void onStartComplete() { navigator.launchSetupScreen(this); }
 
     public Boolean isValidFactionName(String str) {
-        return (str.length() < 3 || str.length() >= 15) && str.matches("[a-zA-Z0-9]+");
+        return (str.length() < 3 && str.length() <= 15) && str.matches("[a-zA-Z0-9]+");
     }
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, Difficulty difficulty, int maxExpeditions) {
