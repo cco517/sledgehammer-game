@@ -1,4 +1,211 @@
 package seng201.team0.gui;
 
-public class GuildHallScreenController {
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import seng201.team0.exceptions.FactionException;
+import seng201.team0.models.Character;
+import seng201.team0.models.GameEnvironment;
+
+import java.util.List;
+
+public class GuildHallScreenController extends ScreenController {
+
+    @FXML
+    private Label goldLabel;
+    @FXML
+    private Label name1Label;
+    @FXML
+    private Label name2Label;
+    @FXML
+    private Label name3Label;
+    @FXML
+    private Label name4Label;
+    @FXML
+    private Label name5Label;
+    @FXML
+    private Label rarity1Label;
+    @FXML
+    private Label rarity2Label;
+    @FXML
+    private Label rarity3Label;
+    @FXML
+    private Label rarity4Label;
+    @FXML
+    private Label rarity5Label;
+    @FXML
+    private Label stamina1Label;
+    @FXML
+    private Label stamina2Label;
+    @FXML
+    private Label stamina3Label;
+    @FXML
+    private Label stamina4Label;
+    @FXML
+    private Label stamina5Label;
+    @FXML
+    private Label perception1Label;
+    @FXML
+    private Label perception2Label;
+    @FXML
+    private Label perception3Label;
+    @FXML
+    private Label perception4Label;
+    @FXML
+    private Label perception5Label;
+    @FXML
+    private Label pay1Label;
+    @FXML
+    private Label pay2Label;
+    @FXML
+    private Label pay3Label;
+    @FXML
+    private Label pay4Label;
+    @FXML
+    private Label pay5Label;
+    @FXML
+    private Label hiringCost1Label;
+    @FXML
+    private Label hiringCost2Label;
+    @FXML
+    private Label hiringCost3Label;
+    @FXML
+    private Label hiringCost4Label;
+    @FXML
+    private Label hiringCost5label;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Button displayCharacter1Button;
+    @FXML
+    private Button displayCharacter2Button;
+    @FXML
+    private Button displayCharacter3Button;
+    @FXML
+    private Button displayCharacter4Button;
+    @FXML
+    private Button displayCharacter5Button;
+    @FXML
+    private Button buy1Button;
+    @FXML
+    private Button buy2Button;
+    @FXML
+    private Button buy3Button;
+    @FXML
+    private Button buy4Button;
+    @FXML
+    private Button buy5Button;
+    @FXML
+    private Button exitButton;
+
+    private final Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
+
+    public GuildHallScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
+
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/guild_hall.fxml";
+    }
+
+    @Override
+    protected String getName() {
+        return "Guild Hall Screen";
+    }
+
+    @FXML
+    public void initialize() {
+        List<Button> characterButtons = List.of(displayCharacter1Button, displayCharacter2Button, displayCharacter3Button, displayCharacter4Button, displayCharacter5Button);
+        List<Button> buyButtons = List.of(buy1Button, buy2Button, buy3Button, buy4Button, buy5Button);
+        List<Label> nameLabels = List.of(name1Label, name2Label, name3Label, name4Label, name5Label);
+        List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
+        List<Label> rarityLabels = List.of(rarity1Label, rarity2Label, rarity3Label, rarity4Label, rarity5Label);
+        List<Label> perceptionLabels = List.of(perception1Label, perception2Label, perception3Label, perception4Label, perception5Label);
+        List<Label> payLabels = List.of(pay1Label, pay2Label, pay3Label, pay4Label, pay5Label);
+        List<Label> hiringCostLabels = List.of(hiringCost1Label, hiringCost2Label, hiringCost3Label, hiringCost4Label, hiringCost5label);
+
+        for (int i = 0; i < characterButtons.size(); i++) {
+            Character[] shopCharacters = getGameEnvironment().getGuildHall().getAvailableCharacters();
+            Character character = shopCharacters[i];
+            ImageView imageView = new ImageView(image);
+            imageView.setFitHeight(50);
+            imageView.setFitWidth(50);
+            characterButtons.get(i).setGraphic(imageView);
+
+            if (character == null) {
+                characterButtons.get(i).setGraphic(null);
+                nameLabels.get(i).setText("Empty");
+                staminaLabels.get(i).setText("");
+                perceptionLabels.get(i).setText("");
+                rarityLabels.get(i).setText("");
+                payLabels.get(i).setText("");
+                hiringCostLabels.get(i).setText("");
+                continue;
+            }
+
+            nameLabels.get(i).setText(character.getName());
+            staminaLabels.get(i).setText("Stamina: " + character.getMaxStamina());
+            perceptionLabels.get(i).setText("Perception: " + character.getPerception());
+            rarityLabels.get(i).setText("Rarity: " + character.getRarity());
+            payLabels.get(i).setText("Pay: " + character.getPay());
+            hiringCostLabels.get(i).setText("Hiring cost: " + character.getHiringCost());
+
+            int index = i;
+            buyButtons.get(i).setOnAction(event -> {
+                onBuyButtonClicked(character, index, characterButtons.get(index), nameLabels.get(index)
+                        , staminaLabels.get(index), perceptionLabels.get(index), rarityLabels.get(index)
+                        , payLabels.get(index), hiringCostLabels.get(index));
+            });
+        }
+        exitButton.setOnAction(event -> { onExitButtonClicked();});
+
+        goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+    }
+
+    private void onBuyButtonClicked(Character character, int index,
+                                    Button characterButton,
+                                    Label nameLabel,
+                                    Label staminaLabel,
+                                    Label perceptionLabel,
+                                    Label rarityLabel,
+                                    Label payLabel,
+                                    Label hiringCostLabel) {
+
+        GameEnvironment gameEnvironment = getGameEnvironment();
+
+        if (character == null || gameEnvironment.getGold() < character.getHiringCost()) {
+            errorLabel.setText("Not enough gold!");
+            return;
+        }
+
+        try {
+            gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
+
+            gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
+            gameEnvironment.getGuildHall().removeCharacter(index);
+
+            // gets rid of error message upon success
+            errorLabel.setText("");
+            goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+            characterButton.setGraphic(null);
+            nameLabel.setText("Name:");
+            staminaLabel.setText("Stamina:");
+            perceptionLabel.setText("Perception:");
+            rarityLabel.setText("Rarity:");
+            payLabel.setText("Pay:");
+            hiringCostLabel.setText("Hiring cost:");
+
+        } catch (FactionException f) {
+            errorLabel.setText("Too many characters in party!");
+            System.out.print(f.getStackTrace());
+        }
+    }
+
+    public void onExitButtonClicked() {
+        getGameEnvironment().onGuildHallScreenComplete();
+    }
+
+
+
 }

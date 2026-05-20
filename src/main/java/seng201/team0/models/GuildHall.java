@@ -42,4 +42,8 @@ public class GuildHall extends Shop {
     }
 
     public Character[] getAvailableCharacters() { return availableCharacters; }
+
+    public void removeCharacter(int index) {
+        availableCharacters[index] = null;
+    }
 }

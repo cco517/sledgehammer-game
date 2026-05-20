@@ -6,10 +6,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import seng201.team0.models.*;
 import seng201.team0.models.Character;
-import seng201.team0.models.Faction;
-import seng201.team0.models.GameEnvironment;
-import seng201.team0.models.Item;
 import seng201.team0.services.FactionService;
 
 import java.util.List;
@@ -126,7 +124,6 @@ public class FactionScreenController extends ScreenController {
         super(gameEnvironment);
     }
 
-
     @Override
     protected String getFxmlFile() {
         return "/fxml/faction_screen.fxml";
@@ -173,6 +170,8 @@ public class FactionScreenController extends ScreenController {
 
         goldLabel.setText("Gold: " + getGameEnvironment().getGold());
         factionNameLabel.setText("Faction name: " + getGameEnvironment().getFaction().getName());
+
+        locationComboBox.getItems().addAll(Area.MOON, Area.PLANET, Area.SHIP);
     }
 
     private void onPartyButtonPressed(List<Button> partyButtons, List<Label> partyLabels, int index) {
@@ -189,6 +188,8 @@ public class FactionScreenController extends ScreenController {
             selectedCharacterStaminaLabel.setText("Stamina:");
             selectedCharacterPerceptionLabel.setText("Perception:");
             selectedCharacterHeldItemLabel.setText("Held Item:");
+            partyButtons.get(index).setStyle("");
+
             return;
         }
 
@@ -200,6 +201,8 @@ public class FactionScreenController extends ScreenController {
         selectedCharacterPayLabel.setText("Pay: " + selectedCharacter.getPay());
         selectedCharacterStaminaLabel.setText("Stamina: " + selectedCharacter.getStamina() + "/" + selectedCharacter.getMaxStamina());
         selectedCharacterPerceptionLabel.setText("Perception: " + selectedCharacter.getPerception());
+
+        partyButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
 
         if (selectedCharacter.getHeldItem() != null) {
             selectedCharacterHeldItemLabel.setText("Held Item: " + selectedCharacter.getHeldItem().getName());
@@ -214,6 +217,7 @@ public class FactionScreenController extends ScreenController {
 
         partyButtons.get(index).setGraphic(imageView);
         partyLabels.get(index).setText(clicked.getName());
+        acceptButton.setOnAction(event -> { onAcceptButtonClicked(); });
     }
 
     private void onReservesButtonPressed(List<Button> reserveButtons, List<Label> reserveLabels, int index) {
@@ -230,6 +234,9 @@ public class FactionScreenController extends ScreenController {
             selectedCharacterStaminaLabel.setText("Stamina:");
             selectedCharacterPerceptionLabel.setText("Perception:");
             selectedCharacterHeldItemLabel.setText("Held Item:");
+
+            reserveButtons.get(index).setStyle("");
+
             return;
         }
 
@@ -241,6 +248,8 @@ public class FactionScreenController extends ScreenController {
         selectedCharacterPayLabel.setText("Pay: " + selectedCharacter.getPay());
         selectedCharacterStaminaLabel.setText("Stamina: " + selectedCharacter.getStamina() + "/" + selectedCharacter.getMaxStamina());
         selectedCharacterPerceptionLabel.setText("Perception: " + selectedCharacter.getPerception());
+
+        reserveButtons.get(index).setStyle("-fx-background-color: #bf1d22; -fx-background-radius: 6;");
 
         if (selectedCharacter.getHeldItem() != null) {
             selectedCharacterHeldItemLabel.setText("Held Item: " + selectedCharacter.getHeldItem().getName());
@@ -286,13 +295,13 @@ public class FactionScreenController extends ScreenController {
         }
     }
     private void onMarketButtonClicked() {
-        //Requires game environment
+        getGameEnvironment().onMarketButtonClicked();
     }
     private void onGuildHallButtonClicked() {
-        //Same
+        getGameEnvironment().onGuildHallButtonClicked();
     }
     private void onAcceptButtonClicked() {
-
+        getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
     }
 }
 

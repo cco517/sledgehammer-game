@@ -48,7 +48,7 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
-    public void launchGuildHallScreen(GameEnvironment gameENvironment) {
+    public void launchGuildHallScreen(GameEnvironment gameEnvironment) {
         ScreenController controller = new GuildHallScreenController(gameEnvironment);
         launchScreen(controller);
     }
