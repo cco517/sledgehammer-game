@@ -22,7 +22,7 @@ public class GameEnvironment {
     private int maxExpeditions;
     private int currentExpedition = 0;
     private Difficulty difficulty;
-    private int gold = 0;
+    private int gold = 1000;
     private Faction faction;
     private ScreenNavigator navigator;
     private Area area;
@@ -156,6 +156,7 @@ public class GameEnvironment {
     }
     public void onFactionScreenComplete(Area area) {
         this.area = area;
+        startExpedition();
         navigator.launchExpeditionScreen(this);
     }
     public void onMarketScreenComplete() {
