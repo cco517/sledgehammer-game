@@ -17,8 +17,8 @@ import java.util.List;
 
 public class GameEnvironment {
     private final Random random = new Random();
-    private Shop market;
-    private Shop guildHall;
+    private Market market;
+    private GuildHall guildHall;
     private int maxExpeditions;
     private int currentExpedition = 0;
     private Difficulty difficulty;
@@ -94,9 +94,9 @@ public class GameEnvironment {
         return faction;
     }
 
-    public Shop getMarket(){ return market; }
+    public Market getMarket(){ return market; }
 
-    public Shop getGuildHall(){ return guildHall; }
+    public GuildHall getGuildHall(){ return guildHall; }
 
     public int getGold() { return gold;}
 
@@ -140,6 +140,7 @@ public class GameEnvironment {
 
     public void onSetupComplete(String factionName, List<Character> startCharacters, Difficulty difficulty, int maxExpeditions) {
         this.faction = new Faction(factionName);
+        faction.setName(factionName);
         this.difficulty = difficulty;
         this.maxExpeditions = maxExpeditions;
         for (int i = 0; i < 3; i++) {
@@ -147,7 +148,22 @@ public class GameEnvironment {
         }
         navigator.launchFactionScreen(this);
     }
-
+    public void onMarketButtonClicked() {
+        navigator.launchMarketScreen(this);
+    }
+    public void onGuildHallButtonClicked() {
+        navigator.launchGuildHallScreen(this);
+    }
+    public void onFactionScreenComplete(Area area) {
+        this.area = area;
+        navigator.launchExpeditionScreen(this);
+    }
+    public void onMarketScreenComplete() {
+        navigator.launchFactionScreen(this);
+    }
+    public void onGuildHallScreenComplete() {
+        navigator.launchFactionScreen(this);
+    }
 
 
 }
