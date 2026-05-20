@@ -57,6 +57,10 @@ public class ScreenNavigator {
         ScreenController controller = new ExpeditionScreenController(gameEnvironment);
         launchScreen(controller);
     }
+    public void launchEndScreen(GameEnvironment gameEnvironment) {
+        ScreenController controller = new EndScreenController(gameEnvironment);
+        launchScreen(controller);
+    }
 
     public void launchScreen(ScreenController controller) {
         try {
