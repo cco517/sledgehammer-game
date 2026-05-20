@@ -26,7 +26,7 @@ public class EventChoice {
         Faction faction = gameEnvironment.getFaction();
         int difficultyModifier = gameEnvironment.getDifficultyModifier();
         int percentage = random.nextInt(0, 100);
-        return (percentage + factionService.getTotalPerception(faction) >= chanceOfSuccess + difficultyModifier);
+        return (percentage + factionService.getTotalPerception(faction) >= chanceOfSuccess + difficultyModifier + gameEnvironment.getCurrentExpeditionNum());
     }
 
     public String doChoice(GameEnvironment gameEnvironment){

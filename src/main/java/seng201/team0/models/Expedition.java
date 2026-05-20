@@ -24,15 +24,20 @@ public class Expedition {
         currentEvent = eventCreator.createEvent(area);
     }
 
-    public void nextEvent() {
-        currentNumOfEvent ++;
+    public Boolean nextEvent() {
+        System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
         if (!factionService.isPartyAlive(faction)) {
             //end game
-        } else if (currentNumOfEvent < totalNumOfEvents) {
-            currentEvent = eventCreator.createEvent(area);
+            return false;
         }
-        // End expedition
-        gameEnvironment.endExpedition();
+        currentNumOfEvent ++;
+        if (currentNumOfEvent > totalNumOfEvents) {
+            currentEvent = eventCreator.createEvent(area);
+            return true;
+        }else{
+            gameEnvironment.endExpedition();
+            return false;
+        }
     }
 
     public void startEvent() {

@@ -1,11 +1,14 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import seng201.team0.models.GameEnvironment;
 
 public class StartScreenController extends ScreenController{
+
+    private Scene currentScene;
 
     public StartScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
 
@@ -23,6 +26,7 @@ public class StartScreenController extends ScreenController{
 
         startPane.sceneProperty().addListener((obs, oldScene, scene) -> {
             if (scene == null) return;
+            currentScene = scene;
             scene.setOnKeyPressed(event -> {
                 switch (event.getCode()) {
                     case SPACE -> onSpacePressed();
@@ -35,6 +39,9 @@ public class StartScreenController extends ScreenController{
 
     @FXML
     private void onSpacePressed() {
+        if (currentScene != null) {
+            currentScene.setOnKeyPressed(null);
+        }
         getGameEnvironment().onStartComplete();
     }
 }
