@@ -6,7 +6,13 @@ import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 import seng201.team0.models.Faction;
 
+import java.util.ArrayList;
+import java.util.Random;
+
 public class FactionService {
+
+    CharacterService characterService = new CharacterService();
+    private final Random random = new Random();
 
     public void swap(Faction faction, Character selectedCharacter, Character swappedCharacter) throws FactionException {
 
@@ -113,6 +119,37 @@ public class FactionService {
             character.removeEquipment();
             addToStorage(faction, oldItem);
             character.setEquipment(item);
+        }
+    }
+
+    public void expeditionEnd(Faction faction, int currentExpeditionNum){
+        ArrayList<Character> party = faction.getParty();
+        for (int i = 0; i <= party.size(); i++){
+            Character character = party.get(i);
+            characterService.replenishStamina(character);
+            character.increaseExpeditions();
+            character.removeTempItems();
+            // character might retire if expeditionInRow >= 3
+
+            if (character.getExpeditionsInRow() >= 3){
+                int chanceOfRetirement = random.nextInt(1,10);
+                // 10% chance per expedition in row > 3
+                if (chanceOfRetirement + (character.getExpeditionsInRow() - 3) >= 10){
+                    retire(faction, character);
+                    // notify player of retirement
+                }
+            }
+            // chance for skill increase
+            int chanceOfSkillIncrease = random.nextInt(1,5);
+            if (chanceOfSkillIncrease == 1){
+                int skill = random.nextInt(0,1);
+                if (skill == 0){
+                    characterService.increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
+                } else{
+                    characterService.increasePerception(character, currentExpeditionNum);
+                }
+
+            }
         }
     }
 

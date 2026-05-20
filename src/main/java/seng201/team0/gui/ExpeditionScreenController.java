@@ -133,17 +133,23 @@ public class ExpeditionScreenController extends ScreenController {
            selected = false;
            outcomeMessageLabel.setText("");
            if(getGameEnvironment().getExpedition().nextEvent()){
-               eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
-               List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
-               for (int i = 0; i < choiceButtons.size(); i++) {
-                   choiceButtons.get(i).setText(getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i).getDescription());
-                   int index = i;
-                   choiceButtons.get(i).setOnAction(event -> {
-                       onChoiceButtonClicked(choiceButtons.get(index), getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(index));
-                   });
-               }
-               expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpeditionNum()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
+               setNextExpedition();
+           }else{
+               getGameEnvironment().onExpeditionComplete();
            }
+        }
+    }
+
+    public void setNextExpedition(){
+        eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
+        List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
+
+        for (int i = 0; i < choiceButtons.size(); i++) {
+            choiceButtons.get(i).setText(getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(i).getDescription());
+            int index = i;
+            choiceButtons.get(i).setOnAction(event -> {
+                onChoiceButtonClicked(choiceButtons.get(index), getGameEnvironment().getExpedition().getCurrentEvent().getChoices().get(index));
+            });
         }
     }
 

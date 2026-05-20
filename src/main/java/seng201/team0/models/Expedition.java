@@ -14,7 +14,7 @@ public class Expedition {
     private Faction faction;
     FactionService factionService = new FactionService();
     int totalNumOfEvents;
-    int currentNumOfEvent = 1;
+    int currentNumOfEvent = 0;
 
     public Expedition(Area area, GameEnvironment gameEnvironment) {
         this.area = area;
@@ -25,32 +25,21 @@ public class Expedition {
     }
 
     public Boolean nextEvent() {
-        System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
         if (!factionService.isPartyAlive(faction)) {
             //end game
+            System.out.println("dead");
             return false;
         }
         currentNumOfEvent ++;
-        if (currentNumOfEvent > totalNumOfEvents) {
+        System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
+        if (currentNumOfEvent < totalNumOfEvents) {
             currentEvent = eventCreator.createEvent(area);
+            System.out.println("True");
             return true;
         }else{
-            gameEnvironment.endExpedition();
+            System.out.println("done");
             return false;
         }
-    }
-
-    public void startEvent() {
-        // UI layer should handle rendering this
-        // (kept here as placeholder for now)
-
-        if (currentEvent == null) return;
-
-        // display description with:
-        // currentEvent.getEventDescription()
-
-        // display choices with:
-        // currentEvent.getChoices()
     }
 
     public int getTotalNumOfEvents(){return totalNumOfEvents; }

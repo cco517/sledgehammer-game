@@ -16,7 +16,6 @@ import java.util.List;
  */
 
 public class GameEnvironment {
-    private final Random random = new Random();
     private Market market;
     private GuildHall guildHall;
     private int maxExpeditions;
@@ -28,7 +27,6 @@ public class GameEnvironment {
     private Area area;
     private Expedition expedition;
     private final FactionService factionService = new FactionService();
-    private final CharacterService characterService = new CharacterService();
 
     public GameEnvironment(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -55,44 +53,7 @@ public class GameEnvironment {
         }
     }
 
-    public void endExpedition(){
-        ArrayList<Character> party = faction.getParty();
-        // Reset each character in party
-        for (int i = 0; i <= party.size(); i++){
-            Character character = party.get(i);
-            characterService.replenishStamina(character);
-            character.increaseExpeditions();
-            character.removeTempItems();
-            // character might retire if expeditionInRow >= 3
-
-            if (character.getExpeditionsInRow() >= 3){
-                int chanceOfRetirement = random.nextInt(1,10);
-                // 10% chance per expedition in row > 3
-                if (chanceOfRetirement + (character.getExpeditionsInRow() - 3) >= 10){
-                    factionService.retire(faction, character);
-                    // notify player of retirement
-                }
-            }
-            // chance for skill increase
-            int chanceOfSkillIncrease = random.nextInt(1,5);
-            if (chanceOfSkillIncrease == 1){
-                int skill = random.nextInt(0,1);
-                if (skill == 0){
-                    characterService.increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
-                } else{
-                    characterService.increasePerception(character, currentExpeditionNum);
-                }
-
-            }
-        }
-        refreshMarket();
-        refreshGuildHall();
-        currentExpeditionNum++;
-    }
-
-    public Faction getFaction() {
-        return faction;
-    }
+    public Faction getFaction() {return faction;}
 
     public Market getMarket(){ return market; }
 
@@ -100,9 +61,7 @@ public class GameEnvironment {
 
     public int getGold() { return gold;}
 
-    public void setGold(int gold) {
-        this.gold = gold;
-    }
+    public void setGold(int gold) {this.gold = gold;}
 
     public int getCurrentExpeditionNum(){return currentExpeditionNum; }
 
@@ -158,6 +117,13 @@ public class GameEnvironment {
         this.area = area;
         startExpedition();
         navigator.launchExpeditionScreen(this);
+    }
+    public void onExpeditionComplete(){
+        factionService.expeditionEnd(faction, currentExpeditionNum);
+        refreshMarket();
+        refreshGuildHall();
+        currentExpeditionNum++;
+        navigator.launchFactionScreen(this);
     }
     public void onMarketScreenComplete() {
         navigator.launchFactionScreen(this);
