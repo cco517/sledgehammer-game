@@ -128,13 +128,13 @@ public class ExpeditionScreenController extends ScreenController {
     }
 
     public void onSpacePressed(){
-        System.out.println("SPACE pressed, selected = " + selected);
         if (selected) {
            selected = false;
            outcomeMessageLabel.setText("");
            if(getGameEnvironment().getExpedition().nextEvent()){
                setNextExpedition();
            }else{
+               System.out.println("Complete");
                getGameEnvironment().onExpeditionComplete();
            }
         }

@@ -28,24 +28,21 @@ public class EventCreator {
     }
 
     public Event findEvent(String name){
-        switch (name){
-            case "Pirates":
-                return new Event("You are attacked by a band of Space Pirates", List.of(choiceCreator.runAway(50),
-                                                                                                  choiceCreator.fightEasy(60),
-                                                                                                  choiceCreator.bribe(10),
-                                                                                                  choiceCreator.reason(10)));
-            case "Aliens":
-                return new Event("You're attacked by a group of Aliens", List.of(choiceCreator.runAway(80),
-                                                                                           choiceCreator.fightEasy(50),
-                                                                                           choiceCreator.bribe(2),
-                                                                                           choiceCreator.reason(20)));
-            case "HyperDrive":
-                return new Event("Your Hyperdrive breaks down", List.of(choiceCreator.runAway(50),
-                                                                                  choiceCreator.fightEasy(60),
-                                                                                  choiceCreator.bribe(10),
-                                                                                  choiceCreator.reason(10)));
-            default:
-                return new Event("", null);
-        }
+        return switch (name) {
+            case "Pirates" ->
+                    new Event("You are attacked by a band of Space Pirates", List.of(choiceCreator.runAway(50),
+                            choiceCreator.fightEasy(60),
+                            choiceCreator.bribe(10),
+                            choiceCreator.reason(10)));
+            case "Aliens" -> new Event("You're attacked by a group of Aliens", List.of(choiceCreator.runAway(80),
+                    choiceCreator.fightEasy(50),
+                    choiceCreator.bribe(2),
+                    choiceCreator.reason(20)));
+            case "Hyperdrive" -> new Event("Your Hyperdrive breaks down", List.of(choiceCreator.runAway(50),
+                    choiceCreator.fightEasy(60),
+                    choiceCreator.bribe(10),
+                    choiceCreator.reason(10)));
+            default -> new Event("", null);
+        };
     }
 }
