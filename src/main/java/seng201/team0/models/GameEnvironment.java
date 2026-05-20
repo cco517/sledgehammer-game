@@ -120,7 +120,7 @@ public class GameEnvironment {
             case Difficulty.HARD:
                 return 25;
             default:
-                return 0;
+                return 1;
         }
     }
 
