@@ -20,7 +20,7 @@ public class GameEnvironment {
     private Market market;
     private GuildHall guildHall;
     private int maxExpeditions;
-    private int currentExpeditionNum = 0;
+    private int currentExpeditionNum = 1;
     private Difficulty difficulty;
     private int gold = 1000;
     private Faction faction;
@@ -41,20 +41,17 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
-        System.out.print("start expd");
         if(factionService.getTotalPay(faction) <= gold){
-            if (currentExpeditionNum < maxExpeditions){
+            if (currentExpeditionNum <= maxExpeditions){
                 factionService.payCharacters(faction, this);
                 expedition = new Expedition(area, this);
-                System.out.print(expedition.getCurrentEvent().getEventDescription());
-                System.out.print(expedition.getCurrentEvent().getChoices());
                 factionService.resetNumberOfExpeditions(faction);
 
             }else{
-                System.out.print("end game");
+                //end game
             }
         }else{
-            System.out.print("not enough gold");
+            //not enough gold
         }
     }
 
@@ -116,13 +113,13 @@ public class GameEnvironment {
     public int getDifficultyModifier() {
         switch (difficulty) {
             case Difficulty.EASY:
-                return 10;
+                return 2;
             case Difficulty.MEDIUM:
-                return 20;
+                return 10;
             case Difficulty.HARD:
-                return 30;
+                return 25;
             default:
-                return 1;
+                return 0;
         }
     }
 
