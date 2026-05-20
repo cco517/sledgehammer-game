@@ -38,6 +38,7 @@ public class Market extends Shop {
             availableItems[i] = item;
         }
     }
+    public void removeItem(int index) { availableItems[index] = null; }
 
     public Item[] getAvailableItems() { return availableItems; }
 

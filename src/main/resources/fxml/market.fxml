@@ -39,16 +39,31 @@
          <GridPane.margin>
             <Insets />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Button>
       <Label fx:id="goldLabel" text="Gold:" GridPane.columnIndex="4">
          <font>
             <Font size="16.0" />
          </font>
       </Label>
-      <Button fx:id="displayItem2Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
-      <Button fx:id="displayItem3Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
-      <Button fx:id="displayItem4Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
-      <Button fx:id="displayItem5Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+      <Button fx:id="displayItem2Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <font>
+            <Font size="10.0" />
+         </font></Button>
+      <Button fx:id="displayItem3Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <font>
+            <Font size="10.0" />
+         </font></Button>
+      <Button fx:id="displayItem4Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <font>
+            <Font size="10.0" />
+         </font></Button>
+      <Button fx:id="displayItem5Button" mnemonicParsing="false" prefHeight="120.0" prefWidth="90.0" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <font>
+            <Font size="10.0" />
+         </font></Button>
       <Button fx:id="exitButton" mnemonicParsing="false" text="Exit" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets right="20.0" />
@@ -63,21 +78,33 @@
          <GridPane.margin>
             <Insets left="15.0" top="60.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statType1Label" text="Stat Type:" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="90.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="equippable1Label" text="Equppable" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="120.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="cost1Label" text="Cost" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="150.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="rarity2Label" text="Rarity" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
@@ -88,21 +115,33 @@
          <GridPane.margin>
             <Insets left="15.0" top="60.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statType2Label" text="Stat Type" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="90.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="equippable2Label" text="Equipabble" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="120.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="cost2Label" text="Cost" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets left="15.0" top="150.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="rarity3Label" text="Rarity:" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <GridPane.margin>
@@ -113,21 +152,33 @@
          <GridPane.margin>
             <Insets left="15.0" top="60.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statType3Label" text="Stat Type" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="90.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="cost3Label" text="Cost" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="150.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="equippable3Label" text="Equippable" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="120.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="rarity4Label" text="Rarity" GridPane.columnIndex="3" GridPane.rowIndex="1">
          <GridPane.margin>
@@ -143,41 +194,65 @@
          <GridPane.margin>
             <Insets left="15.0" top="60.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statIncrease4Label" text="Stat Increase" GridPane.columnIndex="3" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="60.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statType4Label" text="Stat Type" GridPane.columnIndex="3" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="90.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="statType5Label" text="Stat Type" GridPane.columnIndex="4" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="90.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="equippable4Label" text="Equippable" GridPane.columnIndex="3" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="120.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="equippable5Label" text="Equippable" GridPane.columnIndex="4" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="120.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="cost4Label" text="Cost" GridPane.columnIndex="3" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="150.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="cost5Label" text="Cost" GridPane.columnIndex="4" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets left="15.0" top="150.0" />
          </GridPane.margin>
+         <font>
+            <Font size="10.0" />
+         </font>
       </Label>
       <Label fx:id="errorLabel" text="Error" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" />
    </children>

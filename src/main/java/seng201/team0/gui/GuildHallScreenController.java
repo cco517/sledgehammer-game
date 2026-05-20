@@ -127,7 +127,6 @@ public class GuildHallScreenController extends ScreenController {
 
         for (int i = 0; i < characterButtons.size(); i++) {
             Character[] shopCharacters = getGameEnvironment().getGuildHall().getAvailableCharacters();
-            System.out.println(shopCharacters[i]);
             Character character = shopCharacters[i];
             ImageView imageView = new ImageView(image);
             imageView.setFitHeight(50);
@@ -142,22 +141,23 @@ public class GuildHallScreenController extends ScreenController {
                 rarityLabels.get(i).setText("");
                 payLabels.get(i).setText("");
                 hiringCostLabels.get(i).setText("");
-                continue;
             }
+            else {
 
-            nameLabels.get(i).setText(character.getName());
-            staminaLabels.get(i).setText("Stamina: " + character.getMaxStamina());
-            perceptionLabels.get(i).setText("Perception: " + character.getPerception());
+                nameLabels.get(i).setText(character.getName());
+                staminaLabels.get(i).setText("Stamina: " + character.getMaxStamina());
+                perceptionLabels.get(i).setText("Perception: " + character.getPerception());
 //            rarityLabels.get(i).setText("Rarity: " + character.getRarity());
-            payLabels.get(i).setText("Pay: " + character.getPay());
-            hiringCostLabels.get(i).setText("Hiring cost: " + character.getHiringCost());
+                payLabels.get(i).setText("Pay: " + character.getPay());
+                hiringCostLabels.get(i).setText("Hiring cost: " + character.getHiringCost());
 
-            int index = i;
-            buyButtons.get(i).setOnAction(event -> {
-                onBuyButtonClicked(character, index, characterButtons.get(index), nameLabels.get(index)
-                        , staminaLabels.get(index), perceptionLabels.get(index), rarityLabels.get(index)
-                        , payLabels.get(index), hiringCostLabels.get(index));
-            });
+                int index = i;
+                buyButtons.get(i).setOnAction(event -> {
+                    onBuyButtonClicked(character, index, characterButtons.get(index), nameLabels.get(index)
+                            , staminaLabels.get(index), perceptionLabels.get(index), rarityLabels.get(index)
+                            , payLabels.get(index), hiringCostLabels.get(index));
+                });
+            }
         }
         exitButton.setOnAction(event -> { onExitButtonClicked();});
 
@@ -175,31 +175,32 @@ public class GuildHallScreenController extends ScreenController {
 
         GameEnvironment gameEnvironment = getGameEnvironment();
 
-        if (character == null || gameEnvironment.getGold() < character.getHiringCost()) {
+        if (character == null) {
+            errorLabel.setText("Already purchased.");
+        } else if ( gameEnvironment.getGold() < character.getHiringCost()) {
             errorLabel.setText("Not enough gold!");
-            return;
-        }
+        } else {
+            try {
+                gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
 
-        try {
-            gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
+                gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
+                gameEnvironment.getGuildHall().removeCharacter(index);
 
-            gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
-            gameEnvironment.getGuildHall().removeCharacter(index);
+                // gets rid of error message upon success.
+                errorLabel.setText("");
+                goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+                characterButton.setGraphic(null);
+                nameLabel.setText("Name:");
+                staminaLabel.setText("Stamina:");
+                perceptionLabel.setText("Perception:");
+                rarityLabel.setText("Rarity:");
+                payLabel.setText("Pay:");
+                hiringCostLabel.setText("Hiring cost:");
 
-            // gets rid of error message upon success
-            errorLabel.setText("");
-            goldLabel.setText("Gold: " + getGameEnvironment().getGold());
-            characterButton.setGraphic(null);
-            nameLabel.setText("Name:");
-            staminaLabel.setText("Stamina:");
-            perceptionLabel.setText("Perception:");
-            rarityLabel.setText("Rarity:");
-            payLabel.setText("Pay:");
-            hiringCostLabel.setText("Hiring cost:");
-
-        } catch (FactionException f) {
-            errorLabel.setText("Too many characters in party!");
-            System.out.print(f.getStackTrace());
+            } catch (FactionException f) {
+                errorLabel.setText("Too many characters in party!");
+                System.out.print(f.getStackTrace());
+            }
         }
     }
 
