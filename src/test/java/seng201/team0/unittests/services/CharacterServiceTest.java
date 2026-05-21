@@ -7,7 +7,6 @@ import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 import seng201.team0.models.Stat;
 import seng201.team0.services.CharacterService;
-import seng201.team0.services.ItemService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
