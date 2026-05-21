@@ -121,16 +121,16 @@ public class FactionService {
             faction.getStorage().remove(item);
             if (character.getHeldItem() != null) {
                 Item oldItem = character.getHeldItem();
-                character.removeEquipment();
+                characterService.removeEquipment(character);
                 addToStorage(faction, oldItem);
-                character.setEquipment(item);
+                characterService.setEquipment(character, item);
             }
             else {
-                character.setEquipment(item);
+                characterService.setEquipment(character, item);
             }
         } else {
             faction.getStorage().remove(item);
-            character.useTempItem(item);
+            characterService.useTempItem(character, item);
         }
     }
 
@@ -162,7 +162,7 @@ public class FactionService {
             Character character = party.get(i);
             characterService.replenishStamina(character);
             character.increaseExpeditions();
-            character.removeTempItems();
+            characterService.removeTempItems(character);
 
             // character might retire if expeditionInRow >= 3
             if (character.getExpeditionsInRow() >= 3){

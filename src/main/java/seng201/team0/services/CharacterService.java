@@ -1,6 +1,7 @@
 package seng201.team0.services;
 
 import seng201.team0.models.Character;
+import seng201.team0.models.Item;
 
 /**
  * Service class to interact with character
@@ -8,12 +9,12 @@ import seng201.team0.models.Character;
  */
 public class CharacterService {
 
+    ItemService itemService = new ItemService();
 
     public void decreaseStamina(Character character, int damage) {
         character.setStamina(character.getStamina() - damage);
         if (character.getStamina() < 0) {
             character.setStamina(0);
-
         }
     }
 
@@ -35,6 +36,35 @@ public class CharacterService {
            character.setMaxStamina(0);
         }
         decreaseStamina(character, amount);
+    }
+    public void setEquipment(Character character, Item item){
+        if (character.getHeldItem() == null) {            //And there is no held item already
+            character.setHeldItem(item);
+            itemService.equip(item, character);     //Equip it and use the item
+        } else {
+            removeEquipment(character);
+            character.setHeldItem(item);
+            itemService.equip(character.getHeldItem(), character);
+        }
+    }
+
+    public void useTempItem(Character character,Item item) {
+        character.getTempItems().add(item);
+        itemService.equip(item,character);
+    }
+
+    public void removeEquipment(Character character) {
+        if (character.getHeldItem() != null) {
+            itemService.unequip(character.getHeldItem());
+            character.setHeldItem(null);
+        }
+    }
+
+    public void removeTempItems(Character character) {
+        for (Item item : character.getTempItems()) {
+            itemService.unequip(item);
+        }
+        character.getTempItems().clear(); // Removes all items from array.
     }
 
     public void replenishStamina(Character character){

@@ -9,7 +9,6 @@ public class Item{
     private int statIncrease;
     private Stat statType;
     private boolean equippable;
-    private final CharacterService characterService = new CharacterService();
 
     public Item(String name, int price, Stat statType, int statIncrease, boolean equippable){
         this.name = name;
@@ -19,26 +18,9 @@ public class Item{
         this.equippable = equippable;
     }
 
-    public void equip(Character character) { //This function should not be called
-        this.character = character;       // Instead call equip method within the character class
-        if (statType == Stat.STAMINA) {
-            characterService.increaseMaxStamina(character, statIncrease);
-        } else {
-            characterService.increasePerception(character, statIncrease);
-        }
-    }
+    public void setCharacter(Character character){this.character = character; }
 
-    public void unequip() { // This should not be used if the item is equippable
-        switch (statType) {
-            case Stat.STAMINA:
-                characterService.decreaseMaxStamina(character, statIncrease);
-                break;
-            case Stat.PERCEPTION:
-                characterService.decreasePerception(character, statIncrease);
-                break;
-        }
-        this.character = null;
-    }
+    public Character getCharacter() {return character;}
 
     public String getName() { return name; }
 

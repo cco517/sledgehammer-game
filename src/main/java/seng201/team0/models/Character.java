@@ -26,36 +26,6 @@ public class Character {
         this.tempItems = new ArrayList();
     }
 
-    public void setEquipment(Item item){
-        if (heldItem == null) {            //And there is no held item already
-            this.heldItem = item;
-            item.equip(this);     //Equip it and use the item
-        } else {
-                removeEquipment();
-                heldItem = item;
-                heldItem.equip(this);
-            }
-    }
-
-    public void useTempItem(Item item) {
-        tempItems.add(item);
-        item.equip(this);
-    }
-
-    public void removeEquipment() {
-        if (heldItem != null) {
-            heldItem.unequip();
-            heldItem = null;
-        }
-    }
-
-    public void removeTempItems() {
-        for (Item item : tempItems) {
-            item.unequip();
-        }
-        tempItems.clear(); // Removes all items from array.
-    }
-
     public void increaseExpeditions(){
         expeditionsInRow ++;
     }
@@ -78,18 +48,13 @@ public class Character {
 
     public int getPerception() { return perception; }
 
-    public Item getHeldItem() {
-        if (heldItem != null){
-            return heldItem;
-        }else{
-            System.out.println(name + " does not have an item");
-            return null;
-        }
-    }
+    public Item getHeldItem() {return heldItem; }
 
     public ArrayList<Item> getTempItems() { return tempItems; }
 
     public int getExpeditionsInRow() { return expeditionsInRow; }
+
+    public void setHeldItem(Item item){this.heldItem = item ;}
 
     public void setName(String name) { this.name = name; }
 
