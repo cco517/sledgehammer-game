@@ -29,11 +29,30 @@ public class FactionService {
         }
 
         if (selectedInParty) {
-            reservesToParty(faction, swapped);
-            partyToReserves(faction, selected);
+            if (swappedInParty){
+                return;
+            }
+            if(faction.getParty().size() == 1){
+                reservesToParty(faction, swapped);
+                partyToReserves(faction, selected);
+            }else{
+                faction.getReserves().remove(swapped);
+                partyToReserves(faction, selected);
+                faction.getParty().add(swapped);
+            }
         } else {
-            reservesToParty(faction, selected);
-            partyToReserves(faction, swapped);
+            if (!swappedInParty){
+                return;
+            }
+            if(faction.getParty().size() == 1){
+                reservesToParty(faction, selected);
+                partyToReserves(faction, swapped);
+            }else{
+                faction.getReserves().remove(selected);
+                partyToReserves(faction, swapped);
+                faction.getParty().add(selected);
+            }
+
         }
     }
 
