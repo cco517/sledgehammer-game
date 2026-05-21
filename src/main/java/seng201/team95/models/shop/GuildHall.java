@@ -58,11 +58,12 @@ public class GuildHall extends Shop {
      *
      * @param availableCharacters the array to add characters to
      */
-    public void createShopCharacters(seng201.team95.models.character.Character[] availableCharacters) {
+    public void createShopCharacters(Character[] availableCharacters) {
         Rarity rarity;
         for (int i = 0; i < availableCharacters.length; i++) {
             rarity = getRarity();
-            seng201.team95.models.character.Character character = getCharacter(rarity);
+            Character character = getCharacter(rarity);
+            character.setRarity(rarity);
             availableCharacters[i] = character;
             Collections.shuffle(characterNames);
         }

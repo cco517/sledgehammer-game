@@ -173,7 +173,7 @@ public class GuildHallScreenController extends ScreenController {
                 nameLabels.get(i).setText(character.getName());
                 staminaLabels.get(i).setText("Stamina: " + character.getMaxStamina());
                 perceptionLabels.get(i).setText("Perception: " + character.getPerception());
-//            rarityLabels.get(i).setText("Rarity: " + character.getRarity());
+                rarityLabels.get(i).setText("Rarity: " + character.getRarity());
                 payLabels.get(i).setText("Pay: " + character.getPay());
                 hiringCostLabels.get(i).setText("Hiring cost: " + character.getHiringCost());
 

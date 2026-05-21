@@ -1,5 +1,6 @@
 package seng201.team95.models.character;
 
+import seng201.team95.models.Rarity;
 import seng201.team95.models.item.Item;
 import seng201.team95.services.CharacterService;
 
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 public class Character {
 
     private String name;
+    private Rarity rarity;
     private int stamina;
     private int maxStamina;
     private int perception;
@@ -85,4 +87,7 @@ public class Character {
 
     public void setPerception(int perception){this.perception = perception; }
 
+    public void setRarity(Rarity rarity) { this.rarity = rarity; }
+
+    public Rarity getRarity() { return rarity; }
 }
