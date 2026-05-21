@@ -143,7 +143,7 @@ public class MarketScreenController extends ScreenController {
             exitButton.setOnAction(event -> {
                 onExitButtonClicked();
             });
-
+            errorLabel.setText("");
             goldLabel.setText("Gold: " + getGameEnvironment().getGold());
         }
     }

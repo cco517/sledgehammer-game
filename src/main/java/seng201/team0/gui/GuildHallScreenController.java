@@ -160,7 +160,7 @@ public class GuildHallScreenController extends ScreenController {
             }
         }
         exitButton.setOnAction(event -> { onExitButtonClicked();});
-
+        errorLabel.setText("");
         goldLabel.setText("Gold: " + getGameEnvironment().getGold());
     }
 
