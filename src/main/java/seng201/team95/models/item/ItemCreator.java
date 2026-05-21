@@ -72,8 +72,8 @@ public class ItemCreator {
                 return new Item("Power Sword", 50, Stat.STAMINA, 12, true);
             case "Knowledge Orb":
                 return new Item("Knowledge Orb", 55, Stat.PERCEPTION, 10, true);
-            case "Bat of Ruhas":
-                return new Item("Bat of Ruhas", 70, Stat.STAMINA, 20, true);
+            case "Plasma Cannon":
+                return new Item("Plasma Cannon", 70, Stat.STAMINA, 20, true);
             default:
                 return new Item("", 0, Stat.STAMINA, 0, true);
         }

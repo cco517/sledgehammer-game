@@ -24,9 +24,10 @@ public abstract class Shop {
     ItemCreator itemCreator = new ItemCreator();
     CharacterCreator characterCreator = new CharacterCreator();
 
-    protected final List<String> characterNames = new ArrayList<>(List.of("Kram", "Caasi", "Nhoj", "Mas",
-            "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
-            "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam"));
+    protected final List<String> characterNames = new ArrayList<>(List.of("Kram", "Caasi", "Nhoj", "Wej",
+            "Nazrat", "Lapu", "Foxx", "Ridoc", "Ffoj", "Nagrom", "Eeny", "Teefs", "Sirhc", "Bor", "Mayaserena",
+            "Garion", "Geldrik", "Pol", "Fike", "Brynn", "Eragon", "Newt", "Rat", "Misty", "Orik", "Kip","Rhiannon",
+            "Violet", "Gareth", "Mairi", "Sawyer", "Cardulo", "Grog", "Vex", "Vax", "Keyleth", "Pike", "Percy", "Zerg"));
 
     /**
      * Creates a shop with the game environment

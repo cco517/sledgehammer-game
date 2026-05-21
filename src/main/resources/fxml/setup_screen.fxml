@@ -136,14 +136,14 @@
             </GridPane.margin>
         </Label>
         <Label fx:id="perception3Label" text="Perception:" GridPane.columnIndex="2" GridPane.rowIndex="1">
-            <padding>
-                <Insets top="120.0" />
-            </padding>
+         <GridPane.margin>
+            <Insets top="120.0" />
+         </GridPane.margin>
         </Label>
         <Label fx:id="perception4Label" text="Perception:" GridPane.columnIndex="3" GridPane.rowIndex="1">
-            <padding>
-                <Insets top="120.0" />
-            </padding>
+         <GridPane.margin>
+            <Insets top="120.0" />
+         </GridPane.margin>
         </Label>
         <Button fx:id="acceptButton" mnemonicParsing="false" text="Accept" GridPane.columnIndex="3" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
             <GridPane.margin>
