@@ -44,6 +44,5 @@ public abstract class Shop {
         return character;
     }
 
-
     protected GameEnvironment getGameEnvironment() {return gameEnvironment;}
 }

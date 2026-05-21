@@ -14,6 +14,20 @@ import seng201.team0.services.FactionService;
 import java.util.List;
 import java.util.Objects;
 
+
+/**
+ * Controller for the Faction screen.
+ *
+ * Manages party and reserve character selection, inventory interaction,
+ * item usage, and navigation to other game screens such as the Market,
+ * Guild Hall, and Expedition setup.
+ *
+ * This screen is responsible for:
+ * - Displaying party and reserve members
+ * - Handling character swapping and retirement
+ * - Managing inventory item selection and usage
+ * - Displaying selected character and item details
+ */
 public class FactionScreenController extends ScreenController {
 
     @FXML
@@ -143,6 +157,13 @@ public class FactionScreenController extends ScreenController {
         return "Faction Screen";
     }
 
+    /**
+     * Initializes the faction screen UI.
+     *
+     * Sets up party, reserve, and inventory buttons,
+     * loads character images, and configures event handlers
+     * for all interactive UI components.
+     */
     @FXML
     public void initialize() {
         List<Button> partyButtons = List.of(party1Button, party2Button, party3Button, party4Button, party5Button);
@@ -222,6 +243,17 @@ public class FactionScreenController extends ScreenController {
         locationComboBox.getItems().addAll(Area.MOON, Area.PLANET, Area.SHIP);
     }
 
+
+    /**
+     * Handles interaction with party member buttons.
+     *
+     * Supports selecting a character, deselecting the current selection,
+     * or swapping characters between party and reserves.
+     *
+     * @param partyButtons list of party UI buttons
+     * @param partyNameLabels list of party name labels
+     * @param index index of the clicked button
+     */
     private void onPartyButtonPressed(List<Button> partyButtons, List<Label> partyNameLabels, int index) {
 
         Character clicked = null;
@@ -297,6 +329,16 @@ public class FactionScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Handles interaction with reserve member buttons.
+     *
+     * Supports selecting, deselecting, or swapping reserve characters
+     * with party members.
+     *
+     * @param reserveButtons list of reserve UI buttons
+     * @param reserveNameLabels list of reserve name labels
+     * @param index index of the clicked button
+     */
     private void onReserveButtonPressed(List<Button> reserveButtons, List<Label> reserveNameLabels, int index) {
 
         Character clicked = null;
@@ -373,6 +415,14 @@ public class FactionScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Handles selection of an inventory item.
+     *
+     * Updates the UI to display details of the selected item.
+     *
+     * @param inventoryButtons list of inventory buttons
+     * @param index index of the selected inventory slot
+     */
     private void onInventoryButtonPressed(List<Button> inventoryButtons, int index) {
         currentItem = faction.getStorage().get(index);
         if (currentItem != null) {
@@ -436,6 +486,15 @@ public class FactionScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Uses the currently selected inventory item on the selected character.
+     *
+     * Applies item effects via the faction service, updates UI labels,
+     * and refreshes the inventory and character display.
+     *
+     * @param itemUseButton the use item button
+     * @param inventoryButtons list of inventory buttons
+     */
     private void onUseButtonClicked(Button itemUseButton, List<Button> inventoryButtons) {
         factionService.useItem(currentItem, selectedCharacter, faction);
         currentItem = null;
@@ -447,6 +506,17 @@ public class FactionScreenController extends ScreenController {
         updateCharacter(selectedCharacter);
     }
 
+    /**
+     * Retires the currently selected character from the faction.
+     *
+     * Removes the character from either the party or reserves,
+     * updates UI elements, and refreshes both lists.
+     *
+     * @param partyButtons list of party buttons
+     * @param reserveButtons list of reserve buttons
+     * @param partyLabels list of party labels
+     * @param reserveLabels list of reserve labels
+     */
     private void onRetireButtonClicked(List<Button> partyButtons, List<Button> reserveButtons, List<Label> partyLabels, List<Label> reserveLabels) {
         if (selectedCharacter == null) return;
 
@@ -487,6 +557,13 @@ public class FactionScreenController extends ScreenController {
     private void onGuildHallButtonClicked() {
         getGameEnvironment().onGuildHallButtonClicked();
     }
+
+    /**
+     * Confirms faction setup and starts expedition setup.
+     *
+     * Passes the selected location from the combo box to the game environment.
+     * Displays an error message if no location is selected.
+     */
     private void onAcceptButtonClicked() {
         if (locationComboBox.getValue() != null) {
             getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());

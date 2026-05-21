@@ -12,6 +12,20 @@ import seng201.team0.models.GameEnvironment;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Controller for the Expedition screen.
+ *
+ * Handles the main gameplay loop where the player progresses through
+ * expedition events by selecting choices, updating party status,
+ * and responding to event outcomes.
+ *
+ * The screen manages:
+ * Displaying current event and choices,
+ * Updating party character stats,
+ * Tracking expedition progression,
+ * Detecting expedition completion.
+ */
 public class ExpeditionScreenController extends ScreenController {
 
     @Override
@@ -78,7 +92,12 @@ public class ExpeditionScreenController extends ScreenController {
     private Pane gridPane;
 
 
-
+    /**
+     * Initializes the expedition screen UI.
+     *
+     * Sets up party display, event description, choice buttons,
+     * character images, and keyboard input handling for progression.
+     */
     @FXML
     public void initialize() {
         selected = false;
@@ -115,6 +134,15 @@ public class ExpeditionScreenController extends ScreenController {
         });
     }
 
+    /**
+     * Handles when the player selects an event choice.
+     *
+     * Applies the effects of the selected choice, updates UI elements
+     * such as gold and stamina values, and prompts the player to continue.
+     *
+     * @param choiceButton the button that was clicked
+     * @param choice the selected event choice to execute
+     */
     public void onChoiceButtonClicked(Button choiceButton, EventChoice choice){
         if (! selected){
             selected = true;
@@ -129,6 +157,13 @@ public class ExpeditionScreenController extends ScreenController {
         gridPane.requestFocus();
     }
 
+
+    /**
+     * Handles SPACE key input to progress the expedition.
+     *
+     * Advances to the next event if available, or ends the expedition
+     * if all events have been completed.
+     */
     public void onSpacePressed(){
 
         if (expeditionFinished) return;
@@ -147,6 +182,12 @@ public class ExpeditionScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Updates the screen to display the next expedition event.
+     *
+     * Refreshes the event description and choice buttons based on
+     * the current event in the expedition.
+     */
     public void setNextExpedition(){
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
