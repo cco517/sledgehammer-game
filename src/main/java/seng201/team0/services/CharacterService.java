@@ -9,8 +9,6 @@ import seng201.team0.models.Item;
  */
 public class CharacterService {
 
-    ItemService itemService = new ItemService();
-
     public void decreaseStamina(Character character, int damage) {
         character.setStamina(character.getStamina() - damage);
         if (character.getStamina() < 0) {
@@ -40,29 +38,29 @@ public class CharacterService {
     public void setEquipment(Character character, Item item){
         if (character.getHeldItem() == null) {            //And there is no held item already
             character.setHeldItem(item);
-            itemService.equip(item, character);     //Equip it and use the item
+            item.getItemService().equip(item, character);     //Equip it and use the item
         } else {
             removeEquipment(character);
             character.setHeldItem(item);
-            itemService.equip(character.getHeldItem(), character);
+            item.getItemService().equip(character.getHeldItem(), character);
         }
     }
 
     public void useTempItem(Character character,Item item) {
         character.getTempItems().add(item);
-        itemService.equip(item,character);
+        item.getItemService().equip(item,character);
     }
 
     public void removeEquipment(Character character) {
         if (character.getHeldItem() != null) {
-            itemService.unequip(character.getHeldItem());
+            character.getHeldItem().getItemService().unequip(character.getHeldItem());
             character.setHeldItem(null);
         }
     }
 
     public void removeTempItems(Character character) {
         for (Item item : character.getTempItems()) {
-            itemService.unequip(item);
+            item.getItemService().unequip(item);
         }
         character.getTempItems().clear(); // Removes all items from array.
     }

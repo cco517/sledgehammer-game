@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import seng201.team0.services.CharacterService;
+
 import java.util.ArrayList;
 
 public class Character {
@@ -13,6 +15,7 @@ public class Character {
     private int expeditionsInRow;
     private Item heldItem;
     private ArrayList<Item> tempItems;
+    private final CharacterService characterService = new CharacterService();
 
     public Character(String name, int stamina, int perception, int hiringCost, int pay) {
         this.name = name;
@@ -53,6 +56,8 @@ public class Character {
     public ArrayList<Item> getTempItems() { return tempItems; }
 
     public int getExpeditionsInRow() { return expeditionsInRow; }
+
+    public CharacterService getCharacterService(){return characterService; }
 
     public void setHeldItem(Item item){this.heldItem = item ;}
 

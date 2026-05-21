@@ -1,6 +1,7 @@
 package seng201.team0.models;
 
 import seng201.team0.services.CharacterService;
+import seng201.team0.services.ItemService;
 
 public class Item{
     private String name;
@@ -9,6 +10,7 @@ public class Item{
     private int statIncrease;
     private Stat statType;
     private boolean equippable;
+    ItemService itemService = new ItemService();
 
     public Item(String name, int price, Stat statType, int statIncrease, boolean equippable){
         this.name = name;
@@ -31,6 +33,8 @@ public class Item{
     public Stat getStatType() { return statType; }
 
     public int getStatIncrease() { return statIncrease; }
+
+    public ItemService getItemService() { return itemService; }
 
 
 }

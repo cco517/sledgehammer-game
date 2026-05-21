@@ -7,6 +7,7 @@ import seng201.team0.models.Character;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
 import seng201.team0.models.Stat;
+import seng201.team0.services.ItemService;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -16,6 +17,7 @@ public class ItemTest {
     private Item testItem3;
     private final GameEnvironment gameEnvironment = new GameEnvironment(null);
     private Character testCharacter;
+    private final ItemService itemService = new ItemService();
 
     @BeforeEach
     void setUpTestItem() {
@@ -28,19 +30,19 @@ public class ItemTest {
     // (Must add game environment connectivity to item class).
     @Test
     void equipTest() { //Just checks if stats are incremented properly.
-        testItem1.equip(testCharacter);
+        itemService.equip(testItem1, testCharacter);
         assertEquals(20, testCharacter.getMaxStamina());
-        testItem2.equip(testCharacter);
+        itemService.equip(testItem2, testCharacter);
         assertEquals(20, testCharacter.getPerception());
-        testItem3.equip(testCharacter);
+        itemService.equip(testItem3, testCharacter);
         assertEquals(40, testCharacter.getMaxStamina());
     }
     @Test
     void unequipTest() { //Just tests if stats are decremented properly.
-        testItem2.equip(testCharacter);
-        testItem3.equip(testCharacter);
-        testItem2.unequip();
-        testItem3.unequip();
+        itemService.equip(testItem2, testCharacter);
+        itemService.equip(testItem3, testCharacter);
+        itemService.unequip(testItem2);
+        itemService.unequip(testItem3);
         assertEquals(0, testCharacter.getPerception());
         assertEquals(0, testCharacter.getMaxStamina());
     }
