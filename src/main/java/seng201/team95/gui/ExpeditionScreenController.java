@@ -25,6 +25,8 @@ import java.util.List;
  * Updating party character stats,
  * Tracking expedition progression,
  * Detecting expedition completion.
+ *
+ * @author seng201 team 95
  */
 public class ExpeditionScreenController extends ScreenController {
 
@@ -150,7 +152,7 @@ public class ExpeditionScreenController extends ScreenController {
             goldLabel.setText(String.valueOf(getGameEnvironment().getGold()));
             List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
             for (int i = 0; i < party.size(); i++){
-                staminaLabels.get(i).setText(String.valueOf(party.get(i).getStamina())+ " / "+ String.valueOf(party.get(i).getMaxStamina()));
+                staminaLabels.get(i).setText(party.get(i).getStamina()+ " / "+ party.get(i).getMaxStamina());
             }
             eventLabel.setText("Press SPACE to continue");
         }
@@ -174,7 +176,6 @@ public class ExpeditionScreenController extends ScreenController {
            if(getGameEnvironment().getExpedition().nextEvent()){
                setNextExpedition();
            }else{
-               System.out.println("Complete");
                expeditionFinished = true;
                gridPane.setOnKeyPressed(null);
                getGameEnvironment().onExpeditionScreenComplete();

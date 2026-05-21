@@ -12,6 +12,8 @@ import seng201.team95.models.GameEnvironment;
  * including gold, difficulty, number of completed expeditions, and final score.
  * The final score is calculated as:
  * score = gold × completed expeditions × difficulty modifier
+ *
+ * @author seng201 team 95
  */
 
 public class EndScreenController extends seng201.team95.gui.ScreenController {

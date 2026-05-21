@@ -9,6 +9,21 @@ import seng201.team95.services.FactionService;
 
 import java.util.List;
 
+/**
+ * Controller for the Market screen.
+ *
+ * Manages interactions with the Market object including purchasing items,
+ * adding purchased items to inventory and updating gold.
+ *
+ * This screen is responsible for:
+ * - Displaying purchasable items,
+ * - Initializing the buy and item buttons,
+ * - Initializing the items name in the item button.
+ * - Updating other statistics such as,
+ *   rarity, cost, statType, statIncrease and equippable status.
+ *
+ * @author seng201 team 95
+ */
 public class MarketScreenController extends ScreenController {
 
     @FXML
@@ -104,6 +119,13 @@ public class MarketScreenController extends ScreenController {
         return "Market Screen";
     }
 
+    /**
+     * Sets up the Market window GUI
+     *
+     * Initializes buy and item buttons.
+     * Sets the labels for the items statistics such as,
+     * rarity, statType, statIncrease, equippable and cost.
+     */
     @FXML
     public void initialize() {
         List<Button> itemButtons = List.of(displayItem1Button, displayItem2Button, displayItem3Button, displayItem4Button, displayItem5Button);
@@ -150,6 +172,21 @@ public class MarketScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Handles interaction with the buy buttons.
+     *
+     * Supports purchasing an item then adding it to inventory if,
+     * gold is greater than item cost.
+     *
+     * @param item the item being purchased.
+     * @param i the index of the item within the array.
+     * @param itemButton button of the item.
+     * @param rarityLabel rarity label of the item.
+     * @param statTypeLabel statType label of the item.
+     * @param statIncreaseLabel statIncrease label of the item.
+     * @param equippableLabel equippable status label of the item.
+     * @param costLabel cost label of the item.
+     */
     private void onBuyButtonClicked(Item item,
                                     int i,
                                     Button itemButton,
@@ -187,6 +224,12 @@ public class MarketScreenController extends ScreenController {
             }
     }
 
+    /**
+     * Handles interaction with exit button.
+     *
+     * When exit is pressed application moves to the faction screen and keeps market state saved.
+     * This prevents items being purchased twice.
+     */
     private void onExitButtonClicked() {
         getGameEnvironment().onMarketScreenComplete();
     }

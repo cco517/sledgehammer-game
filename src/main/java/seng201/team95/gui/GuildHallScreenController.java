@@ -12,6 +12,22 @@ import seng201.team95.services.FactionService;
 
 import java.util.List;
 
+
+/**
+ * Controller for the Guild Hall screen
+ *
+ * Manages interactions with Guild Hall object, including purchasing characters, setting gold upon purchase,
+ * updating party upon purchase and moving back to faction screen once exit is requested.
+ *
+ * This screen is responsible for:
+ * - Setting the labels for each shop character including,
+ * name, stamina, perception, pay and hiring cost.
+ * - Initializing the character buttons to display the given image.
+ * - Initializing the buy buttons so characters can be purchased.
+ * - Updating gold once a purchase is made.
+ *
+ * @author seng201 team 95
+ */
 public class GuildHallScreenController extends ScreenController {
 
     @FXML
@@ -117,6 +133,14 @@ public class GuildHallScreenController extends ScreenController {
         return "Guild Hall Screen";
     }
 
+    /**
+     * Sets up the Guild Hall window GUI
+     *
+     * Initializes buy and character buttons.
+     * Sets the labels for each purchasable character including,
+     * name, stamina, pay, rarity, perception and hiring cost.
+     */
+
     @FXML
     public void initialize() {
         List<Button> characterButtons = List.of(character1Button, character2Button, character3Button, character4Button, character5Button);
@@ -167,6 +191,22 @@ public class GuildHallScreenController extends ScreenController {
         goldLabel.setText("Gold: " + getGameEnvironment().getGold());
     }
 
+    /**
+     * Handles interaction with buy buttons.
+     *
+     * Supports purchasing a character given gold is greater than hiring cost.
+     *
+     * @param character the character that is being bought.
+     * @param index index of the character and button within the arrays / list.
+     * @param characterButton the button of the character that is being purchased.
+     * @param nameLabel name label of character.
+     * @param staminaLabel stamina label of character.
+     * @param perceptionLabel perception label of character.
+     * @param rarityLabel rarity label of character.
+     * @param payLabel pay label of character.
+     * @param hiringCostLabel hiring cost label of character.
+     */
+
     private void onBuyButtonClicked(Character character, int index,
                                     Button characterButton,
                                     Label nameLabel,
@@ -204,6 +244,13 @@ public class GuildHallScreenController extends ScreenController {
             hiringCostLabel.setText("Hiring cost:");
         }
     }
+
+    /**
+     * Handles interaction with exit button.
+     *
+     * When exit is pressed aplication moves to the faction screen and keeps guild hall state saved.
+     * This prevents characters being purchased twice.
+     */
 
     public void onExitButtonClicked() {
         getGameEnvironment().onGuildHallScreenComplete();

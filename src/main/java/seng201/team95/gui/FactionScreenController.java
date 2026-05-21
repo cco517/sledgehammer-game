@@ -27,6 +27,8 @@ import java.util.Objects;
  * - Handling character swapping and retirement
  * - Managing inventory item selection and usage
  * - Displaying selected character and item details
+ *
+ * @author seng201 team 95
  */
 public class FactionScreenController extends ScreenController {
 
