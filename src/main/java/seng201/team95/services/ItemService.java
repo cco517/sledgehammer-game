@@ -17,8 +17,6 @@ public class ItemService {
      *
      * @param item the item the method is used on
      * @param character the character the item will be equipped to
-     *
-     * @author seng201 team95
      */
     public void equip(Item item, Character character) {
         item.setCharacter(character);
@@ -34,8 +32,6 @@ public class ItemService {
      * then removes item from character
      *
      * @param item the item the method is used on
-     *
-     * @author seng201 team95
      */
     public void unequip(Item item) { // This should not be used if the item is equippable
         Stat statType = item.getStatType();
