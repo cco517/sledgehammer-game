@@ -44,7 +44,7 @@ Also included:
 ## Build and Run Jar
 1. Open a command line interface inside the project directory and run `./gradlew jar` to create a packaged Jar. The Jar file is located at build/libs/seng201_team95-1.0-SNAPSHOT.jar
 2. Navigate to the build/libs/ directory (you can do this with `cd build/libs`)
-3. Run the command `java -jar seng201_team95-1.0-SNAPSHOT.jar` to open the application.
+3. Run the command `java -jar iba58_cco168_SledgeHammer.jar` to open the application.
 
 ------------------------------
 
