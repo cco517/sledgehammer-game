@@ -5,13 +5,20 @@ import seng201.team0.services.FactionService;
 import java.util.Arrays;
 import java.util.Collections;
 
+/**
+ * This class extends a Shop for buying characters
+ * @author Seng201 project group 95.
+ */
 public class GuildHall extends Shop {
 
     private final Faction faction;
     private final FactionService factionService;
     private Character[] availableCharacters = new Character[5];
 
-
+    /**
+     * creates a GuildHall linked to game environment and generates characters
+     * @param gameEnvironment the current state of the game
+     */
     public GuildHall(GameEnvironment gameEnvironment) {
         super(gameEnvironment);
         this.factionService = getGameEnvironment().getFactionService();
@@ -19,6 +26,13 @@ public class GuildHall extends Shop {
         createShopCharacters(availableCharacters);
     }
 
+
+    /**
+     * purchase a character if there is enough gold.
+     * character is added to party if enough space.
+     * decreases gold is deducted, character removed from shop.
+     * @param character the character being purchased
+     */
     public void buyCharacter(Character character) {
         int cost = character.getHiringCost();
         if (getGameEnvironment().getGold() >= cost) {
@@ -31,6 +45,10 @@ public class GuildHall extends Shop {
         }
     }
 
+    /**
+     * fills array with random characters available in shop
+     * @param availableCharacters the array to add characters to
+     */
     public void createShopCharacters(Character[] availableCharacters) {
         Rarity rarity;
         for (int i = 0; i < availableCharacters.length; i++) {
