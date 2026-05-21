@@ -26,8 +26,6 @@ public class Market extends Shop {
             int index = Arrays.asList(availableItems).indexOf(item);
             availableItems[index] = null;
             //Do not replace the item.
-        } else {
-            System.out.printf("%s could not be purchased, insufficient funds.", item.getName());
         }
     }
     public void createShopItems(Item[] availableItems) {

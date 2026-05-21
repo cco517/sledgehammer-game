@@ -117,7 +117,6 @@ class FactionServiceTest {
         int initialGold = env.getGold();
 
         factionService.payCharacters(faction, env);
-        System.out.println(env.getGold());
         assertTrue(env.getGold() + 10 == initialGold);
     }
 

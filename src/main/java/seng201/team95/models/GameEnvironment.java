@@ -1,11 +1,8 @@
 package seng201.team95.models;
 
 import seng201.team95.gui.ScreenNavigator;
-import seng201.team95.services.CharacterService;
 import seng201.team95.services.FactionService;
 
-import java.util.ArrayList;
-import java.util.Random;
 import java.util.List;
 
 
@@ -23,7 +20,7 @@ public class GameEnvironment {
     private Difficulty difficulty;
     private int gold;
     private Faction faction;
-    private ScreenNavigator navigator;
+    private final ScreenNavigator navigator;
     private Area area;
     private Expedition expedition;
     private final FactionService factionService = new FactionService();
@@ -70,16 +67,11 @@ public class GameEnvironment {
     public Expedition getExpedition() {return expedition; }
 
     public int getDifficultyModifier() {
-        switch (difficulty) {
-            case Difficulty.EASY:
-                return 2;
-            case Difficulty.MEDIUM:
-                return 10;
-            case Difficulty.HARD:
-                return 25;
-            default:
-                return 0;
-        }
+        return switch (difficulty) {
+            case Difficulty.EASY -> 2;
+            case Difficulty.MEDIUM -> 10;
+            case Difficulty.HARD -> 25;
+        };
     }
 
     public FactionService getFactionService() { return factionService; }
@@ -158,7 +150,9 @@ public class GameEnvironment {
     }
 
     public void onEndScreenRequested() {
-        navigator.launchEndScreen(this);
+        if (navigator != null){
+            navigator.launchEndScreen(this);
+        }
     }
 
     public void onMarketScreenComplete() {
@@ -167,6 +161,8 @@ public class GameEnvironment {
     public void onGuildHallScreenComplete() {
         navigator.launchFactionScreen(this);
     }
-    public void onQuitRequested() {System.exit(0); }
+    public void onQuitRequested() {
+        System.out.println("Kachow!");
+        System.exit(0); }
 
 }

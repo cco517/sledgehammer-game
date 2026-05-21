@@ -26,9 +26,7 @@ public class MarketTest {
     void createShopItemsTest() {
         assertEquals(5, availableItems.length);
         for (Item item : availableItems) {
-            System.out.println(item);
             assertInstanceOf(Item.class, item);
-            System.out.println(item.getName());
         }
     }
     @Test
