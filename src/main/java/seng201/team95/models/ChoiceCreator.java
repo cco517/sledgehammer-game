@@ -6,6 +6,8 @@ import java.util.List;
  * Choice creator is responsible for generating event choice outcomes based on the given choice.
  * Dictates possible failure and success outcomes for the players choice.
  *
+ * Implements a pseudo builder pattern.
+ *
  * These dictate the result of a given event and the choice the player picks.
  * This could be altering a statistic increasing gold or event just.
  *

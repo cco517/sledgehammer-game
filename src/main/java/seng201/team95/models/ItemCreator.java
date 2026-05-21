@@ -3,6 +3,16 @@ package seng201.team95.models;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * ItemCreator is responsible for generating Item objects based on rarity.
+ *
+ * It acts as a pseudo builder pattern that randomly selects an item from a rarity pool
+ * and creates the corresponding Item with predefined stats.
+ *
+ * Items can modify different stats and may or may not be equippable.
+ *
+ * @author seng201 team 95
+ */
 public class ItemCreator {
 
     protected final List<String> commonItem = List.of("Basic Stamina", "Basic Perception", "Goggles", "Steel Armour");
@@ -11,6 +21,13 @@ public class ItemCreator {
     protected final List<String> legendaryItem = List.of("Bat of Ruhas");
     private final Random random = new Random();
 
+    /**
+     * Creates a random item from the given rarity tier.
+     *
+     * @param rarity rarity enum to generate the item from
+     *
+     * @return a new created Item matching the selected rarity
+     */
     public Item createItem(Rarity rarity){
         switch (rarity){
             case Rarity.COMMON:
@@ -26,6 +43,14 @@ public class ItemCreator {
         }
     }
 
+    /**
+     * Finds and creates an Item based on its name.
+     *
+     * This method acts as a table for item configurations.
+     *
+     * @param name name of the item to create
+     * @return the matching Item, or a default empty Item if unknown
+     */
     public Item findItem(String name){
         switch (name) {
             case "Basic Stamina":

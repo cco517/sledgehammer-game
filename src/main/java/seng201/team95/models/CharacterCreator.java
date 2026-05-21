@@ -9,6 +9,8 @@ import java.util.Random;
  * It randomly selects a character name from a predefined pool for each rarity tier,
  * then builds the corresponding Character object with preset stats.
  *
+ * Implements a pseudo builder pattern.
+ *
  * This class acts as a simple factory for Characters used in the game.
  *
  * @author seng201 team95
