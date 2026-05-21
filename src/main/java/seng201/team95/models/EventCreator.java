@@ -3,6 +3,16 @@ package seng201.team95.models;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * EventCreator is responsible for generating Event objects based on area and a random int.
+ *
+ * Each event contains a description and a set of possible EventChoices.
+ *
+ * Events are selected either from, regular events (common encounters) or
+ * area-specific events based on Area enum (moon, planet, ship)
+ *
+ * This class controls overall event variety and gameplay randomness.
+ */
 public class EventCreator {
     private final Random random = new Random();
     private final ChoiceCreator choiceCreator = new ChoiceCreator();
@@ -14,6 +24,15 @@ public class EventCreator {
             "MeteorCrashSite", "ToxicGasFields", "CollapsedMiningColony", "MoltenCoreExpedition");
     protected final List<String> shipEvents = List.of("Hyperdrive", "DerelictShip", "Anomaly", "SpaceStation");
 
+    /**
+     * Creates a random event based on the current area.
+     *
+     * Random as well as area specific events have a chance to be generated.
+     * Calls the corresponding findEvent base on area.
+     *
+     * @param area the current game area (Area enum)
+     * @return Event returns the selected event
+     */
     public Event createEvent(Area area){
         int chanceOfSpecialEvent = random.nextInt(0,3);
         if(chanceOfSpecialEvent != 0){
@@ -23,12 +42,18 @@ public class EventCreator {
                 case MOON -> findEvent(moonEvents.get(random.nextInt(0, moonEvents.size())));
                 case PLANET -> findEvent(planetEvents.get(random.nextInt(0, planetEvents.size())));
                 case SHIP -> findEvent(shipEvents.get(random.nextInt(0, shipEvents.size())));
-                default -> findEvent("");
             };
         }
 
     }
 
+    /**
+     * Finds the event based on the passed in event description
+     * e.g. "Pirates" corresponds to the pirate event.
+     *
+     * @param name the name of the event selected previously
+     * @return Event the event selected based on the description passed in
+     */
     public Event findEvent(String name){
         return switch (name) {
             case "Pirates" ->
