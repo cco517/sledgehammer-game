@@ -9,11 +9,28 @@ import seng201.team95.models.Faction;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Service Class for Faction
+ * handles logic for moving character between Party and Reserves
+ * as well as adding / removing characters and items
+ *
+ * @author seng201 team 95
+ */
 public class FactionService {
 
     CharacterService characterService = new CharacterService();
     private final Random random = new Random();
 
+    /**
+     * swaps characters between party and reserves
+     * if swapped or selected null moves the other between party and reserves
+     * or reserves and party
+     * if both null or in same list do nothing
+     *
+     * @param faction the faction storing inventory, party and reserves
+     * @param selected the currently selected character
+     * @param swapped the character intending to swap
+     */
     public void swap(Faction faction, Character selected, Character swapped) throws FactionException {
 
         boolean selectedInParty = faction.getParty().contains(selected);
@@ -56,6 +73,13 @@ public class FactionService {
         }
     }
 
+    /**
+     * adds character to party if party has
+     * less than five other characters
+     *
+     * @param faction the faction storing party
+     * @param character to add to party
+     */
     public void addToParty(Faction faction, Character character) throws FactionException {
         if (faction.getParty().size() >= 5) {
             throw new FactionException("Too many characters in party: " + character);
@@ -63,6 +87,13 @@ public class FactionService {
         faction.getParty().add(character);
     }
 
+    /**
+     * adds character to reserves if reserves has
+     * less than five other characters
+     *
+     * @param faction the faction storing reserves
+     * @param character to add to reserves
+     */
     public void addToReserves(Faction faction, Character character) throws FactionException {
         if (faction.getReserves().size() >= 5) {
             throw new FactionException("Too many characters in reserves: " + character);
@@ -70,17 +101,36 @@ public class FactionService {
         faction.getReserves().add(character);
     }
 
+    /**
+     * removes character from party and adds them to reserves
+     * only if there are other characters in party
+     *
+     * @param faction the faction storing party and reserves
+     * @param character to be moved
+     */
     private void partyToReserves(Faction faction, Character character) throws FactionException {
         if (faction.getParty().size() <= 1) return;
         faction.getParty().remove(character);
         faction.getReserves().add(character);
     }
 
+    /**
+     * removes character from reserves and adds them to party
+     *
+     * @param faction the faction storing party and reserves
+     * @param character to be moved
+     */
     private void reservesToParty(Faction faction, Character character) throws FactionException {
         faction.getReserves().remove(character);
         addToParty(faction, character);
     }
 
+    /**
+     * removes character from reserves and party
+     *
+     * @param faction the faction storing party and reserves
+     * @param character to be removed
+     */
     public void retire(Faction faction, Character character) {
         faction.getParty().remove(character);
         faction.getReserves().remove(character);
