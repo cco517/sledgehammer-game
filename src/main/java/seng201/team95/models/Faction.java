@@ -1,9 +1,15 @@
 package seng201.team95.models;
-import seng201.team95.exceptions.FactionException;
 
-import java.lang.classfile.instruction.CharacterRange;
 import java.util.ArrayList;
 
+/**
+ * Faction is a simple container class that holds information about the current faction state
+ *
+ * Responsible for keeping track of party and reserve characters.
+ * As well as storage of items all of the logic for this class is outsourced to the faction service class.
+ *
+ * @author seng201 team 95
+ */
 public class Faction {
 
     private String name;
@@ -11,7 +17,12 @@ public class Faction {
     private ArrayList<Character> reserves;
     private ArrayList<Item> storage;
 
-
+    /**
+     * Constructs the faction object and sets up new array lists full of,
+     * items, party and reserve characters so game state is preserved.
+     *
+     * @param name string containing factions name to be stored
+     */
     public Faction(String name) {
         this.name = name;
         this.party = new ArrayList<Character>();

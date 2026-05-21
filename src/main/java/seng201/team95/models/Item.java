@@ -1,8 +1,15 @@
 package seng201.team95.models;
 
-import seng201.team95.services.CharacterService;
 import seng201.team95.services.ItemService;
 
+/**
+ * Represents an item within the game.
+ * Stores variables such as item name, price, character the item is being used on,
+ * stat increase amount, the stat type being increased
+ * and weather the item is equippable.
+ *
+ * @author seng201 team 95
+ */
 public class Item{
     private String name;
     private int price;
@@ -12,6 +19,17 @@ public class Item{
     private boolean equippable;
     ItemService itemService = new ItemService();
 
+
+    /**
+     * Initialises the item stats.
+     *
+     * @param name item name
+     * @param price item cost
+     * @param statType type of stat increased by item
+     * @param statIncrease stat increase as a number to be added to character stats
+     * @param equippable if the item is equippable or temporary,
+     *                   true (equippable) false (temporary)
+     */
     public Item(String name, int price, Stat statType, int statIncrease, boolean equippable){
         this.name = name;
         this.price = price;

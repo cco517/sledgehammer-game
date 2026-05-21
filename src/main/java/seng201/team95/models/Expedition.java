@@ -4,6 +4,14 @@ import seng201.team95.services.FactionService;
 
 import java.util.Random;
 
+/**
+ * Expedition class is responsible for controlling the events selected.
+ *
+ * Sets the next event after checking conditions for ending the expedition.
+ * If not valid adventurers left or event number is equal to total events.
+ *
+ * @author seng201 team 95
+ */
 public class Expedition {
 
     private final Random random = new Random();
@@ -16,6 +24,13 @@ public class Expedition {
     int totalNumOfEvents;
     int currentNumOfEvent = 0;
 
+    /**
+     * Constructs the expedition including number of events and initialises randoms.
+     * Sets the area so that area specific events are included.
+     *
+     * @param area the selected area that determines unique events
+     * @param gameEnvironment current GameEnvironment holds the game state
+     */
     public Expedition(Area area, GameEnvironment gameEnvironment) {
         this.area = area;
         this.gameEnvironment = gameEnvironment;
@@ -24,6 +39,14 @@ public class Expedition {
         currentEvent = eventCreator.createEvent(area);
     }
 
+    /**
+     * Determines weather there should be a next event
+     * based on if the party has any remaining adventurers that are alive and if
+     * current event is not greater than or equal to total events.
+     *
+     * @return Boolean true if there is a next event,
+     * false if expedition should end and return to faction screen
+     */
     public Boolean nextEvent() {
         if (!factionService.isPartyAlive(faction)) {
             gameEnvironment.onExpeditionScreenComplete();
