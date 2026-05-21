@@ -1,5 +1,6 @@
 package seng201.team95.models.item;
 
+import seng201.team95.models.Rarity;
 import seng201.team95.models.Stat;
 import seng201.team95.models.character.Character;
 import seng201.team95.services.ItemService;
@@ -19,6 +20,7 @@ public class Item{
     private int statIncrease;
     private Stat statType;
     private boolean equippable;
+    private Rarity rarity;
     ItemService itemService = new ItemService();
 
 
@@ -42,6 +44,8 @@ public class Item{
 
     public void setCharacter(seng201.team95.models.character.Character character){this.character = character; }
 
+    public void setRarity(Rarity rarity){this.rarity = rarity; }
+
     public Character getCharacter() {return character;}
 
     public String getName() { return name; }
@@ -55,6 +59,8 @@ public class Item{
     public int getStatIncrease() { return statIncrease; }
 
     public ItemService getItemService() { return itemService; }
+
+    public Rarity getRarity() { return rarity; }
 
 
 }

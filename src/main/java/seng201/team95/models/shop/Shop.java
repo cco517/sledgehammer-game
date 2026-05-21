@@ -57,7 +57,9 @@ public abstract class Shop {
     }
 
     protected Item getItem(Rarity rarity) {
-        return itemCreator.createItem(rarity);
+        Item item = itemCreator.createItem(rarity);
+        item.setRarity(rarity);
+        return item;
     }
 
     /**
