@@ -2,6 +2,10 @@ package seng201.team0.services;
 
 import seng201.team0.models.Character;
 
+/**
+ * Service class to interact with character
+ * @author Seng201 project group 95.
+ */
 public class CharacterService {
 
 
@@ -19,8 +23,6 @@ public class CharacterService {
             character.setStamina(character.getMaxStamina());
         }
     }
-
-// could use increase stat class instead as they will be similar
 
     public void increaseMaxStamina(Character character, int amount) {
         character.setMaxStamina(character.getMaxStamina() + amount);
