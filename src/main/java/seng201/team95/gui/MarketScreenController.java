@@ -150,7 +150,7 @@ public class MarketScreenController extends ScreenController {
                 costLabels.get(i).setText("");
             } else {
                 itemButtons.get(i).setText(item.getName());
-//                rarityLabels.get(i).setText(item.getRarity());
+                rarityLabels.get(i).setText("Rarity: " + item.getRarity());
                 statTypeLabels.get(i).setText("Stat type: " + item.getStatType());
                 statIncreaseLabels.get(i).setText("Stat increase: " + item.getStatIncrease());
                 equippableLabels.get(i).setText("Equippable: " + item.getEquippableStatus());
