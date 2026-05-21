@@ -37,7 +37,10 @@ public class FactionService {
         if (swapped == null) {
             if (selectedInParty && faction.getParty().size() > 1) {
                 partyToReserves(faction, selected);
-            } else {
+            } else if (selectedInParty) {
+                return;
+            }
+            else {
                 reservesToParty(faction, selected);
             }
             return;
