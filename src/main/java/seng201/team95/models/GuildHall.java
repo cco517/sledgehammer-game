@@ -40,8 +40,6 @@ public class GuildHall extends Shop {
             getGameEnvironment().setGold(getGameEnvironment().getGold() - character.getHiringCost());
             int index = Arrays.asList(availableCharacters).indexOf(character);
             availableCharacters[index] = null;
-        } else {
-            System.out.printf("%s could not be purchased, insufficient funds.", character.getName());
         }
     }
 

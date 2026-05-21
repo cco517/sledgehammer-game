@@ -30,11 +30,7 @@ public class GuildHallTest {
     void createShopCharactersTest() {
         assertEquals(5, availableCharacters.length);
         for (Character character : availableCharacters) {
-            System.out.println(character.getName());
             assertInstanceOf(Character.class, character);
-            System.out.println(character.getMaxStamina());
-            System.out.println(character.getPerception());
-            System.out.println(character.getHiringCost());
         }
     }
 
