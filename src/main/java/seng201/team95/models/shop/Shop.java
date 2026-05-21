@@ -1,4 +1,11 @@
-package seng201.team95.models;
+package seng201.team95.models.shop;
+
+import seng201.team95.models.GameEnvironment;
+import seng201.team95.models.Rarity;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.character.CharacterCreator;
+import seng201.team95.models.item.Item;
+import seng201.team95.models.item.ItemCreator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,7 +68,7 @@ public abstract class Shop {
      *
      * @return Character the random character generated
      */
-    protected Character getCharacter(Rarity rarity) {
+    protected seng201.team95.models.character.Character getCharacter(Rarity rarity) {
         Character character = characterCreator.createCharacter(rarity);
         character.setName(characterNames.get(random.nextInt(0, characterNames.size())));
         return character;

@@ -3,8 +3,9 @@ package seng201.team95.unittests.services;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team95.exceptions.FactionException;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
 import seng201.team95.models.*;
+import seng201.team95.models.item.Item;
 import seng201.team95.services.FactionService;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -5,8 +5,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import seng201.team95.exceptions.FactionException;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
 import seng201.team95.models.GameEnvironment;
 import seng201.team95.services.FactionService;
 

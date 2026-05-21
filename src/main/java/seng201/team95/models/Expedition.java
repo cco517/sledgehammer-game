@@ -1,5 +1,7 @@
 package seng201.team95.models;
 
+import seng201.team95.models.event.Event;
+import seng201.team95.models.event.EventCreator;
 import seng201.team95.services.FactionService;
 
 import java.util.Random;

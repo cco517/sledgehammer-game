@@ -3,6 +3,8 @@ package seng201.team95.unittests.services;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team95.models.*;
+import seng201.team95.models.item.Item;
+import seng201.team95.models.shop.Market;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;

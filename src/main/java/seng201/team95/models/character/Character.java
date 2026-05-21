@@ -1,5 +1,6 @@
-package seng201.team95.models;
+package seng201.team95.models.character;
 
+import seng201.team95.models.item.Item;
 import seng201.team95.services.CharacterService;
 
 import java.util.ArrayList;

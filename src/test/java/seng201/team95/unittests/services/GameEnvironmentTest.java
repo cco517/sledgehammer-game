@@ -1,10 +1,11 @@
 package seng201.team95.unittests.services;
 
-import seng201.team95.gui.ScreenNavigator;
 import seng201.team95.models.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.shop.GuildHall;
+import seng201.team95.models.shop.Market;
 
 import java.util.List;
 

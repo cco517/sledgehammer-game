@@ -1,5 +1,7 @@
-package seng201.team95.models;
+package seng201.team95.models.event.choice;
 
+import seng201.team95.models.Faction;
+import seng201.team95.models.GameEnvironment;
 import seng201.team95.services.CharacterService;
 import seng201.team95.services.FactionService;
 

@@ -1,5 +1,9 @@
-package seng201.team95.models;
+package seng201.team95.models.shop;
 
+import seng201.team95.models.Faction;
+import seng201.team95.models.GameEnvironment;
+import seng201.team95.models.Rarity;
+import seng201.team95.models.character.Character;
 import seng201.team95.services.FactionService;
 
 import java.util.Arrays;
@@ -14,7 +18,7 @@ public class GuildHall extends Shop {
 
     private final Faction faction;
     private final FactionService factionService;
-    private Character[] availableCharacters = new Character[5];
+    private seng201.team95.models.character.Character[] availableCharacters = new seng201.team95.models.character.Character[5];
 
     /**
      * Creates a GuildHall linked to game environment and generates characters.
@@ -37,7 +41,7 @@ public class GuildHall extends Shop {
      *
      * @param character the character being purchased
      */
-    public void buyCharacter(Character character) {
+    public void buyCharacter(seng201.team95.models.character.Character character) {
         int cost = character.getHiringCost();
         if (getGameEnvironment().getGold() >= cost) {
             factionService.addToParty(faction, character);
@@ -54,11 +58,11 @@ public class GuildHall extends Shop {
      *
      * @param availableCharacters the array to add characters to
      */
-    public void createShopCharacters(Character[] availableCharacters) {
+    public void createShopCharacters(seng201.team95.models.character.Character[] availableCharacters) {
         Rarity rarity;
         for (int i = 0; i < availableCharacters.length; i++) {
             rarity = getRarity();
-            Character character = getCharacter(rarity);
+            seng201.team95.models.character.Character character = getCharacter(rarity);
             availableCharacters[i] = character;
             Collections.shuffle(characterNames);
         }

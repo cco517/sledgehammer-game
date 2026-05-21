@@ -1,4 +1,6 @@
-package seng201.team95.models;
+package seng201.team95.models.event.choice;
+
+import seng201.team95.models.Stat;
 
 /**
  * Public record to record the fields of a choice outcome

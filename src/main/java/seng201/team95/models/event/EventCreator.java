@@ -1,4 +1,7 @@
-package seng201.team95.models;
+package seng201.team95.models.event;
+
+import seng201.team95.models.Area;
+import seng201.team95.models.event.choice.ChoiceCreator;
 
 import java.util.List;
 import java.util.Random;

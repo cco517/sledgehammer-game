@@ -1,5 +1,7 @@
-package seng201.team95.models;
+package seng201.team95.models.item;
 
+import seng201.team95.models.Stat;
+import seng201.team95.models.character.Character;
 import seng201.team95.services.ItemService;
 
 /**
@@ -13,7 +15,7 @@ import seng201.team95.services.ItemService;
 public class Item{
     private String name;
     private int price;
-    private Character character;
+    private seng201.team95.models.character.Character character;
     private int statIncrease;
     private Stat statType;
     private boolean equippable;
@@ -38,7 +40,7 @@ public class Item{
         this.equippable = equippable;
     }
 
-    public void setCharacter(Character character){this.character = character; }
+    public void setCharacter(seng201.team95.models.character.Character character){this.character = character; }
 
     public Character getCharacter() {return character;}
 

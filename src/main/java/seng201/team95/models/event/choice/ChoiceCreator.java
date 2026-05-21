@@ -1,4 +1,6 @@
-package seng201.team95.models;
+package seng201.team95.models.event.choice;
+
+import seng201.team95.models.Stat;
 
 import java.util.List;
 
@@ -18,7 +20,7 @@ public class ChoiceCreator {
     // Regular choices
 
     public EventChoice runAway(int chanceOfSuccess) {
-        return new EventChoice(chanceOfSuccess, "Run Away", List.of(new ChoiceOutcome("You successfully escape", 70,Stat.GOLD, 0),
+        return new EventChoice(chanceOfSuccess, "Run Away", List.of(new ChoiceOutcome("You successfully escape", 70, Stat.GOLD, 0),
                                                                                 new ChoiceOutcome("You escaped and stole 15 gold!", 30,Stat.GOLD, 15)),
                                                                         List.of(new ChoiceOutcome("You escape and lose stamina from exhaustion", 60,Stat.STAMINA, 5),
                                                                                 new ChoiceOutcome("You escape and drop gold in your haste", 40,Stat.GOLD, 8)));

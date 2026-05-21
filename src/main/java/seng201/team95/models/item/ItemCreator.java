@@ -1,4 +1,7 @@
-package seng201.team95.models;
+package seng201.team95.models.item;
+
+import seng201.team95.models.Rarity;
+import seng201.team95.models.Stat;
 
 import java.util.List;
 import java.util.Random;

@@ -3,7 +3,10 @@ package seng201.team95.unittests.services;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team95.models.*;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.event.Event;
+import seng201.team95.models.event.choice.EventChoice;
+import seng201.team95.models.event.EventCreator;
 
 import java.util.List;
 

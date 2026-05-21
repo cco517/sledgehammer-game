@@ -1,10 +1,12 @@
-package seng201.team95.models;
+package seng201.team95.models.shop;
 
+import seng201.team95.models.Faction;
+import seng201.team95.models.GameEnvironment;
+import seng201.team95.models.Rarity;
+import seng201.team95.models.item.Item;
 import seng201.team95.services.FactionService;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * Market represents the in game shop where players can purchase items.

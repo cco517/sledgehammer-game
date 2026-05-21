@@ -1,6 +1,7 @@
-package seng201.team95.models;
+package seng201.team95.models.character;
 
-import java.util.ArrayList;
+import seng201.team95.models.Rarity;
+
 import java.util.List;
 import java.util.Random;
 /**
@@ -31,7 +32,7 @@ public class CharacterCreator {
      *
      * If the rarity is unknown, a default empty Character is returned.
      */
-    public Character createCharacter(Rarity rarity){
+    public seng201.team95.models.character.Character createCharacter(Rarity rarity){
         switch (rarity){
             case Rarity.COMMON:
                 return findCharacter(commonCharacters.get(random.nextInt(0,commonCharacters.size())));
@@ -52,18 +53,18 @@ public class CharacterCreator {
      * @param name the name of the character to create
      * @return a Character object with predefined stats, or a default empty Character if unknown
      */
-    public Character findCharacter(String name){
+    public seng201.team95.models.character.Character findCharacter(String name){
         switch (name) {
             case "Ranger":
-                return new Character("Ranger", 15, 6, 30, 5);
+                return new seng201.team95.models.character.Character("Ranger", 15, 6, 30, 5);
             case "Infantry":
-                return new Character("Infantry", 20, 3, 30, 5);
+                return new seng201.team95.models.character.Character("Infantry", 20, 3, 30, 5);
             case "Thief":
-                return new Character("Thief", 25, 6, 50, 10);
+                return new seng201.team95.models.character.Character("Thief", 25, 6, 50, 10);
             case "Space Marine Biologist":
-                return new Character("Space Marine Biologist", 30, 6, 60, 20);
+                return new seng201.team95.models.character.Character("Space Marine Biologist", 30, 6, 60, 20);
             case "Doom Bringer":
-                return new Character("Doom Bringer", 35, 8, 100, 35);
+                return new seng201.team95.models.character.Character("Doom Bringer", 35, 8, 100, 35);
             default:
                 return new Character("", 0, 0, 0, 0);
         }

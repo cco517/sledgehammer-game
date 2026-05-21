@@ -1,9 +1,9 @@
 package seng201.team95.services;
 
 import seng201.team95.exceptions.FactionException;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
 import seng201.team95.models.GameEnvironment;
-import seng201.team95.models.Item;
+import seng201.team95.models.item.Item;
 import seng201.team95.models.Faction;
 
 import java.util.ArrayList;

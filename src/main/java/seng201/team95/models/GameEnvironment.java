@@ -1,6 +1,9 @@
 package seng201.team95.models;
 
 import seng201.team95.gui.ScreenNavigator;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.shop.GuildHall;
+import seng201.team95.models.shop.Market;
 import seng201.team95.services.FactionService;
 
 import java.util.List;

@@ -5,7 +5,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import seng201.team95.models.*;
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.shop.GuildHall;
 
 import java.util.ArrayList;
 import java.util.List;

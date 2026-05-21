@@ -1,4 +1,6 @@
-package seng201.team95.models;
+package seng201.team95.models.event;
+
+import seng201.team95.models.event.choice.EventChoice;
 
 import java.util.List;
 

@@ -1,10 +1,10 @@
 package seng201.team95.unittests.services;
 
-import seng201.team95.models.Character;
+import seng201.team95.models.character.Character;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team95.models.GameEnvironment;
-import seng201.team95.models.Item;
+import seng201.team95.models.item.Item;
 import seng201.team95.models.Stat;
 import seng201.team95.services.CharacterService;
 

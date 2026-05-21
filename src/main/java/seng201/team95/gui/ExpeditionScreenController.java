@@ -5,8 +5,8 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import seng201.team95.models.Character;
-import seng201.team95.models.EventChoice;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.event.choice.EventChoice;
 import seng201.team95.models.GameEnvironment;
 
 import java.util.ArrayList;

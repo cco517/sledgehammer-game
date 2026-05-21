@@ -1,7 +1,7 @@
 package seng201.team95.services;
 
-import seng201.team95.models.Character;
-import seng201.team95.models.Item;
+import seng201.team95.models.character.Character;
+import seng201.team95.models.item.Item;
 
 import java.util.Random;
 
