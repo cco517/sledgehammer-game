@@ -8,7 +8,7 @@ import java.io.IOException;
 
 /**
  * Class starts the javaFX application window
- * @author team95
+ * @author seng201 team95
  */
 public class StartWindow extends Application {
 

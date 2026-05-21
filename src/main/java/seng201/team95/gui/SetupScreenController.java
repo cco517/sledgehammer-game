@@ -10,6 +10,11 @@ import seng201.team95.models.Character;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controller for the setup screen.
+ * Handles initial game configuration such as faction name,
+ * difficulty selection, expedition count, and choosing starting characters.
+ */
 public class SetupScreenController extends ScreenController {
 
     @Override
@@ -68,6 +73,15 @@ public class SetupScreenController extends ScreenController {
     @FXML
     private Label errorMessageLabel;
 
+    /**
+     * Initializes the setup screen UI, loads starting characters,
+     *
+     * and sets up button handlers for starting adventurers, accept button.
+     * Sets default values for all labels within the UI such as start character labels.
+     * Sets comboBox values for difficulty.
+     * Initializes expeditions slider.
+     * Initializes accept button.
+     */
     @FXML
     public void initialize() {
         List<Button> characterButtons = List.of(character1Button, character2Button, character3Button, character4Button);
@@ -98,6 +112,12 @@ public class SetupScreenController extends ScreenController {
         acceptButton.setOnAction(event -> onAcceptButtonClicked());
     }
 
+    /**
+     * Handles selecting and deselecting starting characters.
+     *
+     * @param characterButton the button clicked.
+     * @param character the character associated with that button.
+     */
     private void onCharacterButtonClicked(Button characterButton, Character character) {
         if (chosenCharacters.contains(character)) {
             chosenCharacters.remove(character);
@@ -116,6 +136,10 @@ public class SetupScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Ensures setup inputs are valid then starts the game.
+     * Shows appropriate error messages otherwise.
+     */
     private void onAcceptButtonClicked() {
         if (difficultyComboBox.getValue() == null) {
             errorMessageLabel.setText("Select difficulty");
