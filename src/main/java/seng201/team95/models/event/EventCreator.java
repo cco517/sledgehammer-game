@@ -76,24 +76,25 @@ public class EventCreator {
             case "Hyperdrive" -> new Event("Your Hyperdrive breaks down", List.of(choiceCreator.fixYourself(80),
                     choiceCreator.buyNew(90),
                     choiceCreator.findDrive(90),
-                    choiceCreator.ignoreDrive(90))
+                    choiceCreator.chartNewCourse(65)
+            )
             );
             case "DerelictShip" -> new Event("You discover a drifting derelict vessel full of unknown cargo",
-                            List.of(
-                                    choiceCreator.salvage(60),
-                                    choiceCreator.investigate(50),
-                                    choiceCreator.attemptRepair(90),
-                                    choiceCreator.evade(70)
-                            )
+                    List.of(
+                            choiceCreator.scanDerelict(70),
+                            choiceCreator.salvage(75),
+                            choiceCreator.calibrateSensors(80),
+                            choiceCreator.evade(60)
+                    )
                     );
             case "Anomaly" -> new Event("A strange spatial anomaly distorts reality around your ship",
-                            List.of(
-                                    choiceCreator.investigate(90),
-                                    choiceCreator.studyArtifact(60),
-                                    choiceCreator.overchargeSystems(40),
-                                    choiceCreator.evade(100)
-                            )
-                    );
+                    List.of(
+                            choiceCreator.calibrateSensors(80),
+                            choiceCreator.reroutePower(85),
+                            choiceCreator.studyArtifact(90),
+                            choiceCreator.evade(65)
+                    )
+            );
             case "DistressSignal" -> new Event("You intercept a distress signal of unknown origin",
                             List.of(
                                     choiceCreator.negotiate(70),
@@ -110,12 +111,13 @@ public class EventCreator {
                                     choiceCreator.sacrifice(60)
                             )
                     );
-            case "SpaceStation" -> new Event("You arrive at a neutral trading station in deep space",
+            case "SpaceStation" ->
+                    new Event("You dock with a crowded deep-space trading station",
                             List.of(
-                                    choiceCreator.negotiate(40),
-                                    choiceCreator.salvage(80),
-                                    choiceCreator.scout(50),
-                                    choiceCreator.evade(30)
+                                    choiceCreator.dockAtOutpost(70),
+                                    choiceCreator.negotiate(80),
+                                    choiceCreator.chartNewCourse(75),
+                                    choiceCreator.repairHull(85)
                             )
                     );
             case "Ruins" ->

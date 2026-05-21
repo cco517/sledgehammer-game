@@ -70,12 +70,6 @@ public class ChoiceCreator {
                                                                                           new ChoiceOutcome("You don't find a hyper drive and lose your wallet", 50,Stat.GOLD, 10)));
     }
 
-    public EventChoice ignoreDrive(int chanceOfSuccess) {
-        return new EventChoice(chanceOfSuccess, "Ignore it", List.of(new ChoiceOutcome("You ignore it and the problem goes away", 30,Stat.GOLD, 20)),
-                                                                       List.of(new ChoiceOutcome("The problem gets worse and you have to replace it", 50,Stat.GOLD, 20),
-                                                                               new ChoiceOutcome("You try going hyperspeed and it blows up", 50,Stat.STAMINA, 7)));
-    }
-
     public EventChoice overchargeSystems(int chanceOfSuccess) {
         return new EventChoice(chanceOfSuccess, "Overcharge Systems",
                 List.of(
@@ -397,6 +391,108 @@ public class ChoiceCreator {
                 List.of(
                         new ChoiceOutcome("Radiation exposure weakens your crew", 60, Stat.STAMINA, 11),
                         new ChoiceOutcome("Unstable terrain causes injuries during exploration", 40, Stat.STAMINA, 7)
+                )
+        );
+    }
+    public EventChoice reroutePower(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Reroute Power",
+                List.of(
+                        new ChoiceOutcome("You stabilise the reactor and restore efficiency", 50, Stat.GOLD, 15),
+                        new ChoiceOutcome("Hidden reserve systems activate unexpectedly", 30, Stat.GOLD, 25),
+                        new ChoiceOutcome("The process improves your understanding of ship systems", 20, Stat.PERCEPTION, 1)
+                ),
+                List.of(
+                        new ChoiceOutcome("The reroute drains power and exhausts the crew", 55, Stat.STAMINA, 5),
+                        new ChoiceOutcome("A surge damages critical components", 30, Stat.GOLD, 10),
+                        new ChoiceOutcome("The chaotic overload leaves your systems harder to interpret", 15, Stat.PERCEPTION, 1)
+                )
+        );
+    }
+    public EventChoice calibrateSensors(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Calibrate Sensors",
+                List.of(
+                        new ChoiceOutcome("Your sensors identify valuable nearby materials", 60, Stat.GOLD, 15),
+                        new ChoiceOutcome("The recalibration uncovers hidden navigation data", 25, Stat.GOLD, 20),
+                        new ChoiceOutcome("Your scanning precision noticeably improves", 15, Stat.PERCEPTION, 1)
+                ),
+                List.of(
+                        new ChoiceOutcome("The sensor feedback leaves the crew exhausted", 60, Stat.STAMINA, 4),
+                        new ChoiceOutcome("You burn out several delicate sensor components", 25, Stat.GOLD, 8),
+                        new ChoiceOutcome("Faulty readings reduce your situational awareness", 15, Stat.PERCEPTION, 1)
+                )
+        );
+    }
+    public EventChoice dockAtOutpost(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Dock at Outpost",
+                List.of(
+                        new ChoiceOutcome("Local traders offer highly profitable deals", 50, Stat.GOLD, 20),
+                        new ChoiceOutcome("You acquire useful supplies and spare parts", 35, Stat.GOLD, 10),
+                        new ChoiceOutcome("An experienced captain shares valuable advice", 15, Stat.PERCEPTION, 1)
+                ),
+                List.of(
+                        new ChoiceOutcome("The station visit drains your remaining energy", 50, Stat.STAMINA, 5),
+                        new ChoiceOutcome("Dishonest merchants scam you out of resources", 35, Stat.GOLD, 10),
+                        new ChoiceOutcome("Conflicting information leaves you second-guessing yourself", 15, Stat.PERCEPTION, 1)
+                )
+        );
+    }
+    public EventChoice repairHull(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Repair Hull",
+                List.of(
+                        new ChoiceOutcome("You successfully repair the damaged hull", 55, Stat.GOLD, 10),
+                        new ChoiceOutcome("You salvage valuable materials during repairs", 30, Stat.GOLD, 20),
+                        new ChoiceOutcome("The work improves your engineering instincts", 10, Stat.PERCEPTION, 1),
+                        new ChoiceOutcome("You complete the repairs flawlessly", 5, Stat.GOLD, 30)
+                ),
+                List.of(
+                        new ChoiceOutcome("The repairs physically exhaust the crew", 60, Stat.STAMINA, 5),
+                        new ChoiceOutcome("You worsen the structural damage", 25, Stat.GOLD, 12),
+                        new ChoiceOutcome("A critical mistake damages internal systems", 10, Stat.STAMINA, 9),
+                        new ChoiceOutcome("The failed repairs leave you doubting your technical judgement", 5, Stat.PERCEPTION, 1)
+                )
+        );
+    }
+    public EventChoice chartNewCourse(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Chart New Course",
+                List.of(
+                        new ChoiceOutcome("You discover a profitable trade route", 55, Stat.GOLD, 20),
+                        new ChoiceOutcome("Your shortcut conserves valuable resources", 25, Stat.GOLD, 10),
+                        new ChoiceOutcome("You uncover a hidden sector rich with salvage", 10, Stat.GOLD, 30),
+                        new ChoiceOutcome("Your navigation skills noticeably improve", 10, Stat.PERCEPTION, 1)
+                ),
+                List.of(
+                        new ChoiceOutcome("The difficult route drains your stamina", 55, Stat.STAMINA, 4),
+                        new ChoiceOutcome("You waste resources correcting course", 30, Stat.GOLD, 10),
+                        new ChoiceOutcome("Navigation errors leave the crew exhausted", 10, Stat.STAMINA, 8),
+                        new ChoiceOutcome("You become disoriented after conflicting readings", 5, Stat.PERCEPTION, 1)
+                )
+        );
+    }
+    public EventChoice scanDerelict(int chanceOfSuccess) {
+        return new EventChoice(
+                chanceOfSuccess,
+                "Scan Derelict",
+                List.of(
+                        new ChoiceOutcome("Your scans reveal valuable salvage locations", 55, Stat.GOLD, 15),
+                        new ChoiceOutcome("You uncover hidden cargo coordinates", 25, Stat.GOLD, 25),
+                        new ChoiceOutcome("You detect an untouched cache aboard the wreck", 10, Stat.GOLD, 35),
+                        new ChoiceOutcome("You improve your scanning awareness", 10, Stat.PERCEPTION, 1)
+                ),
+                List.of(
+                        new ChoiceOutcome("Radiation exposure weakens the crew", 55, Stat.STAMINA, 5),
+                        new ChoiceOutcome("A system detonation damages your ship", 25, Stat.GOLD, 10),
+                        new ChoiceOutcome("The wreck emits signals that interfere with concentration", 15, Stat.PERCEPTION, 1),
+                        new ChoiceOutcome("Debris impacts strain your ship systems", 5, Stat.STAMINA, 10)
                 )
         );
     }
