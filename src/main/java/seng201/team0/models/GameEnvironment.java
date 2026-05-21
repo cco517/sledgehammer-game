@@ -138,17 +138,20 @@ public class GameEnvironment {
     }
 
     public void onExpeditionScreenComplete(){
-        factionService.expeditionEnd(faction, currentExpeditionNum, gold, this);
-        refreshMarket();
-        refreshGuildHall();
-        currentExpeditionNum++;
-
-        if (currentExpeditionNum >= maxExpeditions) {
-            win = true;
+        if (factionService.expeditionEnd(faction, currentExpeditionNum, this)){
             onEndScreenRequested();
-        }
-        else {
-            navigator.launchFactionScreen(this);
+        }else{
+            refreshMarket();
+            refreshGuildHall();
+            currentExpeditionNum++;
+
+            if (currentExpeditionNum >= maxExpeditions) {
+                win = true;
+                onEndScreenRequested();
+            }
+            else {
+                navigator.launchFactionScreen(this);
+            }
         }
     }
 

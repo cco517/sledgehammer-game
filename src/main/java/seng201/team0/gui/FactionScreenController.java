@@ -565,11 +565,13 @@ public class FactionScreenController extends ScreenController {
      * Displays an error message if no location is selected.
      */
     private void onAcceptButtonClicked() {
-        if (locationComboBox.getValue() != null) {
-            getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
-        }
-        else {
+        if (locationComboBox.getValue() == null) {
             errorMessageLabel.setText("Select area");
+
+        }else if(factionService.getTotalPay(faction) > getGameEnvironment().getGold()){
+            errorMessageLabel.setText("Can't pay party $" + getGameEnvironment().getGold() + " / $" + factionService.getTotalPay(faction));
+        } else {
+            getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
         }
     }
 }
