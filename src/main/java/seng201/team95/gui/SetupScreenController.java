@@ -98,8 +98,8 @@ public class SetupScreenController extends ScreenController {
 
         for (int i = 0; i < startCharacters.length - 1; i ++) {
             nameLabels.get(i).setText(startCharacters[i].getName());
-            staminaLabels.get(i).setText(String.valueOf(startCharacters[i].getStamina()));
-            perceptionLabels.get(i).setText(String.valueOf(startCharacters[i].getPerception()));
+            staminaLabels.get(i).setText("Stamina: " + startCharacters[i].getStamina());
+            perceptionLabels.get(i).setText("Perception: " + startCharacters[i].getPerception());
             ImageView imageView = new ImageView(image);
             imageView.setFitHeight(50);
             imageView.setFitWidth(50);
