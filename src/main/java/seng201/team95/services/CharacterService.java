@@ -3,11 +3,14 @@ package seng201.team95.services;
 import seng201.team95.models.Character;
 import seng201.team95.models.Item;
 
+import java.util.Random;
+
 /**
  * Service class to interact with character
  * @author Seng201 project group 95.
  */
 public class CharacterService {
+    private final Random random = new Random();
 
     public void decreaseStamina(Character character, int damage) {
         character.setStamina(character.getStamina() - damage);
@@ -63,6 +66,27 @@ public class CharacterService {
             item.getItemService().unequip(item);
         }
         character.getTempItems().clear(); // Removes all items from array.
+    }
+
+    public Boolean characterRetire(Character character){
+        if (character.getExpeditionsInRow() >= 3){
+            int chanceOfRetirement = random.nextInt(1,10);
+            // 10% chance per expedition in row > 3
+            return chanceOfRetirement + (character.getExpeditionsInRow() - 3) >= 10;
+        }
+        return false;
+    }
+
+    public void chanceIncreaseSkill(Character character, int currentExpeditionNum){
+        int chanceOfSkillIncrease = random.nextInt(1,5);
+        if (chanceOfSkillIncrease == 1){
+            int skill = random.nextInt(0,2);
+            if (skill == 0){
+                increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
+            } else{
+                increasePerception(character, currentExpeditionNum);
+            }
+        }
     }
 
     public void replenishStamina(Character character){

@@ -7,7 +7,6 @@ import seng201.team95.models.Item;
 import seng201.team95.models.Faction;
 
 import java.util.ArrayList;
-import java.util.Random;
 
 /**
  * Service Class for Faction
@@ -19,7 +18,6 @@ import java.util.Random;
 public class FactionService {
 
     CharacterService characterService = new CharacterService();
-    private final Random random = new Random();
 
     /**
      * swaps characters between party and reserves
@@ -126,16 +124,26 @@ public class FactionService {
     }
 
     /**
-     * removes character from reserves and party
+     * removes character from reserves and party if there is
+     * at least one other character in party
      *
      * @param faction the faction storing party and reserves
      * @param character to be removed
      */
     public void retire(Faction faction, Character character) {
-        faction.getParty().remove(character);
-        faction.getReserves().remove(character);
+        if (faction.getParty().size() != 1){
+            faction.getParty().remove(character);
+            faction.getReserves().remove(character);
+        }
     }
 
+    /**
+     * decreases gold by amount equal to pay of each
+     * character in party
+     *
+     * @param faction the faction storing party
+     * @param env the current state of the game
+     */
     public void payCharacters(Faction faction, GameEnvironment env) {
         for (Character c : faction.getParty()) {
             env.setGold(env.getGold() - c.getPay());
@@ -146,6 +154,13 @@ public class FactionService {
         faction.getStorage().add(item);
     }
 
+    /**
+     * returns the combined perception of characters in party
+     *
+     * @param faction the faction storing party
+     *
+     * @return int the total perception of characters in party
+     */
     public int getTotalPerception(Faction faction) {
         int total = 0;
         for (Character c : faction.getParty()) {
@@ -156,6 +171,13 @@ public class FactionService {
         return total;
     }
 
+    /**
+     * returns the combined pay of characters in party
+     *
+     * @param faction the faction storing party
+     *
+     * @return int the total pay of characters in party
+     */
     public int getTotalPay(Faction faction) {
         int total = 0;
         for (Character c : faction.getParty()) {
@@ -164,12 +186,25 @@ public class FactionService {
         return total;
     }
 
+    /**
+     * resets num of expedition for each character in reserves
+     *
+     * @param faction the faction storing reserves
+     */
     public void resetNumberOfExpeditions(Faction faction) {
         for (Character c : faction.getReserves()) {
             c.resetExpeditions();
         }
     }
 
+    /**
+     * removes all characters in party with 0 stamina
+     * return false if party is empty
+     *
+     * @param faction the faction storing party
+     *
+     * @return boolean true if party still has characters
+     */
     public boolean isPartyAlive(Faction faction) {
 
         ArrayList<Character> party = faction.getParty();
@@ -179,10 +214,18 @@ public class FactionService {
         return !party.isEmpty();
     }
 
+    /**
+     * if item is equippable and character has item move old item to storage then
+     * move new item to character, if character has no item add new item
+     * if not equippable add item to character tempItem list
+     *
+     * @param item the new item to be used
+     * @param character the character to use item on
+     * @param faction the faction containing storage
+     */
     public void useItem(Item item, Character character, Faction faction) {
-
+        faction.getStorage().remove(item);
         if (item.getEquippableStatus()) {
-            faction.getStorage().remove(item);
             if (character.getHeldItem() != null) {
                 Item oldItem = character.getHeldItem();
                 characterService.removeEquipment(character);
@@ -193,11 +236,17 @@ public class FactionService {
                 characterService.setEquipment(character, item);
             }
         } else {
-            faction.getStorage().remove(item);
             characterService.useTempItem(character, item);
         }
     }
 
+    /**
+     * finds the lowest pay of all characters in party and reserves
+     *
+     * @param faction the faction containing party and reserves
+     *
+     * @return int the lowest pay of all characters
+     */
     public int getLowestPay(Faction faction){
         int lowestPay = 10000;
         for (Character c : faction.getParty()) {
@@ -213,9 +262,19 @@ public class FactionService {
         return lowestPay;
     }
 
+    /**
+     * If player doesn't have enough gold to pay cheapest character expedition ends
+     * otherwise characters in party prepare for next expedition and have a chance
+     * to do a random event such as increase skill or retire.
+     * If no characters remain in the party expedition ends.
+     *
+     * @param faction the faction containing party and reserves
+     * @param currentExpeditionNum the current expedition number
+     * @param gameEnvironment the current state of the game
+     *
+     * @return boolean true if expedition should end
+     */
     public boolean expeditionEnd(Faction faction, int currentExpeditionNum, GameEnvironment gameEnvironment){
-
-
         if (gameEnvironment.getGold() < getLowestPay(faction)) {
             gameEnvironment.onEndScreenRequested();
             return true;
@@ -226,29 +285,13 @@ public class FactionService {
             characterService.replenishStamina(character);
             character.increaseExpeditions();
             characterService.removeTempItems(character);
-
-            // character might retire if expeditionInRow >= 3
-            if (character.getExpeditionsInRow() >= 3){
-                int chanceOfRetirement = random.nextInt(1,10);
-                // 10% chance per expedition in row > 3
-                if (chanceOfRetirement + (character.getExpeditionsInRow() - 3) >= 10){
+            if (characterService.characterRetire(character)){
                     retire(faction, character);
                     // notify player of retirement
-                }
             }
-            // chance for skill increase
-            int chanceOfSkillIncrease = random.nextInt(1,5);
-            if (chanceOfSkillIncrease == 1){
-                int skill = random.nextInt(0,2);
-                if (skill == 0){
-                    characterService.increaseMaxStamina(character, currentExpeditionNum); // increase by expedition number
-                } else{
-                    characterService.increasePerception(character, currentExpeditionNum);
-                }
+            characterService.chanceIncreaseSkill(character, currentExpeditionNum);
 
-            }
         }
-
         return faction.getParty().isEmpty() && faction.getReserves().isEmpty();
     }
 }
