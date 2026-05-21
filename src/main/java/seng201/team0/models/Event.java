@@ -11,10 +11,6 @@ public class Event {
         this.choices = choices;
     }
 
-    public void choose(int i, GameEnvironment gameEnvironment){
-        choices.get(i).doChoice(gameEnvironment);
-    }
-
     public List<EventChoice> getChoices(){ return choices; }
 
     public String getEventDescription(){ return eventDescription;}

@@ -42,9 +42,5 @@ public class Expedition {
         }
     }
 
-    public int getTotalNumOfEvents(){return totalNumOfEvents; }
-
-    public int getCurrentNumOfEvent(){return currentNumOfEvent; }
-
     public Event getCurrentEvent(){ return currentEvent; }
 }
