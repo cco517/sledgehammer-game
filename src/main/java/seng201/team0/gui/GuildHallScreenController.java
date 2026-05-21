@@ -8,6 +8,7 @@ import javafx.scene.image.ImageView;
 import seng201.team0.exceptions.FactionException;
 import seng201.team0.models.Character;
 import seng201.team0.models.GameEnvironment;
+import seng201.team0.services.FactionService;
 
 import java.util.List;
 
@@ -100,6 +101,8 @@ public class GuildHallScreenController extends ScreenController {
     @FXML
     private Button exitButton;
 
+    private final FactionService factionService = new FactionService();
+
     private final Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
 
     public GuildHallScreenController(GameEnvironment gameEnvironment) { super(gameEnvironment); }
@@ -179,29 +182,26 @@ public class GuildHallScreenController extends ScreenController {
             errorLabel.setText("Item already purchased");
         } else if (gameEnvironment.getGold() < character.getHiringCost()) {
             errorLabel.setText("Not enough gold!");
+        }else if(gameEnvironment.getGold() - factionService.getLowestPay(gameEnvironment.getFaction()) < character.getHiringCost() ){
+            errorLabel.setText("You need to pay adventurers!");
+        }else if (gameEnvironment.getFaction().getParty().size() >= 5) {
+            errorLabel.setText("Party full!");
+        } else {
+            gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
+            gameEnvironment.getGuildHall().removeCharacter(index);
+            gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
 
-        }
-        else {
-            if (gameEnvironment.getFaction().getParty().size() >= 5) {
-                errorLabel.setText("Party full!");
-            }
-            else {
-                gameEnvironment.getFactionService().addToParty(gameEnvironment.getFaction(), character);
-                gameEnvironment.getGuildHall().removeCharacter(index);
-                gameEnvironment.setGold(gameEnvironment.getGold() - character.getHiringCost());
+            // gets rid of error message upon success.
+            errorLabel.setText("");
+            goldLabel.setText("Gold: " + getGameEnvironment().getGold());
 
-                // gets rid of error message upon success.
-                errorLabel.setText("");
-                goldLabel.setText("Gold: " + getGameEnvironment().getGold());
-
-                characterButton.setGraphic(null);
-                nameLabel.setText("Name:");
-                staminaLabel.setText("Stamina:");
-                perceptionLabel.setText("Perception:");
-                rarityLabel.setText("Rarity:");
-                payLabel.setText("Pay:");
-                hiringCostLabel.setText("Hiring cost:");
-            }
+            characterButton.setGraphic(null);
+            nameLabel.setText("Name:");
+            staminaLabel.setText("Stamina:");
+            perceptionLabel.setText("Perception:");
+            rarityLabel.setText("Rarity:");
+            payLabel.setText("Pay:");
+            hiringCostLabel.setText("Hiring cost:");
         }
     }
 
