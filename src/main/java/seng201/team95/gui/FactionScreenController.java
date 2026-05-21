@@ -131,6 +131,8 @@ public class FactionScreenController extends ScreenController {
     private Button acceptButton;
     @FXML
     private ComboBox locationComboBox;
+    @FXML
+    private Label retireMessageLabel;
 
     private final FactionService factionService = getGameEnvironment().getFactionService();
 
@@ -244,6 +246,8 @@ public class FactionScreenController extends ScreenController {
         factionNameLabel.setText("Faction name: " + getGameEnvironment().getFaction().getName());
 
         locationComboBox.getItems().addAll(Area.MOON, Area.PLANET, Area.SHIP);
+
+        retireMessageLabel.setText(faction.getRetireMessage());
     }
 
 
@@ -529,8 +533,9 @@ public class FactionScreenController extends ScreenController {
         int partyIndex = party.indexOf(selectedCharacter);
         int reserveIndex = reserves.indexOf(selectedCharacter);
 
-        if (faction.getParty().size() != 1){
+        if (faction.getParty().size() != 1 || !party.contains(selectedCharacter)){
             factionService.retire(faction, selectedCharacter);
+            retireMessageLabel.setText(faction.getRetireMessage());
         }else{
             errorMessageLabel.setText("can't retire only adventurer");
             return;

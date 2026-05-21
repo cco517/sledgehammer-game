@@ -125,7 +125,8 @@ public class FactionService {
 
     /**
      * removes character from reserves and party if there is
-     * at least one other character in party
+     * at least one other character in party and creates
+     * retirement message or add name to message
      *
      * @param faction the faction storing party and reserves
      * @param character to be removed
@@ -134,6 +135,11 @@ public class FactionService {
         if (faction.getParty().size() != 1 || !faction.getParty().contains(character)){
             faction.getParty().remove(character);
             faction.getReserves().remove(character);
+            if (faction.getRetireMessage().isEmpty()){
+                faction.setRetireMessage(character.getName() + " Retired");
+            }else{
+                faction.setRetireMessage(character.getName() + ", " + faction.getRetireMessage());
+            }
         }
     }
 
@@ -279,6 +285,7 @@ public class FactionService {
             gameEnvironment.onEndScreenRequested();
             return true;
         }
+        faction.setRetireMessage("");
         ArrayList<Character> party = faction.getParty();
         for (int i = 0; i <= party.size() - 1; i++){
             Character character = party.get(i);
@@ -287,7 +294,6 @@ public class FactionService {
             characterService.removeTempItems(character);
             if (characterService.characterRetire(character)){
                     retire(faction, character);
-                    // notify player of retirement
             }
             characterService.chanceIncreaseSkill(character, currentExpeditionNum);
 

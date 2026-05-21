@@ -19,6 +19,7 @@ public class Faction {
     private ArrayList<seng201.team95.models.character.Character> party;
     private ArrayList<seng201.team95.models.character.Character> reserves;
     private ArrayList<Item> storage;
+    private String retireMessage = "";
 
     /**
      * Constructs the faction object and sets up new array lists full of,
@@ -32,6 +33,10 @@ public class Faction {
         this.reserves = new ArrayList<seng201.team95.models.character.Character>();
         this.storage = new ArrayList<Item>();
     }
+
+    public String getRetireMessage(){return retireMessage; }
+
+    public void setRetireMessage(String retireMessage){this.retireMessage =retireMessage;}
 
     public void setName(String name){ this.name = name; }
 
