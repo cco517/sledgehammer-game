@@ -21,7 +21,7 @@ public class ItemCreator {
     protected final List<String> commonItem = List.of("Basic Stamina", "Basic Perception", "Goggles", "Steel Armour");
     protected final List<String> rareItem = List.of("Good Stamina", "Good Perception");
     protected final List<String> epicItem = List.of("Power Sword", "Knowledge Orb");
-    protected final List<String> legendaryItem = List.of("Bat of Ruhas");
+    protected final List<String> legendaryItem = List.of("Plasma Cannon");
     private final Random random = new Random();
 
     /**
