@@ -93,6 +93,9 @@ class FactionServiceTest {
 
     @Test
     void retireTest() {
+        Character c3 = new Character("New", 10, 5, 100, 10);
+        factionService.addToParty(faction, c3);
+
         factionService.retire(faction, c1);
 
         assertFalse(faction.getParty().contains(c1));
@@ -101,6 +104,10 @@ class FactionServiceTest {
         factionService.retire(faction, c2);
         assertFalse(faction.getParty().contains(c2));
         assertFalse(faction.getReserves().contains(c2));
+
+        factionService.retire(faction, c3);
+        assertTrue(faction.getParty().contains(c3));
+        assertFalse(faction.getReserves().contains(c3));
     }
 
     @Test
@@ -117,7 +124,7 @@ class FactionServiceTest {
         int initialGold = env.getGold();
 
         factionService.payCharacters(faction, env);
-        assertTrue(env.getGold() + 10 == initialGold);
+        assertEquals(env.getGold() + 10, initialGold);
     }
 
     @Test

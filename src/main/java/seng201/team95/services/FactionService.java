@@ -131,7 +131,7 @@ public class FactionService {
      * @param character to be removed
      */
     public void retire(Faction faction, Character character) {
-        if (faction.getParty().size() != 1){
+        if (faction.getParty().size() != 1 || !faction.getParty().contains(character)){
             faction.getParty().remove(character);
             faction.getReserves().remove(character);
         }
