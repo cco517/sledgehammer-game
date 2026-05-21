@@ -14,30 +14,26 @@ public class FactionService {
     CharacterService characterService = new CharacterService();
     private final Random random = new Random();
 
-    public void swap(Faction faction, Character selectedCharacter, Character swappedCharacter) throws FactionException {
+    public void swap(Faction faction, Character selected, Character swapped) throws FactionException {
 
-        boolean selectedInParty = faction.getParty().contains(selectedCharacter);
-        boolean swappedInParty = faction.getParty().contains(swappedCharacter);
-        // If we are swapping with null just move selectedCharacter to opposite group
-        if (swappedCharacter == null) {
-            if (faction.getParty().contains(selectedCharacter)) {
-                partyToReserves(faction, selectedCharacter);
-            } else if (faction.getReserves().contains(selectedCharacter)) {
-                reservesToParty(faction, selectedCharacter);
+        boolean selectedInParty = faction.getParty().contains(selected);
+        boolean swappedInParty = swapped != null && faction.getParty().contains(swapped);
+
+        if (swapped == null) {
+            if (selectedInParty) {
+                partyToReserves(faction, selected);
+            } else {
+                reservesToParty(faction, selected);
             }
             return;
         }
-        if (selectedInParty == swappedInParty) {
-            return;
-        }
+
         if (selectedInParty) {
-            faction.getReserves().remove(swappedCharacter);
-            partyToReserves(faction, selectedCharacter);
-            faction.getParty().add(swappedCharacter);
+            partyToReserves(faction, selected);
+            reservesToParty(faction, swapped);
         } else {
-            faction.getReserves().remove(selectedCharacter);
-            partyToReserves(faction, swappedCharacter);
-            faction.getParty().add(selectedCharacter);
+            reservesToParty(faction, selected);
+            partyToReserves(faction, swapped);
         }
     }
 
@@ -48,7 +44,7 @@ public class FactionService {
         faction.getParty().add(character);
     }
 
-    private void addToReserves(Faction faction, Character character) throws FactionException {
+    public void addToReserves(Faction faction, Character character) throws FactionException {
         if (faction.getReserves().size() >= 5) {
             throw new FactionException("Too many characters in reserves: " + character);
         }

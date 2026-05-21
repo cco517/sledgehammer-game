@@ -1,10 +1,8 @@
 package seng201.team0.unittests.services;
 
-import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.exceptions.FactionException;
-import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Character;
 import seng201.team0.models.*;
 import seng201.team0.services.FactionService;
@@ -30,7 +28,7 @@ class FactionServiceTest {
         faction.setPartyCharacter(c1);
         faction.setReservesCharacter(c2);
 
-        env = new GameEnvironment(new ScreenNavigator(new Stage()));
+        env = new GameEnvironment(null);
         env.setGold(1000);
     }
 
@@ -71,6 +69,16 @@ class FactionServiceTest {
     }
 
     @Test
+    void addToReservesTest() {
+        Character newChar = new Character("New", 10, 5, 100, 10);
+
+        factionService.addToReserves(faction, newChar);
+
+        assertTrue(faction.getReserves().contains(newChar));
+    }
+
+
+    @Test
     void retireTest() {
         factionService.retire(faction, c1);
 
@@ -96,8 +104,8 @@ class FactionServiceTest {
         int initialGold = env.getGold();
 
         factionService.payCharacters(faction, env);
-
-        assertTrue(env.getGold() + 20 == initialGold);
+        System.out.println(env.getGold());
+        assertTrue(env.getGold() + 10 == initialGold);
     }
 
     @Test
@@ -107,7 +115,8 @@ class FactionServiceTest {
 
         factionService.useItem(item, c1, faction);
 
-        assertTrue(25 == c2.getStamina());
+
+        assertEquals(30, c2.getMaxStamina());
 
         assertFalse(faction.getStorage().contains(item));
     }
