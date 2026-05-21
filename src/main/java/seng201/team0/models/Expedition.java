@@ -32,15 +32,11 @@ public class Expedition {
         else {
             currentNumOfEvent++;
 
-            System.out.println("Event: " + currentNumOfEvent + " / " + totalNumOfEvents);
-
             if (currentNumOfEvent < totalNumOfEvents) {
                 currentEvent = eventCreator.createEvent(area);
-                System.out.println("True");
                 return true;
 
             } else {
-                System.out.println("done");
                 return false;
             }
         }

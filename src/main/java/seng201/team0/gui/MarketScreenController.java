@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.models.GameEnvironment;
 import seng201.team0.models.Item;
+import seng201.team0.services.FactionService;
 
 import java.util.List;
 
@@ -91,6 +92,7 @@ public class MarketScreenController extends ScreenController {
         super(gameEnvironment);
     }
 
+    private final FactionService factionService = new FactionService();
 
     @Override
     protected String getFxmlFile() {
@@ -163,28 +165,26 @@ public class MarketScreenController extends ScreenController {
             errorLabel.setText("Item already purchased");
         } else if (gameEnvironment.getGold() < item.getPrice()) {
             errorLabel.setText("Not enough gold!");
-        }
-        else {
-            if (getGameEnvironment().getFaction().getStorage().size() >= 10) {
-                errorLabel.setText("Storage full!");
-            }
-            else {
-                gameEnvironment.getFactionService().addToStorage(gameEnvironment.getFaction(), item);
-                gameEnvironment.getMarket().removeItem(i);
-                gameEnvironment.setGold(gameEnvironment.getGold() - item.getPrice());
+        }else if (getGameEnvironment().getFaction().getStorage().size() >= 10) {
+            errorLabel.setText("Storage full!");
+        } else if(gameEnvironment.getGold() - factionService.getLowestPay(gameEnvironment.getFaction()) < item.getPrice() ){
+            errorLabel.setText("You need to pay adventurers!");
+        }else {
+            gameEnvironment.getFactionService().addToStorage(gameEnvironment.getFaction(), item);
+            gameEnvironment.getMarket().removeItem(i);
+            gameEnvironment.setGold(gameEnvironment.getGold() - item.getPrice());
 
-                // gets rid of error message upon success.
-                errorLabel.setText("");
-                goldLabel.setText("Gold: " + getGameEnvironment().getGold());
+            // gets rid of error message upon success.
+            errorLabel.setText("");
+            goldLabel.setText("Gold: " + getGameEnvironment().getGold());
 
-                itemButton.setText("");
-                rarityLabel.setText("Rarity:");
-                statIncreaseLabel.setText("Stat increase:");
-                statTypeLabel.setText("Stat type:");
-                equippableLabel.setText("Equippable:");
-                costLabel.setText("Cost:");
+            itemButton.setText("");
+            rarityLabel.setText("Rarity:");
+            statIncreaseLabel.setText("Stat increase:");
+            statTypeLabel.setText("Stat type:");
+            equippableLabel.setText("Equippable:");
+            costLabel.setText("Cost:");
             }
-        }
     }
 
     private void onExitButtonClicked() {

@@ -148,8 +148,7 @@ public class FactionService {
         }
     }
 
-    public boolean expeditionEnd(Faction faction, int currentExpeditionNum, GameEnvironment gameEnvironment){
-
+    public int getLowestPay(Faction faction){
         int lowestPay = 10000;
         for (Character c : faction.getParty()) {
             if (lowestPay > c.getPay()) {
@@ -161,7 +160,13 @@ public class FactionService {
                 lowestPay = c.getPay();
             }
         }
-        if (gameEnvironment.getGold() < lowestPay) {
+        return lowestPay;
+    }
+
+    public boolean expeditionEnd(Faction faction, int currentExpeditionNum, GameEnvironment gameEnvironment){
+
+
+        if (gameEnvironment.getGold() < getLowestPay(faction)) {
             gameEnvironment.onEndScreenRequested();
             return true;
         }
