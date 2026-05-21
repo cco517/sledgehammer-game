@@ -22,7 +22,7 @@ public class Expedition {
     private Faction faction;
     FactionService factionService = new FactionService();
     int totalNumOfEvents;
-    int currentNumOfEvent = 0;
+    int currentNumOfEvent = 1;
 
     /**
      * Constructs the expedition including number of events and initialises randoms.
@@ -55,7 +55,7 @@ public class Expedition {
         else {
             currentNumOfEvent++;
 
-            if (currentNumOfEvent < totalNumOfEvents) {
+            if (currentNumOfEvent <= totalNumOfEvents) {
                 currentEvent = eventCreator.createEvent(area);
                 return true;
 
@@ -66,4 +66,8 @@ public class Expedition {
     }
 
     public Event getCurrentEvent(){ return currentEvent; }
+
+    public int getTotalNumOfEvents(){ return totalNumOfEvents; }
+
+    public int getCurrentNumOfEvent(){ return currentNumOfEvent; }
 }

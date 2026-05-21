@@ -48,6 +48,8 @@ public class ExpeditionScreenController extends ScreenController {
     @FXML
     private Label expeditionNumberLabel;
     @FXML
+    private Label eventNumberLabel;
+    @FXML
     private Label eventLabel;
     @FXML
     private Label goldLabel;
@@ -112,6 +114,7 @@ public class ExpeditionScreenController extends ScreenController {
         party = getGameEnvironment().getFaction().getParty();
         Image image = new Image(Objects.requireNonNull(getClass().getResource("/images/charactericon.png")).toExternalForm());
         expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpeditionNum()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
+        eventNumberLabel.setText("Event: " + String.valueOf(getGameEnvironment().getExpedition().getCurrentNumOfEvent()) + " / " + String.valueOf(getGameEnvironment().getExpedition().getTotalNumOfEvents()));
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         goldLabel.setText(String.valueOf(getGameEnvironment().getGold()));
 
@@ -191,6 +194,7 @@ public class ExpeditionScreenController extends ScreenController {
      * the current event in the expedition.
      */
     public void setNextExpedition(){
+        eventNumberLabel.setText("Event: " + String.valueOf(getGameEnvironment().getExpedition().getCurrentNumOfEvent()) + " / " + String.valueOf(getGameEnvironment().getExpedition().getTotalNumOfEvents()));
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         List<Button> choiceButtons = List.of(choice1Button, choice2Button, choice3Button, choice4Button);
 

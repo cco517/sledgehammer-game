@@ -135,7 +135,15 @@
                   <Font size="15.0" />
                </font>
             </Label>
-            <Label fx:id="expeditionNumberLabel" text="Expedition number:" />
+            <Label fx:id="expeditionNumberLabel" text="Expedition number:" GridPane.rowIndex="1" GridPane.valignment="TOP">
+               <GridPane.margin>
+                  <Insets left="5.0" />
+               </GridPane.margin></Label>
+            <Label fx:id="eventNumberLabel" text="Event number:" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets left="5.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
    </items>
