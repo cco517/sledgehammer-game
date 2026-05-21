@@ -35,9 +35,6 @@ class FactionServiceTest {
     @Test
     void partyToReserveTest() throws FactionException {
 
-        Character c3 = new Character("Billy", 0, 0, 0,0);
-
-        factionService.addToParty(faction, c3);
         factionService.swap(faction, c1, c2);
 
         assertTrue(faction.getParty().contains(c2));

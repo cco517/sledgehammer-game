@@ -29,8 +29,8 @@ public class FactionService {
         }
 
         if (selectedInParty) {
-            partyToReserves(faction, selected);
             reservesToParty(faction, swapped);
+            partyToReserves(faction, selected);
         } else {
             reservesToParty(faction, selected);
             partyToReserves(faction, swapped);
