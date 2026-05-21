@@ -7,7 +7,7 @@ public class ItemCreator {
 
     protected final List<String> commonItem = List.of("Basic Stamina", "Basic Perception", "Goggles", "Steel Armour");
     protected final List<String> rareItem = List.of("Good Stamina", "Good Perception");
-    protected final List<String> epicItem = List.of("Power Sword");
+    protected final List<String> epicItem = List.of("Power Sword", "Knowledge Orb");
     protected final List<String> legendaryItem = List.of("Bat of Ruhas");
     private final Random random = new Random();
 
@@ -29,21 +29,23 @@ public class ItemCreator {
     public Item findItem(String name){
         switch (name) {
             case "Basic Stamina":
-                return new Item("Basic Stamina", 20, Stat.STAMINA, 20, false);
+                return new Item("Basic Stamina", 10, Stat.STAMINA, 3, false);
             case "Basic Perception":
-                new Item("Basic Perception", 20, Stat.PERCEPTION, 20, false);
+                new Item("Basic Perception", 10, Stat.PERCEPTION, 8, false);
             case "Goggles":
-                return new Item("Goggles", 10, Stat.PERCEPTION, 30, true);
+                return new Item("Goggles", 20, Stat.PERCEPTION, 2, true);
             case "Steel Armour":
-                return new Item("Steel Armour", 10, Stat.STAMINA, 30, true);
+                return new Item("Steel Armour", 20, Stat.STAMINA, 5, true);
             case "Good Stamina":
-                return new Item("Good Stamina", 40, Stat.STAMINA, 40, false);
+                return new Item("Good Stamina", 40, Stat.STAMINA, 15, false);
             case "Good Perception":
-                return  new Item("Good Perception", 40, Stat.PERCEPTION, 40, false);
+                return  new Item("Good Perception", 40, Stat.PERCEPTION, 5, false);
             case "Power Sword":
-                return new Item("Power Sword", 50, Stat.STAMINA, 60, true);
+                return new Item("Power Sword", 50, Stat.STAMINA, 12, true);
+            case "Knowledge Orb":
+                return new Item("Knowledge Orb", 55, Stat.PERCEPTION, 10, true);
             case "Bat of Ruhas":
-                return new Item("Bat of Ruhas", 70, Stat.STAMINA, 80, true);
+                return new Item("Bat of Ruhas", 70, Stat.STAMINA, 20, true);
             default:
                 return new Item("", 0, Stat.STAMINA, 0, true);
         }
