@@ -49,7 +49,7 @@ public class EndScreenController extends seng201.team95.gui.ScreenController {
     Difficulty difficulty = gameEnvironment.getDifficulty();
 
     /**
-     * Initializes the end screen UI elements and sets up button handlers.
+     * Initialises the end screen UI elements and sets up button handlers.
      */
     @FXML
     private void initialize() {
@@ -64,7 +64,7 @@ public class EndScreenController extends seng201.team95.gui.ScreenController {
         int score = gold * expeditions * gameEnvironment.getDifficultyModifier();
         scoreLabel.setText("Score: " + score);
 
-        quitButton.setOnAction(event -> { onQuitButtonClicked();});
+        quitButton.setOnAction(event -> onQuitButtonClicked());
     }
 
     /**

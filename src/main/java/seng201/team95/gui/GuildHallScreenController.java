@@ -248,7 +248,7 @@ public class GuildHallScreenController extends ScreenController {
     /**
      * Handles interaction with exit button.
      *
-     * When exit is pressed aplication moves to the faction screen and keeps guild hall state saved.
+     * When exit is pressed application moves to the faction screen and keeps guild hall state saved.
      * This prevents characters being purchased twice.
      */
     public void onExitButtonClicked() {

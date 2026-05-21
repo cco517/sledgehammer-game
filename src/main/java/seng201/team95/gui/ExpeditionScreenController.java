@@ -11,6 +11,7 @@ import seng201.team95.models.GameEnvironment;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 
 /**
@@ -95,7 +96,7 @@ public class ExpeditionScreenController extends ScreenController {
 
 
     /**
-     * Initializes the expedition screen UI.
+     * Initialises the expedition screen UI.
      *
      * Sets up party display, event description, choice buttons,
      * character images, and keyboard input handling for progression.
@@ -109,7 +110,7 @@ public class ExpeditionScreenController extends ScreenController {
         List<Label> staminaLabels = List.of(stamina1Label, stamina2Label, stamina3Label, stamina4Label, stamina5Label);
 
         party = getGameEnvironment().getFaction().getParty();
-        Image image = new Image(getClass().getResource("/images/charactericon.png").toExternalForm());
+        Image image = new Image(Objects.requireNonNull(getClass().getResource("/images/charactericon.png")).toExternalForm());
         expeditionNumberLabel.setText("Expedition: " + String.valueOf(getGameEnvironment().getCurrentExpeditionNum()) + " / " + String.valueOf(getGameEnvironment().getMaxExpeditions()));
         eventLabel.setText(getGameEnvironment().getExpedition().getCurrentEvent().getEventDescription());
         goldLabel.setText(String.valueOf(getGameEnvironment().getGold()));

@@ -131,9 +131,9 @@ public class FactionScreenController extends ScreenController {
     @FXML
     private ComboBox locationComboBox;
 
-    private FactionService factionService = getGameEnvironment().getFactionService();
+    private final FactionService factionService = getGameEnvironment().getFactionService();
 
-    private Faction faction = getGameEnvironment().getFaction();
+    private final Faction faction = getGameEnvironment().getFaction();
 
     private Character selectedCharacter = null;
 
@@ -160,7 +160,7 @@ public class FactionScreenController extends ScreenController {
     }
 
     /**
-     * Initializes the faction screen UI.
+     * Initialises the faction screen UI.
      *
      * Sets up party, reserve, and inventory buttons,
      * loads character images, and configures event handlers
