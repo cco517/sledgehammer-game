@@ -6,8 +6,8 @@ import seng201.team0.models.Stat;
 
 public class ItemService {
 
-    public void equip(Item item, Character character) { //This function should not be called
-        item.setCharacter(character)    ;   // Instead call equip method within the character class
+    public void equip(Item item, Character character) {
+        item.setCharacter(character);
         if (item.getStatType() == Stat.STAMINA) {
             character.getCharacterService().increaseMaxStamina(character, item.getStatIncrease());
         } else {

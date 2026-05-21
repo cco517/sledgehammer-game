@@ -20,12 +20,18 @@ public class Faction {
     }
 
     public void removeFromParty (Character character) { party.remove(character); }
+
     public void setName(String name){ this.name = name; }
+
     public void setPartyCharacter(Character character) { party.add(character); }
+
     public void setReservesCharacter(Character character) { reserves.add(character); }
 
     public ArrayList<Item> getStorage() { return storage; }
+
     public ArrayList<Character> getParty() { return party; }
+
     public ArrayList<Character> getReserves() { return reserves; }
+
     public String getName() { return name; }
 }

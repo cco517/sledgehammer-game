@@ -20,7 +20,7 @@ public class FactionService {
         boolean swappedInParty = swapped != null && faction.getParty().contains(swapped);
 
         if (swapped == null) {
-            if (selectedInParty) {
+            if (selectedInParty && faction.getParty().size() > 1) {
                 partyToReserves(faction, selected);
             } else {
                 reservesToParty(faction, selected);
@@ -52,10 +52,9 @@ public class FactionService {
     }
 
     private void partyToReserves(Faction faction, Character character) throws FactionException {
-        if (faction.getParty().size() > 1){
-            faction.getParty().remove(character);
-            addToReserves(faction, character);
-        }
+        if (faction.getParty().size() <= 1) return;
+        faction.getParty().remove(character);
+        faction.getReserves().add(character);
     }
 
     private void reservesToParty(Faction faction, Character character) throws FactionException {
