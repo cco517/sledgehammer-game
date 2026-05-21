@@ -528,10 +528,10 @@ public class FactionScreenController extends ScreenController {
         int partyIndex = party.indexOf(selectedCharacter);
         int reserveIndex = reserves.indexOf(selectedCharacter);
 
-        try {
+        if (faction.getParty().size() != 1){
             factionService.retire(faction, selectedCharacter);
-        } catch (Exception e) {
-            errorMessageLabel.setText(e.getMessage());
+        }else{
+            errorMessageLabel.setText("can't retire only adventurer");
             return;
         }
 
