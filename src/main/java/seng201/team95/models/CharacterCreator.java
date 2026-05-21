@@ -3,7 +3,16 @@ package seng201.team95.models;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+/**
+ * CharacterCreator is responsible for generating Character instances based on rarity.
+ *
+ * It randomly selects a character name from a predefined pool for each rarity tier,
+ * then builds the corresponding Character object with preset stats.
+ *
+ * This class acts as a simple factory for Characters used in the game.
+ *
+ * @author seng201 team95
+ */
 public class CharacterCreator {
 
     protected final List<String> commonCharacters = List.of("Ranger", "Infantry");
@@ -12,6 +21,14 @@ public class CharacterCreator {
     protected final List<String> legendaryCharacters = List.of("Doom Bringer");
     private final Random random = new Random();
 
+    /**
+     * Creates a random Character based on the given rarity.
+     *
+     * @param rarity the rarity used to generate a character from a list
+     * @return a newly created Character instance matching that rarity
+     *
+     * If the rarity is unknown, a default empty Character is returned.
+     */
     public Character createCharacter(Rarity rarity){
         switch (rarity){
             case Rarity.COMMON:
@@ -27,12 +44,18 @@ public class CharacterCreator {
         }
     }
 
+    /**
+     * Finds and constructs a Character based on its name.
+     *
+     * @param name the name of the character to create
+     * @return a Character object with predefined stats, or a default empty Character if unknown
+     */
     public Character findCharacter(String name){
         switch (name) {
             case "Ranger":
                 return new Character("Ranger", 15, 6, 30, 5);
             case "Infantry":
-                new Character("Infantry", 20, 3, 30, 5);
+                return new Character("Infantry", 20, 3, 30, 5);
             case "Thief":
                 return new Character("Thief", 25, 6, 50, 10);
             case "Space Marine Biologist":
