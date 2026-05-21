@@ -21,6 +21,12 @@ public class ExpeditionTest {
                 new Character("C", 10, 5, 100, 10)
         );
     }
+    protected final List<String> regularEvents = List.of("Pirates", "Aliens", "DistressSignal", "ImperialRaid", "Ruins", "SystemInstability", "UnknownPresence",
+            "AbandonedCache", "HostileContact", "AnomalousPhenomenon");
+    protected final List<String> moonEvents = List.of("CraterField", "AbandonedBase", "LowGravityDrift", "LunarSignal", "MoonInstability");
+    protected final List<String> planetEvents = List.of("VolcanicZone", "AncientRuins", "HostileEcosystem", "ResourceField", "PlanetaryDisturbance", "CrystalCanyons",
+            "MeteorCrashSite", "ToxicGasFields", "CollapsedMiningColony", "MoltenCoreExpedition");
+    protected final List<String> shipEvents = List.of("Hyperdrive", "DerelictShip", "Anomaly", "SpaceStation");
 
     private Expedition planetExpedition;
     private Expedition moonExpedition;
@@ -30,6 +36,7 @@ public class ExpeditionTest {
         env = new GameEnvironment(null);
         env.onSetupComplete("Test", createCharacters(), Difficulty.EASY, 5);
         planetExpedition = new Expedition(Area.PLANET, env);
+
     }
 
     @Test
@@ -57,6 +64,34 @@ public class ExpeditionTest {
         env.onSetupComplete("Test", deadCharacters, Difficulty.EASY, 6);
         moonExpedition = new Expedition(Area.MOON, env);
         assertFalse(moonExpedition.nextEvent());
+    }
+
+    @Test
+    void createRegularEvents(){
+        for (String event : regularEvents){
+            assertInstanceOf(Event.class, eventCreator.findEvent(event));
+        }
+    }
+
+    @Test
+    void createShipEvents(){
+        for (String event : shipEvents){
+            assertInstanceOf(Event.class, eventCreator.findEvent(event));
+        }
+    }
+
+    @Test
+    void createPlanetEvents(){
+        for (String event : planetEvents){
+            assertInstanceOf(Event.class, eventCreator.findEvent(event));
+        }
+    }
+
+    @Test
+    void createMoonEvents(){
+        for (String event : moonEvents){
+            assertInstanceOf(Event.class, eventCreator.findEvent(event));
+        }
     }
 
 }

@@ -63,6 +63,84 @@ class FactionServiceTest {
     }
 
     @Test
+    void swapPartyToParty() throws FactionException {
+
+        Character c3 = new Character("Billy", 0, 0, 0,0);
+
+        factionService.addToParty(faction, c3);
+        factionService.swap(faction, c1, c3);
+
+        assertFalse(faction.getReserves().contains(c1));
+        assertTrue(faction.getParty().contains(c1));
+
+        assertFalse(faction.getReserves().contains(c3));
+        assertTrue(faction.getParty().contains(c3));
+    }
+
+    @Test
+    void swapReservesToReserves() throws FactionException {
+
+        Character c3 = new Character("Billy", 0, 0, 0,0);
+
+        factionService.addToReserves(faction, c3);
+        factionService.swap(faction, c2, c3);
+
+        assertTrue(faction.getReserves().contains(c2));
+        assertFalse(faction.getParty().contains(c2));
+
+        assertTrue(faction.getReserves().contains(c3));
+        assertFalse(faction.getParty().contains(c3));
+    }
+
+    @Test
+    void swapReserveToParty() throws FactionException {
+        factionService.swap(faction, c2, c1);
+
+        assertTrue(faction.getReserves().contains(c1));
+        assertFalse(faction.getParty().contains(c1));
+
+        assertFalse(faction.getReserves().contains(c2));
+        assertTrue(faction.getParty().contains(c2));
+    }
+
+    @Test
+    void swapPartyToReserves() throws FactionException {
+        factionService.swap(faction, c1, c2);
+
+        assertTrue(faction.getReserves().contains(c1));
+        assertFalse(faction.getParty().contains(c1));
+
+        assertFalse(faction.getReserves().contains(c2));
+        assertTrue(faction.getParty().contains(c2));
+    }
+
+    @Test
+    void bothFullSwap() throws FactionException {
+        for (int i = 0; i < 4; i++) {
+            faction.getParty().add(new Character("C", 10, 5, 100, 10));
+        }
+        for (int i = 0; i < 4; i++) {
+            faction.getParty().add(new Character("C", 10, 5, 100, 10));
+        }
+
+        factionService.swap(faction, c1, c2);
+
+        assertTrue(faction.getReserves().contains(c1));
+        assertFalse(faction.getParty().contains(c1));
+
+        assertFalse(faction.getReserves().contains(c2));
+        assertTrue(faction.getParty().contains(c2));
+
+        factionService.swap(faction, c1, c2);
+
+        assertFalse(faction.getReserves().contains(c1));
+        assertTrue(faction.getParty().contains(c1));
+
+        assertTrue(faction.getReserves().contains(c2));
+        assertFalse(faction.getParty().contains(c2));
+    }
+
+    @Test
     void addToPartyTest() throws FactionException {
         Character newChar = new Character("New", 10, 5, 100, 10);
 
@@ -130,14 +208,23 @@ class FactionServiceTest {
 
     @Test
     void useItemTest() {
-        Item item = new Item("Sword", 5, Stat.STAMINA, 20, true);
-        faction.getStorage().add(item);
+        Item item1 = new Item("Sword", 5, Stat.STAMINA, 20, true);
+        faction.getStorage().add(item1);
 
-        factionService.useItem(item, c1, faction);
+        factionService.useItem(item1, c1, faction);
 
         assertEquals(30, c1.getMaxStamina());
+        assertFalse(faction.getStorage().contains(item1));
 
-        assertFalse(faction.getStorage().contains(item));
+        Item item2 = new Item("Shield", 5, Stat.STAMINA, 10, true);
+        faction.getStorage().add(item2);
+
+        factionService.useItem(item2, c1, faction);
+
+        assertEquals(20, c1.getMaxStamina());
+        assertEquals("Shield", c1.getHeldItem().getName());
+        assertFalse(faction.getStorage().contains(item2));
+        assertTrue(faction.getStorage().contains(item1));
     }
 
     @Test

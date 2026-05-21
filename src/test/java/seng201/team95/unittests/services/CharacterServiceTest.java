@@ -8,8 +8,7 @@ import seng201.team95.models.item.Item;
 import seng201.team95.models.Stat;
 import seng201.team95.services.CharacterService;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class CharacterServiceTest {
@@ -111,5 +110,14 @@ public class CharacterServiceTest {
         assertEquals(1, testCharacter.getExpeditionsInRow());
         testCharacter.resetExpeditions();
         assertEquals(0, testCharacter.getExpeditionsInRow());
+    }
+
+    @Test
+    void retireChanceTest() {
+        assertFalse(characterService.characterRetire(testCharacter));
+        for (int i = 0 ; i <= 12; i++){
+            testCharacter.increaseExpeditions();
+        }
+        assertTrue(characterService.characterRetire(testCharacter));
     }
 }
