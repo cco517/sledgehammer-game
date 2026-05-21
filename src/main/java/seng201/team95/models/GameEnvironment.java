@@ -167,6 +167,8 @@ public class GameEnvironment {
     public void onGuildHallScreenComplete() {
         navigator.launchFactionScreen(this);
     }
-    public void onQuitRequested() {System.exit(0); }
+    public void onQuitRequested() {
+        System.out.println("Kachow!");
+        System.exit(0); }
 
 }
