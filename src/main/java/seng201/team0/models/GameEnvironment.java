@@ -40,16 +40,14 @@ public class GameEnvironment {
     }
 
     public void startExpedition(){
-        if(factionService.getTotalPay(faction) <= gold) {
-            if (currentExpeditionNum <= maxExpeditions) {
-                factionService.payCharacters(faction, this);
-                expedition = new Expedition(area, this);
-                factionService.resetNumberOfExpeditions(faction);
+        if (currentExpeditionNum <= maxExpeditions) {
+            factionService.payCharacters(faction, this);
+            expedition = new Expedition(area, this);
+            factionService.resetNumberOfExpeditions(faction);
 
-            } else {
-                win = true;
-                onEndScreenRequested();
-            }
+        } else {
+            win = true;
+            onEndScreenRequested();
         }
     }
 
