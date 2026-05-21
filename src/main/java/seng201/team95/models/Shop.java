@@ -4,7 +4,12 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+/**
+ * Parent class for creating Shops
+ * Hold necessary methods for building various forms of shops
+ *
+ * @author seng201 team 95
+ */
 public abstract class Shop {
 
     protected final GameEnvironment gameEnvironment;
@@ -17,10 +22,21 @@ public abstract class Shop {
             "Nazrat", "Luap", "Rotceh", "Semaj", "Ffoj",
             "Nagrom", "Einreb", "Hsoj", "Sirhc", "Ihcalam"));
 
+    /**
+     * Creates a shop with the game environment
+     *
+     * @param gameEnvironment the current state of the game
+     */
     public Shop(final GameEnvironment gameEnvironment) {
         this.gameEnvironment = gameEnvironment;
     }
 
+    /**
+     * randomly generates a rarity where LEGENDARY is least likely
+     * and COMMON is most likely
+     *
+     * @return Rarity the object sold in shop will have
+     */
     protected Rarity getRarity() {
         int i = random.nextInt(0, 20);
         if (i == 0) {
@@ -38,6 +54,14 @@ public abstract class Shop {
         return itemCreator.createItem(rarity);
     }
 
+    /**
+     * generates a random character of given rarity
+     * and gives them a random name.
+     *
+     * @param rarity of generated character
+     *
+     * @return Character the random character generated
+     */
     protected Character getCharacter(Rarity rarity) {
         Character character = characterCreator.createCharacter(rarity);
         character.setName(characterNames.get(random.nextInt(0, characterNames.size())));
