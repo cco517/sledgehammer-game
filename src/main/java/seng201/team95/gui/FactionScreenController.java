@@ -578,7 +578,9 @@ public class FactionScreenController extends ScreenController {
 
         }else if(factionService.getTotalPay(faction) > getGameEnvironment().getGold()){
             errorMessageLabel.setText("Can't pay party $" + getGameEnvironment().getGold() + " / $" + factionService.getTotalPay(faction));
-        } else {
+        } else if(faction.getParty().isEmpty()){
+            errorMessageLabel.setText("Need hero in party");
+        }else {
             getGameEnvironment().onFactionScreenComplete((Area) locationComboBox.getValue());
         }
     }
