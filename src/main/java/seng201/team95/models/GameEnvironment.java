@@ -118,7 +118,7 @@ public class GameEnvironment {
         this.difficulty = difficulty;
         gold = startGold();
         this.maxExpeditions = maxExpeditions;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < startCharacters.size(); i++) {
             factionService.addToParty(faction, startCharacters.get(i));
         }
         refreshGuildHall();
@@ -180,7 +180,9 @@ public class GameEnvironment {
                 onEndScreenRequested();
             }
             else {
-                navigator.launchFactionScreen(this);
+                if (navigator != null) {
+                    navigator.launchFactionScreen(this);
+                }
             }
         }
     }

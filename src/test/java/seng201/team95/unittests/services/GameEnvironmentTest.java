@@ -99,4 +99,20 @@ public class GameEnvironmentTest {
 
         assertFalse(oldHall.equals(env.getGuildHall()));
     }
+
+    @Test
+    void onExpeditionScreenCompleteTest() {
+
+        assertTrue(env.getCurrentExpeditionNum() == 1);
+
+        env.onExpeditionScreenComplete();
+        assertTrue(env.getCurrentExpeditionNum() == 2);
+
+        env.onExpeditionScreenComplete();
+        env.onExpeditionScreenComplete();
+        env.onExpeditionScreenComplete();
+        env.onExpeditionScreenComplete();
+
+        assertTrue(env.getCurrentExpeditionNum() == 6);
+    }
 }

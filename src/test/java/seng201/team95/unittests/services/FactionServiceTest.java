@@ -8,6 +8,8 @@ import seng201.team95.models.*;
 import seng201.team95.models.item.Item;
 import seng201.team95.services.FactionService;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class FactionServiceTest {
@@ -236,4 +238,64 @@ class FactionServiceTest {
         assertFalse(factionService.isPartyAlive(faction));
     }
 
+    @Test
+    void expeditionEndTestReplenishStamina() {
+        env.onSetupComplete("Test", List.of(c2), Difficulty.EASY, 5);
+
+        faction.getParty().remove(c2);
+
+        assertTrue(faction.getParty().contains(c1));
+        c1.setStamina(5);
+
+        assertFalse(factionService.expeditionEnd(faction, 0, env));
+
+        assertEquals(10, c1.getStamina());
+    }
+
+    @Test
+    void expeditionEndNotEnoughGoldTest() {
+
+        env.onSetupComplete("Test", List.of(c1,c2), Difficulty.EASY, 5);
+        env.setGold(0);
+        assertTrue(factionService.expeditionEnd(faction, 1, env));
+    }
+
+    @Test
+    void expeditionEndNoValidAdventurersTest() {
+        env.onSetupComplete("Test", List.of(c1, c2), Difficulty.EASY, 5);
+
+        faction.getParty().clear();
+        faction.getReserves().clear();
+
+        assertTrue(factionService.expeditionEnd(faction, 1, env));
+    }
+    @Test
+    void getLowestPayTest() {
+        env.onSetupComplete("Test", List.of(c1), Difficulty.EASY, 5);
+
+        Character c3 = new Character("Alice", 10, 5, 100, 5);
+        Character c4 = new Character("Bob", 10, 5, 100, 7);
+
+        factionService.addToParty(faction, c4);
+
+        assertEquals(7, factionService.getLowestPay(faction));
+
+        factionService.addToReserves(faction, c3);
+        faction.getParty().remove(c4);
+        factionService.addToReserves(faction, c4);
+
+        assertEquals(5, factionService.getLowestPay(faction));
+
+    }
+
+    @Test
+    void getTotalPayTest() {
+        Character c3 = new Character("Alice", 10, 5, 100, 5);
+        Character c4 = new Character("Bob", 10, 5, 100, 7);
+
+        faction.getParty().add(c3);
+        faction.getParty().add(c4);
+
+        assertEquals(22, factionService.getTotalPay(faction));
+    }
 }

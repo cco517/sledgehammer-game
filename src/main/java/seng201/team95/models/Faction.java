@@ -40,13 +40,13 @@ public class Faction {
 
     public void setName(String name){ this.name = name; }
 
-    public void setPartyCharacter(seng201.team95.models.character.Character character) { party.add(character); }
+    public void setPartyCharacter(Character character) { party.add(character); }
 
-    public void setReservesCharacter(seng201.team95.models.character.Character character) { reserves.add(character); }
+    public void setReservesCharacter(Character character) { reserves.add(character); }
 
     public ArrayList<Item> getStorage() { return storage; }
 
-    public ArrayList<seng201.team95.models.character.Character> getParty() { return party; }
+    public ArrayList<Character> getParty() { return party; }
 
     public ArrayList<Character> getReserves() { return reserves; }
 
